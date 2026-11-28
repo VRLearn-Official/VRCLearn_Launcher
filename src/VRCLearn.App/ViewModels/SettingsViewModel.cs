@@ -109,7 +109,18 @@ public sealed partial class SettingsViewModel : ObservableObject
 
         (_proxyScheme, _proxyHost, _proxyPort) = ProxyAddress.Split(_store.Current.ProxyUrl);
         _selectedBackupFormat = _store.Current.BackupFormat;
-        _selectedLogLevel = _store.Current.LogsLevel;
+
+        if (LogLevelFilter.IsSupported(_store.Current.LogsLevel))
+        {
+            _selectedLogLevel = _store.Current.LogsLevel;
+        }
+        else
+        {
+            _selectedLogLevel = nameof(LogLevel.Information);
+            _store.Current.LogsLevel = _selectedLogLevel;
+            _store.Save();
+        }
+
         _logsRetentionCount = _store.Current.LogsRetentionCount;
         _showPrereleasePackages = _settings.Current.ShowPrereleasePackages;
         _defaultUnityArguments = string.Join(Environment.NewLine, _store.Current.DefaultUnityArguments);
@@ -310,7 +321,6 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public IReadOnlyList<Option> LogLevels =>
     [
-        new("Debug", "Debug"),
         new("Information", "Information"),
         new("Warning", "Warning"),
         new("Error", "Error"),
