@@ -40,7 +40,11 @@ public sealed partial class RepositoriesViewModel : PageViewModelBase, IPageView
         _navigation = navigation;
         _logger = logger;
         UserPackages = userPackages;
-        _localization.PropertyChanged += (_, _) => Reload();
+        _localization.PropertyChanged += (_, _) =>
+        {
+            OnPropertyChanged(nameof(RefreshStatusText));
+            Reload();
+        };
     }
 
     protected override ILogger Logger => _logger;
@@ -50,6 +54,8 @@ public sealed partial class RepositoriesViewModel : PageViewModelBase, IPageView
     public UserPackagesViewModel UserPackages { get; }
 
     public ObservableCollection<RepositoryItemViewModel> Repositories { get; } = [];
+
+    public event Action<RefreshSummary>? Refreshed;
 
     [ObservableProperty]
     private string _newRepositoryUrl = "";
@@ -206,20 +212,32 @@ public sealed partial class RepositoriesViewModel : PageViewModelBase, IPageView
     [NotifyCanExecuteChangedFor(nameof(RefreshCommand))]
     private bool _isRefreshing;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(RefreshStatusText))]
+    private int _refreshCurrent;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(RefreshStatusText))]
+    private int _refreshTotal;
+
+    public string RefreshStatusText => RefreshTotal == 0
+        ? _localization["Repositories.Refreshing"]
+        : _localization.Format("Repositories.RefreshingProgress", RefreshCurrent, RefreshTotal);
+
     [RelayCommand(CanExecute = nameof(CanRefresh))]
     private Task RefreshAsync() => RefreshRepositoriesAsync(announce: true);
 
-    public async Task RefreshOnStartupAsync()
+    public async Task RefreshOnStartupAsync(CancellationToken cancellationToken)
     {
         if (_service.List().Any(x => x.Url is not null))
         {
-            await RefreshRepositoriesAsync(announce: false);
+            await RefreshRepositoriesAsync(announce: false, cancellationToken);
         }
     }
 
     private bool CanRefresh() => !IsRefreshing;
 
-    private async Task RefreshRepositoriesAsync(bool announce)
+    private async Task RefreshRepositoriesAsync(bool announce, CancellationToken cancellationToken = default)
     {
         if (IsRefreshing)
         {
@@ -227,10 +245,18 @@ public sealed partial class RepositoriesViewModel : PageViewModelBase, IPageView
         }
 
         IsRefreshing = true;
+        RefreshCurrent = 0;
+        RefreshTotal = 0;
 
         try
         {
-            var summary = await _service.RefreshAsync(CancellationToken.None);
+            var progress = new Progress<RepositoryRefreshProgress>(value =>
+            {
+                RefreshCurrent = value.Current;
+                RefreshTotal = value.Total;
+            });
+
+            var summary = await _service.RefreshAsync(cancellationToken, progress);
 
             foreach (var result in summary.Results)
             {
@@ -269,6 +295,8 @@ public sealed partial class RepositoriesViewModel : PageViewModelBase, IPageView
                     : null;
 
             Reload();
+
+            Refreshed?.Invoke(summary);
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
@@ -279,6 +307,8 @@ public sealed partial class RepositoriesViewModel : PageViewModelBase, IPageView
         finally
         {
             IsRefreshing = false;
+            RefreshCurrent = 0;
+            RefreshTotal = 0;
         }
     }
 

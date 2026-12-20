@@ -34,12 +34,10 @@ public sealed partial class LogsViewModel : PageViewModelBase, IPageViewModel
         _logger = logger;
         _levelOptions =
         [
-            new(nameof(LogLevel.Information), () => localization["Logs.Level.Information"]),
-            new(nameof(LogLevel.Warning), () => localization["Logs.Level.Warning"]),
-            new(nameof(LogLevel.Error), () => localization["Logs.Level.Error"]),
+            new(nameof(LogLevel.Information), nameof(LogLevel.Information)),
+            new(nameof(LogLevel.Warning), nameof(LogLevel.Warning)),
+            new(nameof(LogLevel.Error), nameof(LogLevel.Error)),
         ];
-
-        _localization.PropertyChanged += (_, _) => LocalizedOptions.Refresh(_levelOptions);
     }
 
     protected override ILogger Logger => _logger;
