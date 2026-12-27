@@ -14,6 +14,15 @@ public sealed record ResourceImportConflict(
     bool PathExists,
     bool MetaExists);
 
+public sealed record ResourceBatchConflict(string Path, IReadOnlyList<string> PackagePaths);
+
+public sealed record ResourceImportConflicts(
+    IReadOnlyList<ResourceImportConflict> Existing,
+    IReadOnlyList<ResourceBatchConflict> WithinBatch)
+{
+    public bool HasConflicts => Existing.Count > 0 || WithinBatch.Count > 0;
+}
+
 public static class ResourceImporter
 {
     public static async Task<IReadOnlyList<ResourceImportConflict>> FindExistingAsync(
@@ -21,9 +30,21 @@ public static class ResourceImporter
         IFileIo destination,
         Func<string, bool> fileExists,
         IProgress<FileProgress>? progress,
+        CancellationToken cancellationToken) =>
+        (await CheckConflictsAsync(packagePaths, destination, fileExists, progress, cancellationToken)
+            .ConfigureAwait(false)).Existing;
+
+    public static async Task<ResourceImportConflicts> CheckConflictsAsync(
+        IReadOnlyList<string> packagePaths,
+        IFileIo destination,
+        Func<string, bool> fileExists,
+        IProgress<FileProgress>? progress,
         CancellationToken cancellationToken)
     {
-        var conflicts = new Dictionary<string, ResourceImportConflict>(StringComparer.OrdinalIgnoreCase);
+        var comparer = StringComparer.OrdinalIgnoreCase;
+        var conflicts = new Dictionary<string, ResourceImportConflict>(comparer);
+        var lastWriter = new Dictionary<string, string>(comparer);
+        var overlaps = new Dictionary<string, List<string>>(comparer);
         var done = 0;
 
         foreach (var path in packagePaths)
@@ -40,32 +61,22 @@ public static class ResourceImporter
                         .ReadTargetsAsync(stream, cancellationToken)
                         .ConfigureAwait(false);
 
+                    var packagePath = Path.GetFullPath(path);
                     foreach (var target in targets)
                     {
-                        var pathExists = !target.IsDirectory && destination.FileExists(target.Path);
-                        var metaExists = target.HasMetadata
-                            && destination.FileExists($"{target.Path}.meta");
+                        var pathExists = !target.IsDirectory && CheckFile(target.Path, packagePath);
+                        var metaExists = target.HasMetadata && CheckFile($"{target.Path}.meta", packagePath);
 
                         if (!pathExists && !metaExists)
                         {
                             continue;
                         }
 
-                        if (conflicts.TryGetValue(target.Path, out var prior))
-                        {
-                            conflicts[target.Path] = prior with
-                            {
-                                PathExists = prior.PathExists || pathExists,
-                                MetaExists = prior.MetaExists || metaExists,
-                            };
-                        }
-                        else
-                        {
-                            conflicts[target.Path] = new ResourceImportConflict(
-                                target.Path,
-                                pathExists,
-                                metaExists);
-                        }
+                        conflicts.TryGetValue(target.Path, out var prior);
+                        conflicts[target.Path] = new ResourceImportConflict(
+                            prior?.Path ?? target.Path,
+                            pathExists || prior?.PathExists == true,
+                            metaExists || prior?.MetaExists == true);
                     }
                 }
                 catch (OperationCanceledException)
@@ -81,10 +92,36 @@ public static class ResourceImporter
             progress?.Report(new FileProgress(packagePaths.Count, done));
         }
 
-        return
-        [
-            .. conflicts.Values.OrderBy(x => x.Path, StringComparer.OrdinalIgnoreCase),
-        ];
+        return new ResourceImportConflicts(
+            [.. conflicts.Values.OrderBy(x => x.Path, comparer)],
+            [.. overlaps.OrderBy(x => x.Key, comparer).Select(x => new ResourceBatchConflict(x.Key, x.Value))]);
+
+        // 只记录实际写入的文件。第二个包写入同一路径时才需要保存导入顺序。
+        bool CheckFile(string file, string package)
+        {
+            var exists = destination.FileExists(file);
+            if (packagePaths.Count == 1 || lastWriter.TryAdd(file, package))
+            {
+                return exists;
+            }
+
+            var previous = lastWriter[file];
+            if (comparer.Equals(previous, package))
+            {
+                return exists;
+            }
+
+            if (!overlaps.TryGetValue(file, out var writers))
+            {
+                writers = [previous];
+                overlaps.Add(file, writers);
+            }
+
+            writers.Add(package);
+            lastWriter[file] = package;
+
+            return exists;
+        }
     }
 
     public static async Task<ResourceImportOutcome> ImportAsync(
