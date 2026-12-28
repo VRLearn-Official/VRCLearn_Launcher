@@ -6,7 +6,9 @@ public interface IResourceStore
 
     void Reload();
 
-    void Save();
+    bool IsReadOnly { get; }
+
+    bool Save();
 
     string CoverPath(ResourceDefinition resource);
 

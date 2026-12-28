@@ -11,6 +11,19 @@ public sealed class ResourceStore(
 {
     private readonly Lock _gate = new();
     private ResourceCollection? _current;
+    private bool _readOnly;
+
+    public bool IsReadOnly
+    {
+        get
+        {
+            lock (_gate)
+            {
+                _ = Current;
+                return _readOnly;
+            }
+        }
+    }
 
     public ResourceCollection Current
     {
@@ -20,10 +33,16 @@ public sealed class ResourceStore(
             {
                 return _current ??= JsonFileStore.Load<ResourceCollection>(
                     paths.ResourcesFile,
-                    message => logger.LogWarning("{Message}", message),
-                    message => logger.LogWarning("{Message}", message));
+                    OnLoadFailure,
+                    OnLoadFailure);
             }
         }
+    }
+
+    private void OnLoadFailure(string message)
+    {
+        _readOnly = true;
+        logger.LogWarning("{Message}", message);
     }
 
     public void Reload()
@@ -31,16 +50,18 @@ public sealed class ResourceStore(
         lock (_gate)
         {
             _current = null;
+            _readOnly = false;
         }
     }
 
-    public void Save()
+    public bool Save()
     {
         lock (_gate)
         {
-            JsonFileStore.Save(
+            var current = Current;
+            return !_readOnly && JsonFileStore.Save(
                 paths.ResourcesFile,
-                Current,
+                current,
                 message => logger.LogWarning("{Message}", message));
         }
     }

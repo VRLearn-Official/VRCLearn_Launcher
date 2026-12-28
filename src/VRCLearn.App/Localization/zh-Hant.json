@@ -23,6 +23,8 @@
   "Resources.Manage": "管理",
   "Resources.ImportSelected": "批次匯入",
   "Resources.New": "新增資源",
+  "Resources.ReadOnly": "無法讀取資源庫，已暫停寫入。請檢查 resources.json 和檔案權限後重新啟動。",
+  "Resources.SaveFailed": "儲存失敗，已重新讀取資源庫。",
   "Resources.Empty": "還沒有資源，點【新增資源】新增一個。",
   "Resources.EmptyFiltered": "沒有符合條件的資源。",
   "Resources.Card.Expired": "失效",
