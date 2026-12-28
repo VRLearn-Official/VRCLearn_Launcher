@@ -100,6 +100,11 @@ public sealed class ProjectService
     {
         var fullPath = PathUtil.Normalize(projectPath);
 
+        if (!Settings.UserProjects.Contains(fullPath, StringComparer.OrdinalIgnoreCase))
+        {
+            return RemoveProjectStatus.NotFound;
+        }
+
         if (Path.GetDirectoryName(fullPath) is not { } parent)
         {
             return RemoveProjectStatus.Failed;
@@ -107,9 +112,18 @@ public sealed class ProjectService
 
         try
         {
-            if (!HasProjectVersion(fullPath) || File.GetAttributes(fullPath).HasFlag(FileAttributes.ReparsePoint))
+            if (!HasProjectVersion(fullPath))
             {
                 return RemoveProjectStatus.Failed;
+            }
+
+            // 工程目录本身或其上级目录可能已经被替换成指向其他位置的链接。
+            for (var directory = new DirectoryInfo(fullPath); directory is not null; directory = directory.Parent)
+            {
+                if (directory.Attributes.HasFlag(FileAttributes.ReparsePoint))
+                {
+                    return RemoveProjectStatus.Failed;
+                }
             }
 
             _fileIo.For(parent).DeleteDirectoryTree(Path.GetFileName(fullPath), progress);
