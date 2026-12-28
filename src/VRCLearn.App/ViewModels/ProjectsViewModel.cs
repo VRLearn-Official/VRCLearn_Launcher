@@ -216,7 +216,7 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
     {
         var choice = _dialogs.ShowChoice(
             _localization["Projects.Remove.ConfirmTitle"],
-            _localization.Format("Projects.Remove.ConfirmMessage", project.ProjectPath),
+            _localization.Format("Projects.Remove.ConfirmMessage", project.Name),
             _localization["Projects.Remove.ConfirmButton"],
             _localization["Projects.Remove.DiskButton"],
             extraDanger: true);
