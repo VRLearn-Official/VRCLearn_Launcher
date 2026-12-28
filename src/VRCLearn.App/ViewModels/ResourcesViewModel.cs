@@ -247,7 +247,7 @@ public sealed partial class ResourcesViewModel : PageViewModelBase, IPageViewMod
         }
 
         _store.Current.Resources.RemoveAll(x => x.Id == definition.Id);
-        if (SaveCollection())
+        if (FinishSave(_store.Save()))
         {
             _store.DeleteCover(definition);
         }
@@ -267,17 +267,13 @@ public sealed partial class ResourcesViewModel : PageViewModelBase, IPageViewMod
             collection.Resources.Add(result.Definition);
         }
 
-        if (result.CoverPng is { } png)
-        {
-            _store.SaveCover(result.Definition, png);
-        }
-
-        SaveCollection();
+        FinishSave(result.CoverPng is { } png
+            ? _store.TrySaveWithCover(result.Definition, png)
+            : _store.Save());
     }
 
-    private bool SaveCollection()
+    private bool FinishSave(bool saved)
     {
-        var saved = _store.Save();
         if (!saved)
         {
             Status = _localization["Resources.SaveFailed"];

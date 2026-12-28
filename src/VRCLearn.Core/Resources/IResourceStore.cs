@@ -12,7 +12,7 @@ public interface IResourceStore
 
     string CoverPath(ResourceDefinition resource);
 
-    void SaveCover(ResourceDefinition resource, ReadOnlyMemory<byte> png);
+    bool TrySaveWithCover(ResourceDefinition resource, ReadOnlyMemory<byte> png);
 
     void DeleteCover(ResourceDefinition resource);
 }

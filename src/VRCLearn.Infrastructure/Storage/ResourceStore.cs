@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using VRCLearn.Core.Configuration;
 using VRCLearn.Core.Resources;
+using VRCLearn.Infrastructure.IO;
 
 namespace VRCLearn.Infrastructure.Storage;
 
@@ -109,28 +110,61 @@ public sealed class ResourceStore(
         return path.StartsWith(fullRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
     }
 
-    public void SaveCover(ResourceDefinition resource, ReadOnlyMemory<byte> png)
+    public bool TrySaveWithCover(ResourceDefinition resource, ReadOnlyMemory<byte> png)
     {
-        var relative = $"covers/{resource.Id}.png";
-        var path = ResolveCoverPath(relative);
-
-        if (path.Length == 0)
+        lock (_gate)
         {
-            logger.LogWarning("资源 Id 不能用作封面文件名：{Id}", resource.Id);
-            return;
+            if (IsReadOnly)
+            {
+                return false;
+            }
+
+            // 新封面使用独立文件。索引保存成功前，旧记录仍能找到原图。
+            var oldCover = resource.CoverPath;
+            var relative = $"covers/{Guid.NewGuid():N}.png";
+            var path = ResolveCoverPath(relative);
+            var created = false;
+            var saved = false;
+            try
+            {
+                Directory.CreateDirectory(paths.ResourceCoversDirectory);
+                using (var stream = new FileStream(path, FileMode.CreateNew, FileAccess.Write))
+                {
+                    created = true;
+                    stream.Write(png.Span);
+                }
+
+                resource.CoverPath = relative;
+                saved = Save();
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+                logger.LogWarning(exception, "保存资源封面失败：{Path}", path);
+            }
+            finally
+            {
+                if (!saved && created)
+                {
+                    resource.CoverPath = oldCover;
+                    FileCleanup.TryDelete(path);
+                }
+            }
+
+            if (saved && !string.IsNullOrWhiteSpace(oldCover))
+            {
+                DeleteUnusedCover(ResolveCoverPath(oldCover));
+            }
+
+            return saved;
         }
-
-        Directory.CreateDirectory(paths.ResourceCoversDirectory);
-        File.WriteAllBytes(path, png.ToArray());
-
-        resource.CoverPath = relative;
     }
 
-    public void DeleteCover(ResourceDefinition resource)
-    {
-        var path = CoverPath(resource);
+    public void DeleteCover(ResourceDefinition resource) => DeleteUnusedCover(CoverPath(resource));
 
-        if (path.Length == 0)
+    private void DeleteUnusedCover(string path)
+    {
+        if (path.Length == 0 || !IsUnder(path, paths.ResourceCoversDirectory)
+            || Current.Resources.Any(x => string.Equals(CoverPath(x), path, StringComparison.OrdinalIgnoreCase)))
         {
             return;
         }
