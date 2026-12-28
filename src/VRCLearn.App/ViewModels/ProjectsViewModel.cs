@@ -216,7 +216,7 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
     {
         var choice = _dialogs.ShowChoice(
             _localization["Projects.Remove.ConfirmTitle"],
-            _localization.Format("Projects.Remove.ConfirmMessage", project.Name),
+            _localization.Format("Projects.Remove.ConfirmMessage", project.ProjectPath),
             _localization["Projects.Remove.ConfirmButton"],
             _localization["Projects.Remove.DiskButton"],
             extraDanger: true);
@@ -243,7 +243,8 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
     {
         if (!_dialogs.ShowConfirm(
                 _localization["Projects.Remove.DiskTitle"],
-                _localization.Format("Projects.Remove.DiskMessage", project.Name),
+                _localization.Format("Projects.Remove.DiskMessage", project.ProjectPath)
+                    + Environment.NewLine + _localization[$"ProjectType.{project.ProjectType}"],
                 _localization["Projects.Remove.DiskButton"],
                 danger: true))
         {

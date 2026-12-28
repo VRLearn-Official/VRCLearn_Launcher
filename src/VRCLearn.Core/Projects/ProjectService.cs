@@ -107,6 +107,11 @@ public sealed class ProjectService
 
         try
         {
+            if (!HasProjectVersion(fullPath) || File.GetAttributes(fullPath).HasFlag(FileAttributes.ReparsePoint))
+            {
+                return RemoveProjectStatus.Failed;
+            }
+
             _fileIo.For(parent).DeleteDirectoryTree(Path.GetFileName(fullPath), progress);
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
