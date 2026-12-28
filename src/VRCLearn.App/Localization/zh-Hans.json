@@ -418,6 +418,7 @@
   "ProjectDetail.Copy.Confirm": "确认复制",
   "ProjectDetail.Copy.Working": "正在复制到 {0}…",
   "ProjectDetail.Copy.Done": "已复制到 {0}，并加入项目列表。",
+  "ProjectDetail.Copy.BadTarget": "请选择与原项目互不包含的新目录或空目录，路径不能经过链接。请检查 {0}",
   "ProjectDetail.Copy.Failed": "复制失败：{0}",
   "ProjectDetail.BackupFailed": "备份失败：{0}",
   "ProjectDetail.RepositoriesRefreshed": "仓库已刷新，重新打开项目详情可查看最新的软件包版本。",

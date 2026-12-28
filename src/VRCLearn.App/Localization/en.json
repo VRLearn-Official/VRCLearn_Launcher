@@ -418,6 +418,7 @@
   "ProjectDetail.Copy.Confirm": "Confirm copy",
   "ProjectDetail.Copy.Working": "Copying to {0}...",
   "ProjectDetail.Copy.Done": "Copied to {0} and added to the project list.",
+  "ProjectDetail.Copy.BadTarget": "Choose a new or empty folder separate from the source. Avoid linked folders. Check {0}",
   "ProjectDetail.Copy.Failed": "Copy failed: {0}",
   "ProjectDetail.BackupFailed": "Backup failed: {0}",
   "ProjectDetail.RepositoriesRefreshed": "Repositories were updated. Reopen the project details to see the latest package versions.",

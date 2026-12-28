@@ -418,6 +418,7 @@
   "ProjectDetail.Copy.Confirm": "確認複製",
   "ProjectDetail.Copy.Working": "正在複製到 {0}…",
   "ProjectDetail.Copy.Done": "已複製到 {0}，並加入專案列表。",
+  "ProjectDetail.Copy.BadTarget": "請選擇與原專案互不包含的新目錄或空目錄，路徑不能經過連結。請檢查 {0}",
   "ProjectDetail.Copy.Failed": "複製失敗：{0}",
   "ProjectDetail.BackupFailed": "備份失敗：{0}",
   "ProjectDetail.RepositoriesRefreshed": "倉庫已重新整理，重新開啟專案詳情可查看最新的軟體包版本。",
