@@ -10,6 +10,7 @@ public enum AddProjectStatus
     AlreadyAdded,
 
     NotAProject,
+    SaveFailed,
 }
 
 public enum RemoveProjectStatus
@@ -19,6 +20,7 @@ public enum RemoveProjectStatus
 
     /// <summary>磁盘上的目录没能删掉。</summary>
     Failed,
+    SaveFailed,
 }
 
 public enum RenameProjectStatus
@@ -34,6 +36,7 @@ public enum RenameProjectStatus
 
     /// <summary>名字没问题，但磁盘上没能改（被占用、没权限、太长）。</summary>
     Failed,
+    SaveFailed,
 }
 
 /// <summary>列表只是启动器自己的记录，移除默认不碰磁盘上的项目。</summary>
@@ -74,7 +77,11 @@ public sealed class ProjectService
         }
 
         Settings.UserProjects.Add(fullPath);
-        _settingsStore.Save();
+        if (!_settingsStore.Save())
+        {
+            Settings.UserProjects.Remove(fullPath);
+            return AddProjectStatus.SaveFailed;
+        }
 
         return AddProjectStatus.Added;
     }
@@ -89,8 +96,13 @@ public sealed class ProjectService
             return RemoveProjectStatus.NotFound;
         }
 
+        var original = Settings.UserProjects[index];
         Settings.UserProjects.RemoveAt(index);
-        _settingsStore.Save();
+        if (!_settingsStore.Save())
+        {
+            Settings.UserProjects.Insert(index, original);
+            return RemoveProjectStatus.SaveFailed;
+        }
 
         return RemoveProjectStatus.Success;
     }
@@ -99,6 +111,11 @@ public sealed class ProjectService
     public RemoveProjectStatus RemoveFromDisk(string projectPath, IProgress<FileProgress>? progress = null)
     {
         var fullPath = PathUtil.Normalize(projectPath);
+
+        if (!Settings.UserProjects.Contains(fullPath, StringComparer.OrdinalIgnoreCase))
+        {
+            return RemoveProjectStatus.NotFound;
+        }
 
         if (Path.GetDirectoryName(fullPath) is not { } parent)
         {
@@ -114,7 +131,8 @@ public sealed class ProjectService
             return RemoveProjectStatus.Failed;
         }
 
-        return Remove(fullPath);
+        Settings.UserProjects.RemoveAll(path => string.Equals(path, fullPath, StringComparison.OrdinalIgnoreCase));
+        return _settingsStore.Save() ? RemoveProjectStatus.Success : RemoveProjectStatus.SaveFailed;
     }
 
     /// <summary>改项目目录的名字，列表里记的路径跟着改。</summary>
@@ -150,10 +168,10 @@ public sealed class ProjectService
         }
 
         Settings.UserProjects[index] = Path.Combine(parentPath, newName);
-        _settingsStore.Save();
-
-        return RenameProjectStatus.Success;
+        return _settingsStore.Save() ? RenameProjectStatus.Success : RenameProjectStatus.SaveFailed;
     }
+
+    public bool RetrySave() => _settingsStore.Save();
 
     public static bool IsValidName(string name) => PathUtil.IsSafePathSegment(name);
 

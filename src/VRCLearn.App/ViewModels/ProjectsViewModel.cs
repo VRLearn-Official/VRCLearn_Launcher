@@ -200,6 +200,7 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
 
         ShowStatus(status switch
         {
+            AddProjectStatus.SaveFailed => _localization.Format("Projects.Status.ListSaveFailed", projectPath),
             AddProjectStatus.Added => _localization.Format("Projects.Status.Added", projectPath),
             AddProjectStatus.AlreadyAdded => _localization.Format("Projects.Status.AlreadyAdded", projectPath),
             _ => _localization.Format("Projects.Status.NotAProject", projectPath),
@@ -232,9 +233,12 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
             return;
         }
 
-        ShowStatus(_service.Remove(project.ProjectPath) == RemoveProjectStatus.Success
-            ? _localization.Format("Projects.Status.Removed", project.Name)
-            : _localization["Projects.Status.NotFound"]);
+        ShowStatus(_service.Remove(project.ProjectPath) switch
+        {
+            RemoveProjectStatus.Success => _localization.Format("Projects.Status.Removed", project.Name),
+            RemoveProjectStatus.SaveFailed => _localization.Format("Projects.Status.ListSaveFailed", project.ProjectPath),
+            _ => _localization["Projects.Status.NotFound"],
+        });
 
         await ReloadAsync();
     }
@@ -263,6 +267,13 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
         var status = await WithBusyOrThrowAsync(() => _progress.RunAsync(
             _localization["Progress.Delete"],
             reporter => Task.Run(() => _service.RemoveFromDisk(project.ProjectPath, reporter))));
+
+        if (status == RemoveProjectStatus.SaveFailed)
+        {
+            RetryRegistration("Projects.Status.DeletedNotSaved", project.ProjectPath);
+            await ReloadAsync();
+            return;
+        }
 
         ShowStatus(RemovalStatus(
             project,
@@ -411,11 +422,21 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
             return;
         }
 
-        switch (_service.Rename(project.ProjectPath, newName))
+        var result = _service.Rename(project.ProjectPath, newName);
+        switch (result)
         {
+            case RenameProjectStatus.SaveFailed:
             case RenameProjectStatus.Success:
-                RememberRenamedPath(project.ProjectPath, Path.Combine(Path.GetDirectoryName(project.ProjectPath)!, newName));
-                ShowStatus(_localization.Format("Projects.Status.Renamed", newName));
+                var newPath = Path.Combine(Path.GetDirectoryName(project.ProjectPath)!, newName);
+                RememberRenamedPath(project.ProjectPath, newPath);
+                if (result == RenameProjectStatus.SaveFailed)
+                {
+                    RetryRegistration("Projects.Status.RenamedNotSaved", newPath);
+                }
+                else
+                {
+                    ShowStatus(_localization.Format("Projects.Status.Renamed", newName));
+                }
 
                 await ReloadAsync();
                 break;
@@ -439,6 +460,15 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
 
                 await ReloadAsync();
                 break;
+        }
+    }
+
+    private void RetryRegistration(string key, string path)
+    {
+        var message = _localization.Format(key, path);
+        if (_dialogs.ShowConfirm(_localization["Projects.Save.Title"], message, _localization["Projects.Save.Retry"]))
+        {
+            ShowStatus(_service.RetrySave() ? _localization["Projects.Save.Done"] : message);
         }
     }
 
