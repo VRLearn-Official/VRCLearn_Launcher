@@ -316,7 +316,7 @@
   "Projects.Remove.ConfirmMessage": "\"{0}\": removing from the list leaves files on disk; removing from disk deletes the whole project folder for good.",
   "Projects.Remove.ConfirmButton": "Remove from list",
   "Projects.Remove.DiskTitle": "Delete from disk",
-  "Projects.Remove.DiskMessage": "This deletes the whole project folder \"{0}\"; everything inside is gone for good.",
+  "Projects.Remove.DiskMessage": "This will delete the project folder \"{0}\" ({1}) and all its contents. This cannot be undone.",
   "Projects.Remove.DiskButton": "Delete from disk",
   "Projects.Remove.NoticeTitle": "Cannot remove",
   "Projects.Remove.UnityBusy": "Unity or Unity Hub is running. Close it before continuing.",
