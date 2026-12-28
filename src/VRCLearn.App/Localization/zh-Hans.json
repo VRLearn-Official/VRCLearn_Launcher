@@ -450,6 +450,7 @@
   "Backups.Import.None": "没有导入任何备份",
   "Backups.Empty": "暂无备份。",
   "Backups.NoMatch": "没有匹配的备份。",
+  "Backups.IndexFailed": "备份文件已保存，但未能加入备份列表。文件位于 {0}",
   "Backups.Restore": "还原",
   "Backups.Delete": "删除",
   "Backups.Restore.PickTitle": "选择还原到哪个目录",

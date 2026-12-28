@@ -450,6 +450,7 @@
   "Backups.Import.None": "No backups were imported",
   "Backups.Empty": "No backups.",
   "Backups.NoMatch": "No matching backups.",
+  "Backups.IndexFailed": "Archive saved but not added to the backup list. File location: {0}",
   "Backups.Restore": "Restore",
   "Backups.Delete": "Delete",
   "Backups.Restore.PickTitle": "Choose where to restore",
