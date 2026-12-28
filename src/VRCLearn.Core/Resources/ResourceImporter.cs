@@ -51,41 +51,45 @@ public static class ResourceImporter
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            if (fileExists(path))
+            if (!fileExists(path))
             {
-                try
+                throw new FileNotFoundException(Path.GetFileName(path), path);
+            }
+
+            try
+            {
+                await using var stream = File.OpenRead(path);
+
+                var targets = await UnityPackageImporter
+                    .ReadTargetsAsync(stream, cancellationToken)
+                    .ConfigureAwait(false);
+
+                if (targets.Count == 0)
                 {
-                    await using var stream = File.OpenRead(path);
+                    throw new InvalidDataException();
+                }
 
-                    var targets = await UnityPackageImporter
-                        .ReadTargetsAsync(stream, cancellationToken)
-                        .ConfigureAwait(false);
+                var packagePath = Path.GetFullPath(path);
+                foreach (var target in targets)
+                {
+                    var pathExists = !target.IsDirectory && CheckFile(target.Path, packagePath);
+                    var metaExists = target.HasMetadata && CheckFile($"{target.Path}.meta", packagePath);
 
-                    var packagePath = Path.GetFullPath(path);
-                    foreach (var target in targets)
+                    if (!pathExists && !metaExists)
                     {
-                        var pathExists = !target.IsDirectory && CheckFile(target.Path, packagePath);
-                        var metaExists = target.HasMetadata && CheckFile($"{target.Path}.meta", packagePath);
-
-                        if (!pathExists && !metaExists)
-                        {
-                            continue;
-                        }
-
-                        conflicts.TryGetValue(target.Path, out var prior);
-                        conflicts[target.Path] = new ResourceImportConflict(
-                            prior?.Path ?? target.Path,
-                            pathExists || prior?.PathExists == true,
-                            metaExists || prior?.MetaExists == true);
+                        continue;
                     }
+
+                    conflicts.TryGetValue(target.Path, out var prior);
+                    conflicts[target.Path] = new ResourceImportConflict(
+                        prior?.Path ?? target.Path,
+                        pathExists || prior?.PathExists == true,
+                        metaExists || prior?.MetaExists == true);
                 }
-                catch (OperationCanceledException)
-                {
-                    throw;
-                }
-                catch (Exception exception) when (exception is not OutOfMemoryException)
-                {
-                }
+            }
+            catch (Exception exception) when (exception is IOException or InvalidDataException or UnauthorizedAccessException)
+            {
+                throw new InvalidDataException(Path.GetFileName(path), exception);
             }
 
             done++;
