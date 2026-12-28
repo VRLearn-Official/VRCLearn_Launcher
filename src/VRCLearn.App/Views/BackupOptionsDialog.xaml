@@ -41,7 +41,13 @@
                     <TextBlock
                         Grid.Column="1"
                         Text="{markup:Tr Backups.Options.Warning}"
-                        TextWrapping="Wrap" />
+                        TextWrapping="Wrap"
+                        Visibility="{Binding IsChecked, ElementName=IncludeLibraryBox, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    <TextBlock
+                        Grid.Column="1"
+                        Text="{markup:Tr Backups.Options.WithoutLibrary}"
+                        TextWrapping="Wrap"
+                        Visibility="{Binding IsChecked, ElementName=IncludeLibraryBox, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
                 </Grid>
             </Border>
 
