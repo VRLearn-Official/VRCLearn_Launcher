@@ -310,10 +310,9 @@ public sealed partial class ResourcesViewModel : PageViewModelBase, IPageViewMod
             return;
         }
 
-        var existing = definitions
-            .SelectMany(x => x.UnityPackagePaths)
-            .Where(File.Exists)
-            .ToList();
+        // 检查和导入使用同一份清单，避免导入检查时缺失的包。
+        var existing = definitions.SelectMany(x => x.UnityPackagePaths).ToList();
+        var missing = existing.RemoveAll(file => !File.Exists(file));
 
         if (existing.Count == 0)
         {
@@ -336,13 +335,13 @@ public sealed partial class ResourcesViewModel : PageViewModelBase, IPageViewMod
             return;
         }
 
-        IReadOnlyList<ResourceImportConflict> conflicts;
+        ResourceImportConflicts conflicts;
 
         try
         {
             conflicts = await _progress.RunAsync(
                 _localization["Resources.Import.Checking"],
-                reporter => Task.Run(() => ResourceImporter.FindExistingAsync(
+                reporter => Task.Run(() => ResourceImporter.CheckConflictsAsync(
                     existing,
                     project.Io,
                     File.Exists,
@@ -356,38 +355,18 @@ public sealed partial class ResourcesViewModel : PageViewModelBase, IPageViewMod
             return;
         }
 
-        if (conflicts.Count > 0 && !ConfirmOverwrite(conflicts, PathUtil.NameOf(path)))
+        if (conflicts.HasConflicts && !ConfirmOverwrite(conflicts, PathUtil.NameOf(path)))
         {
             return;
         }
 
-        var imported = 0;
-        var failed = 0;
+        ResourceImportOutcome outcome;
 
         try
         {
-            await _progress.RunAsync(_localization["Resources.Import.Progress"], async reporter =>
-            {
-                var total = definitions.Sum(x => x.UnityPackagePaths.Count);
-                var done = 0;
-
-                foreach (var definition in definitions)
-                {
-                    var outcome = await ResourceImporter.ImportAsync(
-                        definition.UnityPackagePaths,
-                        project.Io,
-                        File.Exists,
-                        new Progress<FileProgress>(x =>
-                            reporter.Report(new FileProgress(total, done + x.Done))),
-                        CancellationToken.None);
-
-                    imported += outcome.Imported;
-                    failed += outcome.Failed.Count + outcome.Missing.Count;
-                    done += definition.UnityPackagePaths.Count;
-                }
-
-                return true;
-            });
+            outcome = await _progress.RunAsync(
+                _localization["Resources.Import.Progress"],
+                reporter => ResourceImporter.ImportAsync(existing, project.Io, File.Exists, reporter, CancellationToken.None));
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
@@ -396,42 +375,67 @@ public sealed partial class ResourcesViewModel : PageViewModelBase, IPageViewMod
             return;
         }
 
+        var failed = missing + outcome.Missing.Count + outcome.Failed.Count;
         Status = failed == 0
-            ? _localization.Format("Resources.Import.Done", imported)
-            : _localization.Format("Resources.Import.Partial", imported, failed);
+            ? _localization.Format("Resources.Import.Done", outcome.Imported)
+            : _localization.Format("Resources.Import.Partial", outcome.Imported, failed);
     }
 
     private const int ConflictDetailLimit = 50;
 
-    private bool ConfirmOverwrite(IReadOnlyList<ResourceImportConflict> conflicts, string projectName)
+    private bool ConfirmOverwrite(ResourceImportConflicts conflicts, string projectName)
     {
-        var body = string.Join(
-            Environment.NewLine,
-            conflicts
-                .Take(ConflictDetailLimit)
-                .Select(x => x is { PathExists: false, MetaExists: true }
-                    ? _localization.Format("Resources.Import.Conflict.MetaOnlyItem", x.Path)
-                    : x.Path));
+        var (existing, batch) = conflicts;
+        var hasBatch = batch.Count > 0;
+        var lines = new List<string>();
 
-        if (conflicts.Count > ConflictDetailLimit)
+        // 两类冲突共用展示上限，避免其中一类挤掉另一类。
+        var batchLimit = Math.Max(ConflictDetailLimit / 2, ConflictDetailLimit - existing.Count);
+        var existingLimit = ConflictDetailLimit - Math.Min(batch.Count, batchLimit);
+
+        if (hasBatch)
         {
-            body += Environment.NewLine
-                + _localization.Format(
-                    "Resources.Import.Conflict.More",
-                    conflicts.Count - ConflictDetailLimit);
+            lines.Add(_localization.Format("Resources.Import.Conflict.BatchHeading", batch.Count));
+            lines.AddRange(batch.Take(batchLimit).Select(DescribeBatchConflict));
+
+            if (existing.Count > 0)
+            {
+                lines.Add("");
+                lines.Add(_localization.Format("Resources.Import.Conflict.ExistingHeading", existing.Count));
+            }
         }
 
-        return _dialogs.ShowConfirm(
-            _localization["Resources.Import.Conflict.Title"],
-            _localization.Format(
-                "Resources.Import.Conflict.Message",
-                projectName,
-                conflicts.Count),
-            _localization["Resources.Import.Conflict.Confirm"],
-            danger: true,
+        lines.AddRange(existing.Take(existingLimit).Select(x => x is { PathExists: false, MetaExists: true }
+            ? _localization.Format("Resources.Import.Conflict.MetaOnlyItem", x.Path)
+            : x.Path));
+
+        var hidden = existing.Count + batch.Count - ConflictDetailLimit;
+        if (hidden > 0)
+        {
+            lines.Add(_localization.Format("Resources.Import.Conflict.More", hidden));
+        }
+
+        return _dialogs.ShowChoice(
+            _localization[hasBatch ? "Resources.Import.Conflict.BatchTitle" : "Resources.Import.Conflict.Title"],
+            hasBatch
+                ? _localization.Format("Resources.Import.Conflict.BatchMessage", projectName)
+                : _localization.Format("Resources.Import.Conflict.Message", projectName, existing.Count),
+            _localization[hasBatch ? "Resources.Import.Conflict.BatchConfirm" : "Resources.Import.Conflict.Confirm"],
+            extraText: _localization["Dialog.Cancel"],
+            confirmDanger: true,
             detailTitle: _localization["Resources.Import.Conflict.DetailTitle"],
-            detailBody: body,
-            width: 560);
+            detailBody: string.Join(Environment.NewLine, lines),
+            width: 560) == ConfirmChoice.Confirm;
+    }
+
+    private string DescribeBatchConflict(ResourceBatchConflict conflict)
+    {
+        var paths = conflict.PackagePaths;
+        var comparer = StringComparer.OrdinalIgnoreCase;
+        var names = paths.Select(path => Path.GetFileName(path)).ToArray();
+        var ambiguous = names.Distinct(comparer).Count() < paths.Distinct(comparer).Count();
+        var order = string.Join(" → ", ambiguous ? paths : names);
+        return _localization.Format("Resources.Import.Conflict.BatchItem", conflict.Path, order);
     }
 
     private void ApplyFilter()
