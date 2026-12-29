@@ -14,8 +14,6 @@ public sealed record FileProgress(int Total, int Done, string? Label = null);
 
 public static class ProjectFiles
 {
-    private const string LibraryPrefix = "library";
-
     private const string LastSceneManagerSetup = "LastSceneManagerSetup.txt";
     private const string GitDirectory = ".git";
 
@@ -96,7 +94,7 @@ public static class ProjectFiles
     }
 
     private static bool IsInsideLibrary(string relative) =>
-        relative.Length >= LibraryPrefix.Length
-        && relative.AsSpan(0, LibraryPrefix.Length).Equals(LibraryPrefix, StringComparison.OrdinalIgnoreCase);
+        relative.Equals("Library", StringComparison.OrdinalIgnoreCase)
+        || relative.StartsWith("Library/", StringComparison.OrdinalIgnoreCase);
 
 }

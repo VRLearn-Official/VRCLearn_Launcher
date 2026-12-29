@@ -201,9 +201,15 @@ public static class ListReorder
                 return;
             }
 
+            var index = list.IndexOf(item);
+            if (index < 0)
+            {
+                return;
+            }
+
             _container = container;
             _item = item;
-            _index = list.IndexOf(item);
+            _index = index;
             _start = e.GetPosition(_owner);
             _grab = e.GetPosition(container);
 
@@ -473,6 +479,10 @@ public static class ListReorder
                 if (!_rows.TryGetValue(container, out var row))
                 {
                     var index = list.IndexOf(item);
+                    if (index < 0)
+                    {
+                        continue;
+                    }
 
                     row = new Row
                     {

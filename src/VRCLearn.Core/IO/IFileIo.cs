@@ -17,6 +17,9 @@ public interface IFileIo
     /// <summary>覆盖写，父目录自动创建。用完由调用方关闭。</summary>
     Task<Stream> CreateAsync(string relativePath, CancellationToken cancellationToken);
 
+    /// <summary>仅创建新文件。文件已存在时抛出 IOException，不覆盖。</summary>
+    Task<Stream> CreateNewAsync(string relativePath, CancellationToken cancellationToken);
+
     /// <summary>目录不存在时返回空列表。</summary>
     IReadOnlyList<FileEntry> ListEntries(string relativePath);
 

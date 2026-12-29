@@ -1,0 +1,2206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="@language" xml:space="preserve">
+    <value>简体中文</value>
+  </data>
+  <data name="Page.OperationFailed" xml:space="preserve">
+    <value>操作失败：{0}</value>
+  </data>
+  <data name="Nav.Backups" xml:space="preserve">
+    <value>备份</value>
+  </data>
+  <data name="Nav.Projects" xml:space="preserve">
+    <value>项目</value>
+  </data>
+  <data name="Packages.User.Title" xml:space="preserve">
+    <value>用户包目录</value>
+  </data>
+  <data name="Packages.User.Hint" xml:space="preserve">
+    <value>每个目录算一个包，覆盖仓库里的同名同版本。</value>
+  </data>
+  <data name="Packages.User.Hide" xml:space="preserve">
+    <value>隐藏用户包</value>
+  </data>
+  <data name="Packages.User.Add" xml:space="preserve">
+    <value>添加目录</value>
+  </data>
+  <data name="Packages.User.None" xml:space="preserve">
+    <value>尚未添加用户包目录。</value>
+  </data>
+  <data name="Packages.User.Added" xml:space="preserve">
+    <value>已添加 {0}</value>
+  </data>
+  <data name="Packages.User.Removed" xml:space="preserve">
+    <value>已移除「{0}」</value>
+  </data>
+  <data name="Packages.User.AlreadyAdded" xml:space="preserve">
+    <value>该目录已添加。</value>
+  </data>
+  <data name="Packages.User.NotAFolder" xml:space="preserve">
+    <value>必须为绝对路径。</value>
+  </data>
+  <data name="Packages.User.BadPackage" xml:space="preserve">
+    <value>目录中没有 package.json。</value>
+  </data>
+  <data name="Packages.User.Unreadable" xml:space="preserve">
+    <value>无法读取 package.json</value>
+  </data>
+  <data name="Nav.Resources" xml:space="preserve">
+    <value>资源</value>
+  </data>
+  <data name="Nav.Repositories" xml:space="preserve">
+    <value>仓库</value>
+  </data>
+  <data name="Nav.Templates" xml:space="preserve">
+    <value>模板</value>
+  </data>
+  <data name="Resources.Subtitle" xml:space="preserve">
+    <value>本地自托管 unitypackage 资源。</value>
+  </data>
+  <data name="Resources.SearchPlaceholder" xml:space="preserve">
+    <value>搜索资源名称</value>
+  </data>
+  <data name="Resources.Filter" xml:space="preserve">
+    <value>标签筛选</value>
+  </data>
+  <data name="Resources.Manage" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="Resources.ImportSelected" xml:space="preserve">
+    <value>批量导入</value>
+  </data>
+  <data name="Resources.New" xml:space="preserve">
+    <value>新建资源</value>
+  </data>
+  <data name="Resources.ReadOnly" xml:space="preserve">
+    <value>资源库无法读取，已暂停写入。请检查 resources.json 和文件权限，然后重新启动。</value>
+  </data>
+  <data name="Resources.SaveFailed" xml:space="preserve">
+    <value>保存失败，已重新读取资源库。</value>
+  </data>
+  <data name="Resources.Empty" xml:space="preserve">
+    <value>还没有资源，点【新建资源】添加一个。</value>
+  </data>
+  <data name="Resources.EmptyFiltered" xml:space="preserve">
+    <value>没有符合条件的资源。</value>
+  </data>
+  <data name="Resources.Card.Expired" xml:space="preserve">
+    <value>失效</value>
+  </data>
+  <data name="Resources.Card.Manual" xml:space="preserve">
+    <value>说明书</value>
+  </data>
+  <data name="Resources.Card.Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="Resources.Card.Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Resources.Edit.NewTitle" xml:space="preserve">
+    <value>新建资源</value>
+  </data>
+  <data name="Resources.Edit.Title" xml:space="preserve">
+    <value>编辑资源</value>
+  </data>
+  <data name="Resources.Edit.Hint" xml:space="preserve">
+    <value>填写资源信息，导入时再选择目标项目。</value>
+  </data>
+  <data name="Resources.Edit.Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Resources.Edit.Tags" xml:space="preserve">
+    <value>标签</value>
+  </data>
+  <data name="Resources.Edit.TagsEmpty" xml:space="preserve">
+    <value>还没有标签，可在【管理】里创建。</value>
+  </data>
+  <data name="Resources.Edit.TagsHint" xml:space="preserve">
+    <value>勾选资源所属的标签。</value>
+  </data>
+  <data name="Resources.Edit.Cover" xml:space="preserve">
+    <value>封面</value>
+  </data>
+  <data name="Resources.Edit.CoverHint" xml:space="preserve">
+    <value>建议使用 1:1 图片，其他比例会留白。</value>
+  </data>
+  <data name="Resources.Edit.CoverPick" xml:space="preserve">
+    <value>选择图片</value>
+  </data>
+  <data name="Resources.Edit.Manual" xml:space="preserve">
+    <value>说明书</value>
+  </data>
+  <data name="Resources.Edit.ManualHint" xml:space="preserve">
+    <value>本地文档，或 https / http / IPv4 / IPv6 链接。</value>
+  </data>
+  <data name="Resources.Edit.ManualPlaceholder" xml:space="preserve">
+    <value>本地文档路径或链接</value>
+  </data>
+  <data name="Resources.Edit.ManualPick" xml:space="preserve">
+    <value>选择文档</value>
+  </data>
+  <data name="Resources.Edit.ManualMissing" xml:space="preserve">
+    <value>文件不存在</value>
+  </data>
+  <data name="Resources.Edit.ManualUnsupported" xml:space="preserve">
+    <value>不支持该文件类型</value>
+  </data>
+  <data name="Resources.Edit.Packages" xml:space="preserve">
+    <value>unitypackage 文件</value>
+  </data>
+  <data name="Resources.Edit.PackagesHint" xml:space="preserve">
+    <value>可添加多个文件，按顺序导入。</value>
+  </data>
+  <data name="Resources.Edit.PackagesAdd" xml:space="preserve">
+    <value>添加文件</value>
+  </data>
+  <data name="Resources.Edit.PackageMissing" xml:space="preserve">
+    <value>文件不存在</value>
+  </data>
+  <data name="Resources.Edit.Remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="Resources.Edit.NameEmpty" xml:space="preserve">
+    <value>请填写名称。</value>
+  </data>
+  <data name="Resources.Edit.PackagesEmpty" xml:space="preserve">
+    <value>请至少添加一个 unitypackage 文件。</value>
+  </data>
+  <data name="Resources.Edit.Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Resources.Edit.RemoveResource" xml:space="preserve">
+    <value>从资源库移除</value>
+  </data>
+  <data name="Resources.Edit.CoverInvalid" xml:space="preserve">
+    <value>图片读不出来：{0}</value>
+  </data>
+  <data name="Resources.Edit.CoverUnreadable" xml:space="preserve">
+    <value>图片读不出来。</value>
+  </data>
+  <data name="Resources.Filter.Title" xml:space="preserve">
+    <value>标签筛选</value>
+  </data>
+  <data name="Resources.Filter.Hint" xml:space="preserve">
+    <value>勾选任意标签即显示匹配的资源。</value>
+  </data>
+  <data name="Resources.Filter.Empty" xml:space="preserve">
+    <value>还没有标签，先在【管理】里创建。</value>
+  </data>
+  <data name="Resources.Filter.Apply" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="Resources.Filter.Clear" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="Resources.Manage.Title" xml:space="preserve">
+    <value>管理标签</value>
+  </data>
+  <data name="Resources.Manage.Hint" xml:space="preserve">
+    <value>标签用于分类和筛选资源。</value>
+  </data>
+  <data name="Resources.Manage.AddPlaceholder" xml:space="preserve">
+    <value>新标签</value>
+  </data>
+  <data name="Resources.Manage.Add" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="Resources.Manage.Empty" xml:space="preserve">
+    <value>还没有标签。</value>
+  </data>
+  <data name="Resources.Manage.Exists" xml:space="preserve">
+    <value>标签已存在。</value>
+  </data>
+  <data name="Resources.Manage.RemoveTitle" xml:space="preserve">
+    <value>删除标签</value>
+  </data>
+  <data name="Resources.Manage.RemoveMessage" xml:space="preserve">
+    <value>删除标签「{0}」？所有资源上的这个标签也会一并移除。</value>
+  </data>
+  <data name="Resources.Manage.RemoveConfirm" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Resources.Manage.Cleanup" xml:space="preserve">
+    <value>清理失效项</value>
+  </data>
+  <data name="Resources.Manage.CleanupTitle" xml:space="preserve">
+    <value>清理失效项</value>
+  </data>
+  <data name="Resources.Manage.CleanupMessage" xml:space="preserve">
+    <value>以下资源的 unitypackage 文件都已不存在，将删除这些记录（不会删除任何文件）：
+
+{0}</value>
+  </data>
+  <data name="Resources.Manage.CleanupConfirm" xml:space="preserve">
+    <value>删除记录</value>
+  </data>
+  <data name="Resources.Manage.CleanupNone" xml:space="preserve">
+    <value>没有失效项。</value>
+  </data>
+  <data name="Resources.Manage.CleanupDone" xml:space="preserve">
+    <value>已清理 {0} 个失效资源。</value>
+  </data>
+  <data name="Resources.Manual.Missing" xml:space="preserve">
+    <value>说明书文件不存在。</value>
+  </data>
+  <data name="Resources.Manual.Unsupported" xml:space="preserve">
+    <value>不支持打开该文件类型。</value>
+  </data>
+  <data name="Resources.Manual.OpenFailed" xml:space="preserve">
+    <value>打不开说明书：{0}</value>
+  </data>
+  <data name="Resources.Picker.Title" xml:space="preserve">
+    <value>导入到项目</value>
+  </data>
+  <data name="Resources.Picker.Hint" xml:space="preserve">
+    <value>选择要导入到的 Unity 项目。</value>
+  </data>
+  <data name="Resources.Picker.Count" xml:space="preserve">
+    <value>将导入 {0} 个资源。</value>
+  </data>
+  <data name="Resources.Picker.Warning" xml:space="preserve">
+    <value>unitypackage 会按包内路径铺入 Assets 或 Packages 目录，不写入 vpm-manifest.json。</value>
+  </data>
+  <data name="Resources.Picker.Empty" xml:space="preserve">
+    <value>还没有可用的 Unity 项目。</value>
+  </data>
+  <data name="Resources.Picker.Unreadable" xml:space="preserve">
+    <value>项目不可读</value>
+  </data>
+  <data name="Resources.Picker.Running" xml:space="preserve">
+    <value>运行中</value>
+  </data>
+  <data name="Resources.Picker.Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="PluginPicker.Title" xml:space="preserve">
+    <value>选择 Unity 项目</value>
+  </data>
+  <data name="PluginPicker.Hint" xml:space="preserve">
+    <value>选择要安装到的 Unity 项目。</value>
+  </data>
+  <data name="PluginPicker.Summary" xml:space="preserve">
+    <value>包会被复制到项目的 Packages 目录。</value>
+  </data>
+  <data name="PluginPicker.Note" xml:space="preserve">
+    <value>不会修改 Packages/manifest.json 或 vpm-manifest.json。</value>
+  </data>
+  <data name="PluginPicker.Confirm" xml:space="preserve">
+    <value>选择</value>
+  </data>
+  <data name="PluginPicker.Empty" xml:space="preserve">
+    <value>还没有可用的 Unity 项目。</value>
+  </data>
+  <data name="Resources.Import.NoProject" xml:space="preserve">
+    <value>没有找到可导入的项目。</value>
+  </data>
+  <data name="Resources.Import.Nothing" xml:space="preserve">
+    <value>没有可导入的文件。</value>
+  </data>
+  <data name="Resources.Import.Done" xml:space="preserve">
+    <value>已导入 {0} 个文件。</value>
+  </data>
+  <data name="Resources.Import.Partial" xml:space="preserve">
+    <value>已导入 {0} 个文件，{1} 个失败。</value>
+  </data>
+  <data name="Resources.Import.Failed" xml:space="preserve">
+    <value>导入失败：{0}</value>
+  </data>
+  <data name="Resources.Import.Progress" xml:space="preserve">
+    <value>导入资源</value>
+  </data>
+  <data name="Resources.Import.Checking" xml:space="preserve">
+    <value>检查资源冲突</value>
+  </data>
+  <data name="Resources.Import.CheckFailed" xml:space="preserve">
+    <value>检查导入冲突失败：{0}</value>
+  </data>
+  <data name="Resources.Import.Conflict.Title" xml:space="preserve">
+    <value>目标项目里已有同名文件</value>
+  </data>
+  <data name="Resources.Import.Conflict.Message" xml:space="preserve">
+    <value>导入到「{0}」会覆盖 {1} 个已有文件（含相关的 .meta），原有数据无法恢复。继续前请确认已做好项目数据备份。</value>
+  </data>
+  <data name="Resources.Import.Conflict.Confirm" xml:space="preserve">
+    <value>仍要导入</value>
+  </data>
+  <data name="Resources.Import.Conflict.DetailTitle" xml:space="preserve">
+    <value>将被覆盖的文件</value>
+  </data>
+  <data name="Resources.Import.Conflict.MetaOnlyItem" xml:space="preserve">
+    <value>{0}（仅 .meta）</value>
+  </data>
+  <data name="Resources.Import.Conflict.BatchTitle" xml:space="preserve">
+    <value>有资源包会覆盖同一个文件</value>
+  </data>
+  <data name="Resources.Import.Conflict.BatchMessage" xml:space="preserve">
+    <value>本批资源包会在「{0}」中写入同一路径。最后成功写入的包会覆盖之前的内容。继续前请确认项目已备份。</value>
+  </data>
+  <data name="Resources.Import.Conflict.BatchConfirm" xml:space="preserve">
+    <value>覆盖并导入</value>
+  </data>
+  <data name="Resources.Import.Conflict.BatchHeading" xml:space="preserve">
+    <value>本批资源包之间的冲突（{0}）</value>
+  </data>
+  <data name="Resources.Import.Conflict.ExistingHeading" xml:space="preserve">
+    <value>项目中已有的文件（{0}）</value>
+  </data>
+  <data name="Resources.Import.Conflict.BatchItem" xml:space="preserve">
+    <value>{0}
+    导入顺序：{1}</value>
+  </data>
+  <data name="Resources.Import.Conflict.More" xml:space="preserve">
+    <value>…以及另外 {0} 个文件。</value>
+  </data>
+  <data name="Resources.Remove.Title" xml:space="preserve">
+    <value>移除资源</value>
+  </data>
+  <data name="Resources.Remove.Message" xml:space="preserve">
+    <value>要从资源库中移除「{0}」吗？源文件不会被删除。</value>
+  </data>
+  <data name="Resources.Remove.Confirm" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="Drop.Invalid" xml:space="preserve">
+    <value>无法识别拖入的内容</value>
+  </data>
+  <data name="Drop.Hint" xml:space="preserve">
+    <value>拖放以导入项目、备份、插件或模板</value>
+  </data>
+  <data name="Setup.Heading" xml:space="preserve">
+    <value>首次运行向导</value>
+  </data>
+  <data name="Setup.StepCaption" xml:space="preserve">
+    <value>第 {0} / {1} 步</value>
+  </data>
+  <data name="Setup.Appearance" xml:space="preserve">
+    <value>界面</value>
+  </data>
+  <data name="Setup.Locations" xml:space="preserve">
+    <value>目录</value>
+  </data>
+  <data name="Setup.LocationsHint" xml:space="preserve">
+    <value>之后可在设置中修改。</value>
+  </data>
+  <data name="Setup.AppearanceHint" xml:space="preserve">
+    <value>立即生效，之后可在设置中修改。</value>
+  </data>
+  <data name="Setup.Back" xml:space="preserve">
+    <value>上一步</value>
+  </data>
+  <data name="Setup.Next" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="Setup.Finish" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="AlcomTemplates.Title" xml:space="preserve">
+    <value>继承 ALCOM 模板？</value>
+  </data>
+  <data name="AlcomTemplates.Message" xml:space="preserve">
+    <value>检测到模板目录中有 {0} 个 ALCOM 模板文件，是否继承这些模板？</value>
+  </data>
+  <data name="AlcomTemplates.Inherit" xml:space="preserve">
+    <value>继承</value>
+  </data>
+  <data name="AlcomTemplates.Fresh" xml:space="preserve">
+    <value>全新开始</value>
+  </data>
+  <data name="Settings.RerunSetup" xml:space="preserve">
+    <value>重新运行向导</value>
+  </data>
+  <data name="Settings.RerunSetupHint" xml:space="preserve">
+    <value>重新执行向导，已有配置不会丢。</value>
+  </data>
+  <data name="Settings.RerunSetupButton" xml:space="preserve">
+    <value>重新运行</value>
+  </data>
+  <data name="Settings.ProjectPath" xml:space="preserve">
+    <value>新建项目默认目录</value>
+  </data>
+  <data name="Settings.ProjectPathHint" xml:space="preserve">
+    <value>从模板创建项目时的默认目录。</value>
+  </data>
+  <data name="Templates.Builtin.Blank" xml:space="preserve">
+    <value>空白项目</value>
+  </data>
+  <data name="Templates.Subtitle" xml:space="preserve">
+    <value>模板决定新项目的预装内容。</value>
+  </data>
+  <data name="Templates.Favorite" xml:space="preserve">
+    <value>收藏</value>
+  </data>
+  <data name="Templates.Unfavorite" xml:space="preserve">
+    <value>取消收藏</value>
+  </data>
+  <data name="Templates.Remove" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Templates.Remove.ConfirmTitle" xml:space="preserve">
+    <value>删除模板</value>
+  </data>
+  <data name="Templates.Remove.ConfirmMessage" xml:space="preserve">
+    <value>将删除模板文件「{0}」，无法恢复。</value>
+  </data>
+  <data name="Templates.Export" xml:space="preserve">
+    <value>导出</value>
+  </data>
+  <data name="Templates.Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="Templates.ImportClash" xml:space="preserve">
+    <value>「{0}」与现有模板「{1}」的 id 相同</value>
+  </data>
+  <data name="Templates.ImportOverride" xml:space="preserve">
+    <value>用导入的模板覆盖</value>
+  </data>
+  <data name="Templates.ImportCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Templates.Status.Removed" xml:space="preserve">
+    <value>已删除模板「{0}」</value>
+  </data>
+  <data name="Templates.Status.Gone" xml:space="preserve">
+    <value>模板文件已不存在。</value>
+  </data>
+  <data name="Templates.Status.Imported" xml:space="preserve">
+    <value>导入完成：新增 {0} 个。</value>
+  </data>
+  <data name="Templates.Status.ImportedWithClashes" xml:space="preserve">
+    <value>导入完成：新增 {0} 个；另有 {1} 个 id 相同，待处理。</value>
+  </data>
+  <data name="Templates.Status.Overridden" xml:space="preserve">
+    <value>已覆盖 {0} 个模板。</value>
+  </data>
+  <data name="Templates.New" xml:space="preserve">
+    <value>新建模板</value>
+  </data>
+  <data name="Templates.Edit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="Templates.Duplicate" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Templates.Editor.New" xml:space="preserve">
+    <value>新建模板</value>
+  </data>
+  <data name="Templates.Editor.Edit" xml:space="preserve">
+    <value>编辑「{0}」</value>
+  </data>
+  <data name="Templates.Editor.Duplicate" xml:space="preserve">
+    <value>复制「{0}」</value>
+  </data>
+  <data name="Templates.Editor.CopyName" xml:space="preserve">
+    <value>{0} 的副本</value>
+  </data>
+  <data name="Templates.Editor.Base" xml:space="preserve">
+    <value>基于</value>
+  </data>
+  <data name="Templates.Editor.UnityVersion" xml:space="preserve">
+    <value>Unity 版本</value>
+  </data>
+  <data name="Templates.Editor.UnityVersionHint" xml:space="preserve">
+    <value>格式如 2022.x.x；留空则沿用所选模板的版本。</value>
+  </data>
+  <data name="Templates.Editor.Dependencies" xml:space="preserve">
+    <value>额外的包</value>
+  </data>
+  <data name="Templates.Editor.DependenciesHint" xml:space="preserve">
+    <value>创建项目时写进清单，之后按常规解析安装。</value>
+  </data>
+  <data name="Templates.Editor.AddDependency" xml:space="preserve">
+    <value>添加一项</value>
+  </data>
+  <data name="Templates.Editor.UnityPackages" xml:space="preserve">
+    <value>.unitypackage</value>
+  </data>
+  <data name="Templates.Editor.UnityPackagesHint" xml:space="preserve">
+    <value>这些文件暂不导入，只记在模板里。</value>
+  </data>
+  <data name="Templates.Editor.AddUnityPackage" xml:space="preserve">
+    <value>选择文件</value>
+  </data>
+  <data name="Templates.Editor.Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Templates.Editor.Cancel" xml:space="preserve">
+    <value>放弃</value>
+  </data>
+  <data name="Templates.Editor.NoBase" xml:space="preserve">
+    <value>需要选择一个「基于」模板。</value>
+  </data>
+  <data name="Templates.Editor.NameEmpty" xml:space="preserve">
+    <value>模板名称不能为空。</value>
+  </data>
+  <data name="Templates.Editor.BadRange" xml:space="preserve">
+    <value>{0} 不是有效的版本范围：{1}</value>
+  </data>
+  <data name="Templates.Status.Saved" xml:space="preserve">
+    <value>模板「{0}」已保存。</value>
+  </data>
+  <data name="Templates.Status.SaveFailed" xml:space="preserve">
+    <value>保存模板失败：{0}</value>
+  </data>
+  <data name="Templates.Template" xml:space="preserve">
+    <value>模板</value>
+  </data>
+  <data name="Templates.Unavailable" xml:space="preserve">
+    <value>「{0}」，基础模板缺失</value>
+  </data>
+  <data name="Templates.Status.NotUsable" xml:space="preserve">
+    <value>模板不可用：它的基础模板不在这台机器上。</value>
+  </data>
+  <data name="Templates.UnityVersion" xml:space="preserve">
+    <value>Unity 版本</value>
+  </data>
+  <data name="Templates.UnityVersionInstalled" xml:space="preserve">
+    <value>{0}，已安装</value>
+  </data>
+  <data name="Templates.UnityVersionMissing" xml:space="preserve">
+    <value>请先安装 VRChat SDK 支持的 Unity 版本。</value>
+  </data>
+  <data name="Templates.Name" xml:space="preserve">
+    <value>项目名</value>
+  </data>
+  <data name="Templates.Location" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="Templates.Browse" xml:space="preserve">
+    <value>浏览</value>
+  </data>
+  <data name="Templates.Create" xml:space="preserve">
+    <value>创建</value>
+  </data>
+  <data name="Templates.Status.Creating" xml:space="preserve">
+    <value>正在创建…</value>
+  </data>
+  <data name="Templates.Status.NameEmpty" xml:space="preserve">
+    <value>项目名称不能为空。</value>
+  </data>
+  <data name="Templates.Status.NameInvalid" xml:space="preserve">
+    <value>名称不能用作目录名：「{0}」</value>
+  </data>
+  <data name="Templates.Status.LocationEmpty" xml:space="preserve">
+    <value>项目位置不能为空。</value>
+  </data>
+  <data name="Templates.Status.Occupied" xml:space="preserve">
+    <value>{0} 不是空目录，请换名称或位置。</value>
+  </data>
+  <data name="Templates.Status.Failed" xml:space="preserve">
+    <value>创建失败：{0}。未完成的目录留在 {1}，可手动删除。</value>
+  </data>
+  <data name="Progress.Backup" xml:space="preserve">
+    <value>正在备份</value>
+  </data>
+  <data name="Progress.Delete" xml:space="preserve">
+    <value>正在删除</value>
+  </data>
+  <data name="Progress.Restore" xml:space="preserve">
+    <value>正在还原</value>
+  </data>
+  <data name="Progress.Copy" xml:space="preserve">
+    <value>正在复制</value>
+  </data>
+  <data name="Progress.Apply" xml:space="preserve">
+    <value>正在应用包变更</value>
+  </data>
+  <data name="Progress.Cache" xml:space="preserve">
+    <value>正在搬迁包缓存</value>
+  </data>
+  <data name="Progress.BackupMigration" xml:space="preserve">
+    <value>正在迁移备份</value>
+  </data>
+  <data name="Progress.Count" xml:space="preserve">
+    <value>已完成 {0} / {1}</value>
+  </data>
+  <data name="Progress.Preparing" xml:space="preserve">
+    <value>正在准备…</value>
+  </data>
+  <data name="Progress.Hint" xml:space="preserve">
+    <value>请勿关闭窗口，也不要操作程序。</value>
+  </data>
+  <data name="Progress.Processing" xml:space="preserve">
+    <value>正在处理：{0}</value>
+  </data>
+  <data name="Progress.Cancelling" xml:space="preserve">
+    <value>正在取消…</value>
+  </data>
+  <data name="Nav.Logs" xml:space="preserve">
+    <value>日志</value>
+  </data>
+  <data name="Nav.Plugins" xml:space="preserve">
+    <value>插件</value>
+  </data>
+  <data name="Logs.Level" xml:space="preserve">
+    <value>级别</value>
+  </data>
+  <data name="Logs.Subtitle" xml:space="preserve">
+    <value>反馈问题时请附上日志。</value>
+  </data>
+  <data name="Logs.AutoRefresh" xml:space="preserve">
+    <value>自动刷新</value>
+  </data>
+  <data name="Logs.Refresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="Logs.Export" xml:space="preserve">
+    <value>导出</value>
+  </data>
+  <data name="Logs.OpenFolder" xml:space="preserve">
+    <value>打开日志目录</value>
+  </data>
+  <data name="Logs.Empty" xml:space="preserve">
+    <value>暂无日志。</value>
+  </data>
+  <data name="Logs.Exported" xml:space="preserve">
+    <value>已导出到 {0}</value>
+  </data>
+  <data name="Logs.ExportFailed" xml:space="preserve">
+    <value>导出失败：{0}</value>
+  </data>
+  <data name="Nav.Settings" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Nav.UpdateAvailable" xml:space="preserve">
+    <value>有新版本</value>
+  </data>
+  <data name="Caption.Minimize" xml:space="preserve">
+    <value>最小化</value>
+  </data>
+  <data name="Caption.Maximize" xml:space="preserve">
+    <value>最大化</value>
+  </data>
+  <data name="Caption.Restore" xml:space="preserve">
+    <value>还原</value>
+  </data>
+  <data name="Caption.Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Dialog.Confirm" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="Dialog.Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="DiskSpace.NotEnough" xml:space="preserve">
+    <value>磁盘空间不足：需要 {0}，当前可用 {1}。请清理空间后重试。</value>
+  </data>
+  <data name="Dialog.Create" xml:space="preserve">
+    <value>创建</value>
+  </data>
+  <data name="Dialog.UnhandledTitle" xml:space="preserve">
+    <value>程序遇到问题</value>
+  </data>
+  <data name="Dialog.UnhandledMessage" xml:space="preserve">
+    <value>出现未处理的错误，上一步可能没完成。详情已写入日志。</value>
+  </data>
+  <data name="Repositories.UrlPlaceholder" xml:space="preserve">
+    <value>https://example.com/index.json</value>
+  </data>
+  <data name="Repositories.Subtitle" xml:space="preserve">
+    <value>包来源。拖动手柄可调整优先级。</value>
+  </data>
+  <data name="Repositories.Add" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="Repositories.Refresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="Repositories.Refreshing" xml:space="preserve">
+    <value>正在刷新仓库…</value>
+  </data>
+  <data name="Repositories.RefreshingProgress" xml:space="preserve">
+    <value>正在刷新仓库…{0} / {1}</value>
+  </data>
+  <data name="Repositories.ImportTitle" xml:space="preserve">
+    <value>导入仓库</value>
+  </data>
+  <data name="Repositories.Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="Repositories.ImportHint" xml:space="preserve">
+    <value>从仓库清单文件导入仓库。</value>
+  </data>
+  <data name="Repositories.ImportFromFile" xml:space="preserve">
+    <value>从文件</value>
+  </data>
+  <data name="Repositories.ImportFromLink" xml:space="preserve">
+    <value>从链接</value>
+  </data>
+  <data name="Repositories.ImportConfirm" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="Repositories.Export" xml:space="preserve">
+    <value>导出</value>
+  </data>
+  <data name="Repositories.Hide" xml:space="preserve">
+    <value>隐藏</value>
+  </data>
+  <data name="Repositories.Show" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="Repositories.Hidden" xml:space="preserve">
+    <value>已隐藏</value>
+  </data>
+  <data name="Repositories.Remove" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Repositories.Remove.Title" xml:space="preserve">
+    <value>删除仓库</value>
+  </data>
+  <data name="Repositories.Remove.Message" xml:space="preserve">
+    <value>确定删除仓库「{0}」？</value>
+  </data>
+  <data name="Repositories.List" xml:space="preserve">
+    <value>已添加的仓库</value>
+  </data>
+  <data name="Repositories.Empty" xml:space="preserve">
+    <value>尚未添加仓库。</value>
+  </data>
+  <data name="Repositories.NotLoaded" xml:space="preserve">
+    <value>未加载</value>
+  </data>
+  <data name="Repositories.PackageCount" xml:space="preserve">
+    <value>{0} 个包</value>
+  </data>
+  <data name="Repositories.Status.Added" xml:space="preserve">
+    <value>已添加 {0}</value>
+  </data>
+  <data name="Repositories.Status.AlreadyAdded" xml:space="preserve">
+    <value>{0} 已添加</value>
+  </data>
+  <data name="Repositories.Status.Unreachable" xml:space="preserve">
+    <value>无法访问 {0}：{1}</value>
+  </data>
+  <data name="Repositories.Status.InvalidContent" xml:space="preserve">
+    <value>{0} 不是有效的 VPM 仓库</value>
+  </data>
+  <data name="Repositories.Status.SaveFailed" xml:space="preserve">
+    <value>设置保存失败，改动没有写入磁盘</value>
+  </data>
+  <data name="Repositories.Status.InvalidUrl" xml:space="preserve">
+    <value>请输入有效的 URL</value>
+  </data>
+  <data name="Repositories.Status.FileMissing" xml:space="preserve">
+    <value>文件不存在：{0}</value>
+  </data>
+  <data name="Repositories.Status.Removed" xml:space="preserve">
+    <value>已删除仓库「{0}」</value>
+  </data>
+  <data name="Repositories.Status.Stale" xml:space="preserve">
+    <value>仓库列表已变化，请重试</value>
+  </data>
+  <data name="Repositories.Status.IndexOutOfRange" xml:space="preserve">
+    <value>该仓库已不存在</value>
+  </data>
+  <data name="Repositories.Status.Refreshed" xml:space="preserve">
+    <value>更新 {0} 个，未变化 {1} 个，失败 {2} 个</value>
+  </data>
+  <data name="Repositories.Status.RefreshFailed" xml:space="preserve">
+    <value>刷新仓库有 {0} 个未成功</value>
+  </data>
+  <data name="Repositories.Status.Imported" xml:space="preserve">
+    <value>导入完成：新增 {0}，已存在 {1}，失败 {2}，无法解析 {3} 行</value>
+  </data>
+  <data name="Repositories.Status.ImportDownloadFailed" xml:space="preserve">
+    <value>无法下载 {0}：{1}</value>
+  </data>
+  <data name="Repositories.LinkTitle" xml:space="preserve">
+    <value>添加仓库</value>
+  </data>
+  <data name="Repositories.LinkMessage" xml:space="preserve">
+    <value>链接请求添加仓库「{0}」，是否继续？</value>
+  </data>
+  <data name="Repositories.LinkMessageWithHeaders" xml:space="preserve">
+    <value>链接请求添加仓库「{0}」，带 {1} 条请求头。是否继续？</value>
+  </data>
+  <data name="Repositories.LinkAlreadyTitle" xml:space="preserve">
+    <value>仓库已添加过</value>
+  </data>
+  <data name="Repositories.LinkAlreadyMessage" xml:space="preserve">
+    <value>「{0}」已在仓库列表里。</value>
+  </data>
+  <data name="Projects.Add" xml:space="preserve">
+    <value>导入项目</value>
+  </data>
+  <data name="Projects.Search" xml:space="preserve">
+    <value>搜索项目名</value>
+  </data>
+  <data name="Projects.SearchEmpty" xml:space="preserve">
+    <value>没有匹配的项目。</value>
+  </data>
+  <data name="Projects.Sort" xml:space="preserve">
+    <value>排序</value>
+  </data>
+  <data name="Projects.Sort.Key.Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Projects.Sort.Key.Type" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="Projects.Sort.Key.Unity" xml:space="preserve">
+    <value>Unity 版本</value>
+  </data>
+  <data name="Projects.Sort.Key.Created" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="Projects.Sort.Key.Modified" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="Projects.Sort.Ascending" xml:space="preserve">
+    <value>正序</value>
+  </data>
+  <data name="Projects.Sort.Descending" xml:space="preserve">
+    <value>倒序</value>
+  </data>
+  <data name="Projects.Refresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="Projects.OpenFolder" xml:space="preserve">
+    <value>打开目录</value>
+  </data>
+  <data name="Projects.Rename" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="Projects.Rename.Title" xml:space="preserve">
+    <value>重命名项目</value>
+  </data>
+  <data name="Projects.Rename.Confirm" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="Projects.Rename.NoticeTitle" xml:space="preserve">
+    <value>无法重命名</value>
+  </data>
+  <data name="Projects.Status.UnityBusy" xml:space="preserve">
+    <value>Unity 或 Unity Hub 正在运行，请先关闭再继续。</value>
+  </data>
+  <data name="Projects.Status.Renamed" xml:space="preserve">
+    <value>已重命名为「{0}」</value>
+  </data>
+  <data name="Projects.Status.RenameExists" xml:space="preserve">
+    <value>「{0}」已存在</value>
+  </data>
+  <data name="Projects.Status.RenameFailed" xml:space="preserve">
+    <value>重命名失败，项目可能被占用</value>
+  </data>
+  <data name="Projects.Remove" xml:space="preserve">
+    <value>从列表移除</value>
+  </data>
+  <data name="Projects.Empty" xml:space="preserve">
+    <value>尚未添加项目，点上方的按钮选一个 Unity 项目目录。</value>
+  </data>
+  <data name="Projects.PickerTitle" xml:space="preserve">
+    <value>选择 Unity 项目目录</value>
+  </data>
+  <data name="Projects.Summary" xml:space="preserve">
+    <value>Unity {0} · 已装 {1} 个包</value>
+  </data>
+  <data name="Projects.Summary.Empty" xml:space="preserve">
+    <value>Unity {0} · 无已安装包</value>
+  </data>
+  <data name="Projects.Unreadable" xml:space="preserve">
+    <value>无法读取项目：{0}</value>
+  </data>
+  <data name="Projects.Status.Added" xml:space="preserve">
+    <value>已添加 {0}</value>
+  </data>
+  <data name="Projects.Status.AlreadyAdded" xml:space="preserve">
+    <value>{0} 已在列表中</value>
+  </data>
+  <data name="Projects.Status.NotAProject" xml:space="preserve">
+    <value>{0} 不是 Unity 项目：缺少 ProjectSettings/ProjectVersion.txt</value>
+  </data>
+  <data name="Projects.Status.Removed" xml:space="preserve">
+    <value>已从列表移除「{0}」</value>
+  </data>
+  <data name="Projects.Status.RemovedFromDisk" xml:space="preserve">
+    <value>已从磁盘删除「{0}」</value>
+  </data>
+  <data name="Projects.Status.RemoveFailed" xml:space="preserve">
+    <value>删除「{0}」失败，可能有文件被占用。</value>
+  </data>
+  <data name="Projects.Status.NotFound" xml:space="preserve">
+    <value>该项目已不在列表中</value>
+  </data>
+  <data name="Projects.Status.BackingUp" xml:space="preserve">
+    <value>正在备份「{0}」…</value>
+  </data>
+  <data name="Projects.Status.BackedUp" xml:space="preserve">
+    <value>已备份为「{0}」</value>
+  </data>
+  <data name="Projects.Status.BackupFailed" xml:space="preserve">
+    <value>备份失败：{0}</value>
+  </data>
+  <data name="Projects.Status.UnityLaunched" xml:space="preserve">
+    <value>正在启动项目「{0}」</value>
+  </data>
+  <data name="Projects.Status.UnityAlreadyOpen" xml:space="preserve">
+    <value>「{0}」已由 Unity 打开</value>
+  </data>
+  <data name="Projects.Status.UnityOpening" xml:space="preserve">
+    <value>正在启动「{0}」，请稍候</value>
+  </data>
+  <data name="Projects.Status.UnityNotFound" xml:space="preserve">
+    <value>未安装 Unity {0}。请在设置里添加编辑器，或用 Unity Hub 安装。</value>
+  </data>
+  <data name="Projects.Status.UnityFailed" xml:space="preserve">
+    <value>启动「{0}」失败：{1}</value>
+  </data>
+  <data name="Projects.Status.UnityTimeout" xml:space="preserve">
+    <value>启动「{0}」超时，已取消</value>
+  </data>
+  <data name="Projects.Favorite" xml:space="preserve">
+    <value>收藏</value>
+  </data>
+  <data name="Projects.Unfavorite" xml:space="preserve">
+    <value>取消收藏</value>
+  </data>
+  <data name="Projects.More" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="Projects.Meta.NoUnity" xml:space="preserve">
+    <value>Unity 版本未知</value>
+  </data>
+  <data name="Projects.Meta.Added" xml:space="preserve">
+    <value>添加 {0}</value>
+  </data>
+  <data name="Projects.Meta.Modified" xml:space="preserve">
+    <value>修改 {0}</value>
+  </data>
+  <data name="Projects.Remove.ConfirmTitle" xml:space="preserve">
+    <value>从列表移除</value>
+  </data>
+  <data name="Projects.Remove.ConfirmMessage" xml:space="preserve">
+    <value>「{0}」：从列表移除不动磁盘文件；从磁盘移除会删掉整个项目目录，无法恢复。</value>
+  </data>
+  <data name="Projects.Remove.ConfirmButton" xml:space="preserve">
+    <value>从列表移除</value>
+  </data>
+  <data name="Projects.Remove.DiskTitle" xml:space="preserve">
+    <value>从磁盘移除</value>
+  </data>
+  <data name="Projects.Remove.DiskMessage" xml:space="preserve">
+    <value>将删除项目目录「{0}」（{1}）及其中的所有文件。此操作无法撤销。</value>
+  </data>
+  <data name="Projects.Remove.DiskButton" xml:space="preserve">
+    <value>从磁盘移除</value>
+  </data>
+  <data name="Projects.Remove.NoticeTitle" xml:space="preserve">
+    <value>无法移除</value>
+  </data>
+  <data name="Projects.Remove.UnityBusy" xml:space="preserve">
+    <value>Unity 或 Unity Hub 正在运行，请先关闭再继续。</value>
+  </data>
+  <data name="Projects.Subtitle" xml:space="preserve">
+    <value>点项目进详情，「启动 Unity」直接打开项目。</value>
+  </data>
+  <data name="Projects.New" xml:space="preserve">
+    <value>新建项目</value>
+  </data>
+  <data name="Projects.LaunchUnity" xml:space="preserve">
+    <value>启动 Unity</value>
+  </data>
+  <data name="Projects.BringToFront" xml:space="preserve">
+    <value>切到 Unity</value>
+  </data>
+  <data name="ProjectDetail.Refresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="ProjectDetail.Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="ProjectDetail.OpenFolder" xml:space="preserve">
+    <value>打开目录</value>
+  </data>
+  <data name="List.Separator" xml:space="preserve">
+    <value>、</value>
+  </data>
+  <data name="ProjectType.Unknown" xml:space="preserve">
+    <value>未知类型</value>
+  </data>
+  <data name="ProjectType.LegacySdk2" xml:space="preserve">
+    <value>旧版 SDK2 项目</value>
+  </data>
+  <data name="ProjectType.LegacyWorlds" xml:space="preserve">
+    <value>旧版 SDK3 世界项目</value>
+  </data>
+  <data name="ProjectType.LegacyAvatars" xml:space="preserve">
+    <value>旧版 SDK3 角色项目</value>
+  </data>
+  <data name="ProjectType.UpmWorlds" xml:space="preserve">
+    <value>UPM 世界项目</value>
+  </data>
+  <data name="ProjectType.UpmAvatars" xml:space="preserve">
+    <value>UPM 角色项目</value>
+  </data>
+  <data name="ProjectType.UpmStarter" xml:space="preserve">
+    <value>UPM 起始项目</value>
+  </data>
+  <data name="ProjectType.Worlds" xml:space="preserve">
+    <value>世界项目</value>
+  </data>
+  <data name="ProjectType.Avatars" xml:space="preserve">
+    <value>角色项目</value>
+  </data>
+  <data name="ProjectType.VpmStarter" xml:space="preserve">
+    <value>VPM 起始项目</value>
+  </data>
+  <data name="ProjectDetail.Unreadable" xml:space="preserve">
+    <value>无法读取项目：{0}</value>
+  </data>
+  <data name="ProjectDetail.SearchPlaceholder" xml:space="preserve">
+    <value>搜索包名</value>
+  </data>
+  <data name="ProjectDetail.Add" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="ProjectDetail.Remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="ProjectDetail.Remove.Title" xml:space="preserve">
+    <value>移除包</value>
+  </data>
+  <data name="ProjectDetail.Remove.Message" xml:space="preserve">
+    <value>将从项目中移除「{0}」</value>
+  </data>
+  <data name="ProjectDetail.Remove.MessageMany" xml:space="preserve">
+    <value>将从项目中移除所选的 {0} 个包</value>
+  </data>
+  <data name="ProjectDetail.Remove.Orphans.Title" xml:space="preserve">
+    <value>未被使用的包将被一并移除</value>
+  </data>
+  <data name="ProjectDetail.Remove.Orphan" xml:space="preserve">
+    <value>-「{0}」</value>
+  </data>
+  <data name="ProjectDetail.Remove.Confirm" xml:space="preserve">
+    <value>确认移除</value>
+  </data>
+  <data name="ProjectDetail.Remove.Done" xml:space="preserve">
+    <value>已移除 {0} 个包</value>
+  </data>
+  <data name="ProjectDetail.Batch.Title" xml:space="preserve">
+    <value>管理包</value>
+  </data>
+  <data name="ProjectDetail.Batch.Install" xml:space="preserve">
+    <value>安装所选包</value>
+  </data>
+  <data name="ProjectDetail.Batch.Upgrade" xml:space="preserve">
+    <value>升级所选包</value>
+  </data>
+  <data name="ProjectDetail.Batch.Reinstall" xml:space="preserve">
+    <value>重新安装所选包</value>
+  </data>
+  <data name="ProjectDetail.Batch.Remove" xml:space="preserve">
+    <value>移除所选包</value>
+  </data>
+  <data name="ProjectDetail.Batch.UpgradeAll" xml:space="preserve">
+    <value>全部升级</value>
+  </data>
+  <data name="ProjectDetail.Batch.Clear" xml:space="preserve">
+    <value>清空选择</value>
+  </data>
+  <data name="ProjectDetail.Batch.Installed" xml:space="preserve">
+    <value>已添加 {0} 个包。</value>
+  </data>
+  <data name="ProjectDetail.Batch.Upgraded" xml:space="preserve">
+    <value>已升级 {0} 个包。</value>
+  </data>
+  <data name="ProjectDetail.Batch.Reinstalled" xml:space="preserve">
+    <value>已重新安装 {0} 个包。</value>
+  </data>
+  <data name="ProjectDetail.Install.Done" xml:space="preserve">
+    <value>已添加「{0}」{1}。</value>
+  </data>
+  <data name="ProjectDetail.PackageOperationFailed" xml:space="preserve">
+    <value>包操作失败：{0}</value>
+  </data>
+  <data name="ProjectDetail.NewerAvailable" xml:space="preserve">
+    <value>仓库中有更新的版本</value>
+  </data>
+  <data name="ProjectDetail.VersionUnavailable" xml:space="preserve">
+    <value>仓库里没有「{0}」的 {1} 版本。</value>
+  </data>
+  <data name="ProjectDetail.VersionSwitchFailed" xml:space="preserve">
+    <value>切换版本失败：{0}</value>
+  </data>
+  <data name="ProjectDetail.ApplyChanges.Title" xml:space="preserve">
+    <value>应用更改</value>
+  </data>
+  <data name="ProjectDetail.ApplyChanges.Incompatible" xml:space="preserve">
+    <value>与其他包可能不兼容</value>
+  </data>
+  <data name="ProjectDetail.ApplyChanges.AffectedUpgradeLine" xml:space="preserve">
+    <value>{0} 版本 {1} 需升级至 {2}</value>
+  </data>
+  <data name="ProjectDetail.ApplyChanges.AffectedDowngradeLine" xml:space="preserve">
+    <value>{0} 版本 {1} 需降级至 {2}</value>
+  </data>
+  <data name="ProjectDetail.ApplyChanges.AffectedLine" xml:space="preserve">
+    <value>{0} 版本 {1}</value>
+  </data>
+  <data name="ProjectDetail.Change.UpgradeLine" xml:space="preserve">
+    <value>将 {0} 版本 {1} 升级到 {2}</value>
+  </data>
+  <data name="ProjectDetail.Change.DowngradeLine" xml:space="preserve">
+    <value>将 {0} 版本 {1} 降级到 {2}</value>
+  </data>
+  <data name="ProjectDetail.Change.InstallLine" xml:space="preserve">
+    <value>安装 {0} 版本 {1}</value>
+  </data>
+  <data name="ProjectDetail.Change.ReinstallLine" xml:space="preserve">
+    <value>重新安装 {0} 版本 {1}</value>
+  </data>
+  <data name="ProjectDetail.Upgrade.Done" xml:space="preserve">
+    <value>已将「{0}」升级到 {1}。</value>
+  </data>
+  <data name="ProjectDetail.SwitchVersion.Done" xml:space="preserve">
+    <value>已将「{0}」切换到 {1}。</value>
+  </data>
+  <data name="ProjectDetail.VersionChange.ConflictTitle" xml:space="preserve">
+    <value>无法自动处理依赖</value>
+  </data>
+  <data name="ProjectDetail.VersionChange.ConflictHint" xml:space="preserve">
+    <value>请先升级或移除下列包，再重试：</value>
+  </data>
+  <data name="ProjectDetail.Reinstall" xml:space="preserve">
+    <value>重新安装</value>
+  </data>
+  <data name="ProjectDetail.UnlockedHint" xml:space="preserve">
+    <value>该包未登记在 VPM 清单中，请通过 Unity 的包管理器管理或移除。</value>
+  </data>
+  <data name="ProjectDetail.CustomTag" xml:space="preserve">
+    <value>不在仓库</value>
+  </data>
+  <data name="ProjectDetail.Apply" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="ProjectDetail.Apply.All" xml:space="preserve">
+    <value>全部应用</value>
+  </data>
+  <data name="ProjectDetail.Apply.OnlyThis" xml:space="preserve">
+    <value>单独应用</value>
+  </data>
+  <data name="ProjectDetail.Applied" xml:space="preserve">
+    <value>变更已应用。</value>
+  </data>
+  <data name="ProjectDetail.AppliedWithLeftovers" xml:space="preserve">
+    <value>变更已应用，{0} 个历史文件删不掉，通常是被 Unity 占着。</value>
+  </data>
+  <data name="ProjectDetail.ApplyFailed" xml:space="preserve">
+    <value>应用变更失败：{0}</value>
+  </data>
+  <data name="ProjectDetail.Cancelled" xml:space="preserve">
+    <value>已取消</value>
+  </data>
+  <data name="ProjectDetail.InstallingDependencies" xml:space="preserve">
+    <value>正在安装依赖包…</value>
+  </data>
+  <data name="ProjectDetail.Backup" xml:space="preserve">
+    <value>备份</value>
+  </data>
+  <data name="Unity.StartingHub" xml:space="preserve">
+    <value>正在启动 Unity Hub…</value>
+  </data>
+  <data name="Unity.Hub.NotFound" xml:space="preserve">
+    <value>未找到 Unity Hub，这次启动的 Unity 可能没登录账号。请在设置里填 Unity Hub 路径。</value>
+  </data>
+  <data name="Unity.Hub.Failed" xml:space="preserve">
+    <value>Unity Hub 启动失败，这次 Unity 可能没登录账号。</value>
+  </data>
+  <data name="Unity.Hub.Timeout" xml:space="preserve">
+    <value>Unity Hub 启动超时，这次 Unity 可能没登录账号。</value>
+  </data>
+  <data name="Unity.BringToFront.BroughtToFront" xml:space="preserve">
+    <value>Unity 窗口已置前。</value>
+  </data>
+  <data name="Unity.BringToFront.FailedToBringToFront" xml:space="preserve">
+    <value>已找到 Unity 窗口，但系统不让它抢焦点。任务栏图标在闪，点一下即可切换。</value>
+  </data>
+  <data name="Unity.BringToFront.WindowNotFound" xml:space="preserve">
+    <value>没找到该项目的 Unity 窗口。可能已关闭，或同时开了多个项目分不清，请从任务栏切换。</value>
+  </data>
+  <data name="ProjectDetail.UnityArguments" xml:space="preserve">
+    <value>Unity 启动参数</value>
+  </data>
+  <data name="ProjectDetail.UnityArgumentsHint" xml:space="preserve">
+    <value>每行一条，追加在 -projectPath 之后。留空用设置里的全局参数。</value>
+  </data>
+  <data name="ProjectDetail.UnityUpgrade.Title" xml:space="preserve">
+    <value>使用更高版本的 Unity</value>
+  </data>
+  <data name="ProjectDetail.UnityUpgrade.Message" xml:space="preserve">
+    <value>选择的 Unity {0} 高于项目当前的 {1}。项目的 Unity 升级会在 Unity 中完成，请先备份项目。</value>
+  </data>
+  <data name="ProjectDetail.UnityUpgrade.Ok" xml:space="preserve">
+    <value>知道了</value>
+  </data>
+  <data name="ProjectDetail.UnityUpgrade.Backup" xml:space="preserve">
+    <value>备份</value>
+  </data>
+  <data name="ProjectDetail.UnityEditor" xml:space="preserve">
+    <value>Unity 编辑器版本</value>
+  </data>
+  <data name="ProjectDetail.UnityInstallInHub" xml:space="preserve">
+    <value>用 Unity Hub 安装这个版本</value>
+  </data>
+  <data name="ProjectDetail.BackupDone" xml:space="preserve">
+    <value>备份完成：{0}</value>
+  </data>
+  <data name="ProjectDetail.Copy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="ProjectDetail.CreateTemplate" xml:space="preserve">
+    <value>新建模板</value>
+  </data>
+  <data name="ProjectDetail.Template.ConfirmMessage" xml:space="preserve">
+    <value>是否以「{0}」项目为蓝本新建模板？</value>
+  </data>
+  <data name="ProjectDetail.Template.ConfirmButton" xml:space="preserve">
+    <value>新建</value>
+  </data>
+  <data name="ProjectDetail.Template.Saved" xml:space="preserve">
+    <value>已按当前项目创建模板「{0}」。</value>
+  </data>
+  <data name="ProjectDetail.Template.Failed" xml:space="preserve">
+    <value>创建模板失败：{0}</value>
+  </data>
+  <data name="ProjectDetail.Browse" xml:space="preserve">
+    <value>浏览</value>
+  </data>
+  <data name="ProjectDetail.Copy.Title" xml:space="preserve">
+    <value>复制项目</value>
+  </data>
+  <data name="ProjectDetail.Copy.Hint" xml:space="preserve">
+    <value>连 Library 一起复制，复制完可直接打开，但很占空间。</value>
+  </data>
+  <data name="ProjectDetail.Copy.Destination" xml:space="preserve">
+    <value>复制到</value>
+  </data>
+  <data name="ProjectDetail.Copy.BadTarget" xml:space="preserve">
+    <value>请选择原项目以外的新目录或空目录。</value>
+  </data>
+  <data name="ProjectDetail.Copy.Confirm" xml:space="preserve">
+    <value>确认复制</value>
+  </data>
+  <data name="ProjectDetail.Copy.Working" xml:space="preserve">
+    <value>正在复制到 {0}…</value>
+  </data>
+  <data name="ProjectDetail.Copy.Done" xml:space="preserve">
+    <value>已复制到 {0}，并加入项目列表。</value>
+  </data>
+  <data name="ProjectDetail.Copy.Failed" xml:space="preserve">
+    <value>复制失败：{0}</value>
+  </data>
+  <data name="ProjectDetail.BackupFailed" xml:space="preserve">
+    <value>备份失败：{0}</value>
+  </data>
+  <data name="ProjectDetail.RepositoriesRefreshed" xml:space="preserve">
+    <value>仓库已刷新，重新打开项目详情可查看最新的软件包版本。</value>
+  </data>
+  <data name="ProjectDetail.NeedsResolve" xml:space="preserve">
+    <value>清单和实际安装内容对不上，请尝试手动安装：
+{0}</value>
+  </data>
+  <data name="ProjectDetail.Resolve" xml:space="preserve">
+    <value>重新对齐</value>
+  </data>
+  <data name="ProjectDetail.MissingDependencies" xml:space="preserve">
+    <value>仓库里没有这些包：{0}</value>
+  </data>
+  <data name="ProjectDetail.NotInstalled" xml:space="preserve">
+    <value>这些包不在清单里：{0}</value>
+  </data>
+  <data name="ProjectDetail.Change.AddDependency" xml:space="preserve">
+    <value>将「{0}」写入依赖清单</value>
+  </data>
+  <data name="ProjectDetail.Change.Remove.Requested" xml:space="preserve">
+    <value>移除「{0}」</value>
+  </data>
+  <data name="ProjectDetail.Change.Remove.Legacy" xml:space="preserve">
+    <value>移除「{0}」，已被新包取代</value>
+  </data>
+  <data name="ProjectDetail.Change.Remove.Unused" xml:space="preserve">
+    <value>移除「{0}」，不再被依赖</value>
+  </data>
+  <data name="ProjectDetail.Change.RemoveLegacyAsset" xml:space="preserve">
+    <value>清理 {0}，「{1}」遗留的历史文件</value>
+  </data>
+  <data name="ProjectDetail.Conflict.Unity" xml:space="preserve">
+    <value>「{0}」与当前的 Unity 版本不兼容。</value>
+  </data>
+  <data name="ProjectDetail.Conflict.Packages" xml:space="preserve">
+    <value>「{1}」依赖「{0}」，移除后「{1}」会缺依赖。</value>
+  </data>
+  <data name="ProjectDetail.Conflict.Root" xml:space="preserve">
+    <value>项目清单 dependencies 对「{0}」的版本要求无法满足。</value>
+  </data>
+  <data name="ProjectDetail.Conflict.Unlocked" xml:space="preserve">
+    <value>未登记的「{0}」将移出 Packages，应用成功后尝试删除。</value>
+  </data>
+  <data name="Backups.Subtitle" xml:space="preserve">
+    <value>所有项目的备份。</value>
+  </data>
+  <data name="Backups.SearchPlaceholder" xml:space="preserve">
+    <value>搜索项目名</value>
+  </data>
+  <data name="Backups.Sort.Newest" xml:space="preserve">
+    <value>新到旧</value>
+  </data>
+  <data name="Backups.Sort.Oldest" xml:space="preserve">
+    <value>旧到新</value>
+  </data>
+  <data name="Backups.OpenDirectory" xml:space="preserve">
+    <value>打开备份目录</value>
+  </data>
+  <data name="Backups.FileMoved" xml:space="preserve">
+    <value>文件被挪动</value>
+  </data>
+  <data name="Backups.Import" xml:space="preserve">
+    <value>导入备份压缩包</value>
+  </data>
+  <data name="Backups.Import.PickTitle" xml:space="preserve">
+    <value>选择备份压缩包</value>
+  </data>
+  <data name="Backups.Import.NoticeTitle" xml:space="preserve">
+    <value>导入备份压缩包</value>
+  </data>
+  <data name="Backups.Import.NoticeMessage" xml:space="preserve">
+    <value>导入会把压缩包复制到备份目录，不会删除原压缩包文件。请确保备份目录所在的磁盘空间充足。</value>
+  </data>
+  <data name="Backups.Import.NoticeButton" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="Backups.Import.Done" xml:space="preserve">
+    <value>已导入 {0} 个备份</value>
+  </data>
+  <data name="Backups.Import.Partial" xml:space="preserve">
+    <value>已导入 {0} 个备份，{1} 个失败</value>
+  </data>
+  <data name="Backups.Import.None" xml:space="preserve">
+    <value>没有导入任何备份</value>
+  </data>
+  <data name="Backups.Empty" xml:space="preserve">
+    <value>暂无备份。</value>
+  </data>
+  <data name="Backups.NoMatch" xml:space="preserve">
+    <value>没有匹配的备份。</value>
+  </data>
+  <data name="Backups.IndexFailed" xml:space="preserve">
+    <value>备份文件已保存，但未能加入备份列表。文件位于 {0}</value>
+  </data>
+  <data name="Backups.Restore" xml:space="preserve">
+    <value>还原</value>
+  </data>
+  <data name="Backups.Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Backups.Restore.PickTitle" xml:space="preserve">
+    <value>选择还原到哪个目录</value>
+  </data>
+  <data name="Backups.Restore.ConfirmTitle" xml:space="preserve">
+    <value>还原备份</value>
+  </data>
+  <data name="Backups.Restore.ConfirmButton" xml:space="preserve">
+    <value>还原</value>
+  </data>
+  <data name="Backups.Restore.Target" xml:space="preserve">
+    <value>将解压到：{0}</value>
+  </data>
+  <data name="Backups.Restore.UnityRunning" xml:space="preserve">
+    <value>Unity 或 Unity Hub 正在运行，请先关闭再继续。</value>
+  </data>
+  <data name="Backups.Restore.Caches" xml:space="preserve">
+    <value>如果备份不含 Library，还原后着色器等缓存要重建，第一次打开会比较慢。</value>
+  </data>
+  <data name="Backups.Status.Restoring" xml:space="preserve">
+    <value>正在还原「{0}」…</value>
+  </data>
+  <data name="Backups.Status.Restored" xml:space="preserve">
+    <value>已还原到 {0}，并加入项目列表。</value>
+  </data>
+  <data name="Backups.Status.RestoredAlreadyListed" xml:space="preserve">
+    <value>已还原到 {0}，该目录已在项目列表中。</value>
+  </data>
+  <data name="Backups.Status.RestoredNotListed" xml:space="preserve">
+    <value>已还原到 {0}，但没有加入项目列表。</value>
+  </data>
+  <data name="Backups.Status.RestoreFailed" xml:space="preserve">
+    <value>还原失败：{0}</value>
+  </data>
+  <data name="Backups.Status.Deleted" xml:space="preserve">
+    <value>已把「{0}」移到回收站</value>
+  </data>
+  <data name="Backups.Status.DeleteFailed" xml:space="preserve">
+    <value>删除备份失败：{0}</value>
+  </data>
+  <data name="Backups.Delete.ConfirmTitle" xml:space="preserve">
+    <value>删除备份</value>
+  </data>
+  <data name="Backups.Delete.ConfirmMessage" xml:space="preserve">
+    <value>「{0}」将被移到回收站。</value>
+  </data>
+  <data name="Backups.Delete.ConfirmButton" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Backups.Note" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="Backups.Note.Title.Edit" xml:space="preserve">
+    <value>修改备注</value>
+  </data>
+  <data name="Backups.Note.Hint" xml:space="preserve">
+    <value>可以留空。</value>
+  </data>
+  <data name="Backups.Note.Start" xml:space="preserve">
+    <value>开始备份</value>
+  </data>
+  <data name="Backups.Note.Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Backups.Status.NoteSaved" xml:space="preserve">
+    <value>备注已保存</value>
+  </data>
+  <data name="Backups.Export" xml:space="preserve">
+    <value>导出</value>
+  </data>
+  <data name="Backups.Export.PickTitle" xml:space="preserve">
+    <value>选择导出目录</value>
+  </data>
+  <data name="Backups.Export.OverwriteTitle" xml:space="preserve">
+    <value>覆盖已有文件</value>
+  </data>
+  <data name="Backups.Export.OverwriteMessage" xml:space="preserve">
+    <value>「{0}」已存在，是否覆盖？</value>
+  </data>
+  <data name="Backups.Export.OverwriteButton" xml:space="preserve">
+    <value>覆盖</value>
+  </data>
+  <data name="Backups.Status.Exported" xml:space="preserve">
+    <value>已导出到 {0}</value>
+  </data>
+  <data name="Backups.Status.ExportSameFolder" xml:space="preserve">
+    <value>备份已在该目录中</value>
+  </data>
+  <data name="Backups.Status.ExportFailed" xml:space="preserve">
+    <value>导出失败：{0}</value>
+  </data>
+  <data name="Placeholder.Title" xml:space="preserve">
+    <value>尚未实现</value>
+  </data>
+  <data name="Placeholder.Body" xml:space="preserve">
+    <value>此页面将在项目的后续阶段实现。</value>
+  </data>
+  <data name="Settings.Subtitle" xml:space="preserve">
+    <value>外观、网络、Unity、项目、备份与文件关联。</value>
+  </data>
+  <data name="Settings.Appearance" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="Settings.Theme" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="Settings.Theme.System" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="Settings.Theme.Light" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="Settings.Theme.Dark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="Settings.ThemeHint" xml:space="preserve">
+    <value>切换浅色、深色或跟随系统。</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Settings.LanguageHint" xml:space="preserve">
+    <value>界面与提示使用的语言。</value>
+  </data>
+  <data name="Settings.Language.System" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="Settings.ButtonColor" xml:space="preserve">
+    <value>按钮颜色</value>
+  </data>
+  <data name="Settings.ButtonColorHint" xml:space="preserve">
+    <value>主按钮与强调色使用的配色。</value>
+  </data>
+  <data name="Settings.ButtonColor.Diamond" xml:space="preserve">
+    <value>深邃蓝</value>
+  </data>
+  <data name="Settings.ButtonColor.Bilibili" xml:space="preserve">
+    <value>哔哩粉</value>
+  </data>
+  <data name="Settings.ButtonColor.Grass" xml:space="preserve">
+    <value>草原绿</value>
+  </data>
+  <data name="Settings.ButtonColor.System" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="Settings.Animation" xml:space="preserve">
+    <value>界面动画</value>
+  </data>
+  <data name="Settings.AnimationHint" xml:space="preserve">
+    <value>页面切换与弹窗的过渡动画。</value>
+  </data>
+  <data name="Settings.Prerelease" xml:space="preserve">
+    <value>使用 beta 版的包</value>
+  </data>
+  <data name="Settings.PrereleaseHint" xml:space="preserve">
+    <value>搜索和安装时会包含 beta 版本。</value>
+  </data>
+  <data name="Settings.Logs" xml:space="preserve">
+    <value>日志</value>
+  </data>
+  <data name="Settings.LogsLevel" xml:space="preserve">
+    <value>日志级别</value>
+  </data>
+  <data name="Settings.LogsLevelHint" xml:space="preserve">
+    <value>写进日志文件的最低级别。</value>
+  </data>
+  <data name="Settings.LogsRetention" xml:space="preserve">
+    <value>保留份数</value>
+  </data>
+  <data name="Settings.LogsRetentionHint" xml:space="preserve">
+    <value>每次启动生成一份，只留最近若干份。</value>
+  </data>
+  <data name="Settings.Network" xml:space="preserve">
+    <value>网络</value>
+  </data>
+  <data name="Settings.Proxy" xml:space="preserve">
+    <value>使用代理</value>
+  </data>
+  <data name="Settings.ProxyHint" xml:space="preserve">
+    <value>访问仓库与下载均经此代理。</value>
+  </data>
+  <data name="Settings.Backup" xml:space="preserve">
+    <value>备份</value>
+  </data>
+  <data name="Settings.Links" xml:space="preserve">
+    <value>文件关联</value>
+  </data>
+  <data name="Settings.UseForVccProtocol" xml:space="preserve">
+    <value>使用本程序打开 vcc:// 链接</value>
+  </data>
+  <data name="Settings.UseForAlcomTemplate" xml:space="preserve">
+    <value>使用本程序打开 .vrclearn-template</value>
+  </data>
+  <data name="Settings.UseForAlcomTemplateHint" xml:space="preserve">
+    <value>双击 .vrclearn-template 文件直接导入。</value>
+  </data>
+  <data name="Settings.UseForVccProtocolHint" xml:space="preserve">
+    <value>可从浏览器快速添加仓库。</value>
+  </data>
+  <data name="Settings.BackupFormat" xml:space="preserve">
+    <value>压缩方式</value>
+  </data>
+  <data name="Settings.BackupFormat.Default" xml:space="preserve">
+    <value>标准压缩</value>
+  </data>
+  <data name="Settings.BackupFormat.Store" xml:space="preserve">
+    <value>不压缩，速度优先</value>
+  </data>
+  <data name="Settings.BackupFormat.Best" xml:space="preserve">
+    <value>最大压缩，体积优先</value>
+  </data>
+  <data name="Settings.BackupFormatHint" xml:space="preserve">
+    <value>备份时可选择包含 Library。始终排除根目录下的 Logs、obj、Temp 以及所有 .git 目录。</value>
+  </data>
+  <data name="Settings.BackupDirectory" xml:space="preserve">
+    <value>备份目录</value>
+  </data>
+  <data name="Settings.BackupDirectoryHint" xml:space="preserve">
+    <value>默认是本程序数据目录下的 Backup/；迁移后的旧配置仍指向原来的 VCC 备份目录。备份可能到几 GB，建议换到别的盘。</value>
+  </data>
+  <data name="Settings.BackupPath.ConfirmTitle" xml:space="preserve">
+    <value>迁移备份</value>
+  </data>
+  <data name="Settings.BackupPath.ConfirmMessage" xml:space="preserve">
+    <value>把当前备份目录中记录的 {0} 个备份迁移到：
+
+{1}
+
+只迁移本程序记录过的备份，目录里的其他文件不会动。同名文件会被覆盖。</value>
+  </data>
+  <data name="Settings.BackupPath.ConfirmButton" xml:space="preserve">
+    <value>迁移</value>
+  </data>
+  <data name="Settings.BackupPath.Reset" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="Settings.BackupPath.ResetTitle" xml:space="preserve">
+    <value>重置备份目录</value>
+  </data>
+  <data name="Settings.BackupPath.ResetMessage" xml:space="preserve">
+    <value>把当前备份目录中记录的 {0} 个备份迁回默认位置：
+
+{1}
+
+只迁移本程序记录过的备份，目录里的其他文件不会动。同名文件会被覆盖。</value>
+  </data>
+  <data name="Settings.BackupPath.ResetButton" xml:space="preserve">
+    <value>重置并迁移</value>
+  </data>
+  <data name="Settings.BackupPath.EmptyTitle" xml:space="preserve">
+    <value>更换备份目录</value>
+  </data>
+  <data name="Settings.BackupPath.EmptyMessage" xml:space="preserve">
+    <value>当前备份目录没有可迁移的备份，是否切换到：
+
+{0}</value>
+  </data>
+  <data name="Settings.BackupPath.EmptyButton" xml:space="preserve">
+    <value>切换</value>
+  </data>
+  <data name="Settings.BackupPath.Migrating" xml:space="preserve">
+    <value>正在迁移备份…</value>
+  </data>
+  <data name="Settings.BackupPath.Migrated" xml:space="preserve">
+    <value>已迁移 {0} 个备份（{1}）</value>
+  </data>
+  <data name="Settings.BackupPath.Failed" xml:space="preserve">
+    <value>迁移备份失败：{0}</value>
+  </data>
+  <data name="Settings.BackupPath.Overlapping" xml:space="preserve">
+    <value>新旧备份目录不能相同，也不能互相包含。</value>
+  </data>
+  <data name="Settings.BackupPath.Switched" xml:space="preserve">
+    <value>已切换备份目录</value>
+  </data>
+  <data name="Settings.Unity" xml:space="preserve">
+    <value>Unity</value>
+  </data>
+  <data name="Settings.UnityHub" xml:space="preserve">
+    <value>Unity Hub 路径</value>
+  </data>
+  <data name="Settings.Browse" xml:space="preserve">
+    <value>浏览</value>
+  </data>
+  <data name="Settings.UnityEditors" xml:space="preserve">
+    <value>手动添加的编辑器</value>
+  </data>
+  <data name="Settings.UnityEditorsHint" xml:space="preserve">
+    <value>自动检测只覆盖 Unity Hub 装的版本，别的位置的编辑器在这里加。本程序使用 VRChat SDK 支持的 Unity 版本。</value>
+  </data>
+  <data name="Settings.UnityEditorsEmpty" xml:space="preserve">
+    <value>尚未手动指定编辑器。</value>
+  </data>
+  <data name="Settings.UnityEditorsAdd" xml:space="preserve">
+    <value>添加编辑器</value>
+  </data>
+  <data name="Settings.UnityEditor.Added" xml:space="preserve">
+    <value>已添加 Unity {0}</value>
+  </data>
+  <data name="Settings.UnityEditor.Unrecognized" xml:space="preserve">
+    <value>{0} 不是 Unity 编辑器，未添加</value>
+  </data>
+  <data name="Settings.UnityEditor.WarningTitle" xml:space="preserve">
+    <value>Unity 版本提示</value>
+  </data>
+  <data name="Settings.UnityEditor.Warning" xml:space="preserve">
+    <value>本软件使用 VRChat SDK 支持的 Unity 版本，继续使用添加的版本可能会造成未知后果。</value>
+  </data>
+  <data name="Settings.UnityEditor.AddAnyway" xml:space="preserve">
+    <value>仍然添加</value>
+  </data>
+  <data name="Settings.UnityArguments" xml:space="preserve">
+    <value>启动参数</value>
+  </data>
+  <data name="Settings.UnityArgumentsHint" xml:space="preserve">
+    <value>每行一条，追加在 -projectPath 之后。留空则不附加。</value>
+  </data>
+  <data name="Settings.UnityHubAccess" xml:space="preserve">
+    <value>获取编辑器列表的方式</value>
+  </data>
+  <data name="Settings.UnityHubAccess.ReadConfig" xml:space="preserve">
+    <value>读取配置文件</value>
+  </data>
+  <data name="Settings.UnityHubAccess.CallHub" xml:space="preserve">
+    <value>调用 Unity Hub</value>
+  </data>
+  <data name="Settings.UnityHubAccessHint" xml:space="preserve">
+    <value>读配置文件更快；调 Unity Hub 慢，但读不出来时能用。</value>
+  </data>
+  <data name="Settings.UnityHubRefresh" xml:space="preserve">
+    <value>重新检测</value>
+  </data>
+  <data name="Settings.UnityHubNotFound" xml:space="preserve">
+    <value>未找到</value>
+  </data>
+  <data name="Settings.Data" xml:space="preserve">
+    <value>项目与包</value>
+  </data>
+  <data name="Settings.About" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="Settings.SoftwareName" xml:space="preserve">
+    <value>软件名称</value>
+  </data>
+  <data name="Settings.Licenses" xml:space="preserve">
+    <value>开源许可</value>
+  </data>
+  <data name="Settings.Repository" xml:space="preserve">
+    <value>开源仓库</value>
+  </data>
+  <data name="Settings.Feedback" xml:space="preserve">
+    <value>反馈</value>
+  </data>
+  <data name="Settings.Version" xml:space="preserve">
+    <value>当前版本</value>
+  </data>
+  <data name="Settings.CheckUpdate" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="Settings.Update.UpToDate" xml:space="preserve">
+    <value>已是最新版</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>下载新版 v{0}</value>
+  </data>
+  <data name="Settings.Update.Failed" xml:space="preserve">
+    <value>检查失败</value>
+  </data>
+  <data name="Startup.Update.Title" xml:space="preserve">
+    <value>发现新版本</value>
+  </data>
+  <data name="Startup.Update.Message" xml:space="preserve">
+    <value>检查到程序有新版本，为确保稳定运行，建议尽快更新。</value>
+  </data>
+  <data name="Startup.Update.GetLatest" xml:space="preserve">
+    <value>获取新版</value>
+  </data>
+  <data name="Settings.DataDirectory" xml:space="preserve">
+    <value>数据目录</value>
+  </data>
+  <data name="Settings.OpenDataDirectory" xml:space="preserve">
+    <value>打开目录</value>
+  </data>
+  <data name="Settings.ManagerBackup" xml:space="preserve">
+    <value>启动器备份</value>
+  </data>
+  <data name="Settings.ManagerBackupHint" xml:space="preserve">
+    <value>备份包含设置、仓库列表、模板与资源库记录，不含项目文件、封面与缓存。</value>
+  </data>
+  <data name="Settings.ManagerBackup.Backup" xml:space="preserve">
+    <value>备份</value>
+  </data>
+  <data name="Settings.ManagerBackup.Restore" xml:space="preserve">
+    <value>恢复</value>
+  </data>
+  <data name="Settings.ConfigBackupHint" xml:space="preserve">
+    <value>备份配置包含设置、仓库列表、模板与资源库记录，不含封面、项目文件与缓存。</value>
+  </data>
+  <data name="Settings.ConfigBackup" xml:space="preserve">
+    <value>备份配置</value>
+  </data>
+  <data name="Settings.ConfigBackup.Empty" xml:space="preserve">
+    <value>没有可备份的文件</value>
+  </data>
+  <data name="Settings.ConfigBackup.Done" xml:space="preserve">
+    <value>已备份 {0} 个文件（{1}）到：{2}</value>
+  </data>
+  <data name="Settings.ConfigBackup.Failed" xml:space="preserve">
+    <value>备份配置失败：{0}</value>
+  </data>
+  <data name="Settings.ConfigBusy" xml:space="preserve">
+    <value>配置备份或恢复正在进行，请稍候。</value>
+  </data>
+  <data name="Settings.ConfigRestore" xml:space="preserve">
+    <value>恢复配置</value>
+  </data>
+  <data name="Settings.ConfigRestore.PickTitle" xml:space="preserve">
+    <value>选择备份压缩包</value>
+  </data>
+  <data name="Settings.ConfigRestore.Hint" xml:space="preserve">
+    <value>恢复会覆盖当前配置。</value>
+  </data>
+  <data name="Settings.ConfigRestore.ConfirmTitle" xml:space="preserve">
+    <value>恢复配置</value>
+  </data>
+  <data name="Settings.ConfigRestore.ConfirmMessage" xml:space="preserve">
+    <value>恢复会覆盖当前配置，继续？</value>
+  </data>
+  <data name="Settings.ConfigRestore.ConfirmButton" xml:space="preserve">
+    <value>恢复</value>
+  </data>
+  <data name="Settings.ConfigRestore.Empty" xml:space="preserve">
+    <value>压缩包里没有可恢复的文件</value>
+  </data>
+  <data name="Settings.ConfigRestore.DoneTitle" xml:space="preserve">
+    <value>恢复配置</value>
+  </data>
+  <data name="Settings.ConfigRestore.Done" xml:space="preserve">
+    <value>已恢复 {0} 个文件。需要重启程序才能应用恢复的配置。</value>
+  </data>
+  <data name="Settings.ConfigRestore.Partial" xml:space="preserve">
+    <value>已恢复 {0} 个文件，{1} 个失败。需要重启程序才能应用恢复的配置。</value>
+  </data>
+  <data name="Settings.ConfigRestore.Restart" xml:space="preserve">
+    <value>立即重启</value>
+  </data>
+  <data name="Settings.ConfigRestore.RestartFailed" xml:space="preserve">
+    <value>重启失败，请手动关闭并重新打开程序。</value>
+  </data>
+  <data name="Settings.ConfigRestore.Failed" xml:space="preserve">
+    <value>恢复配置失败：{0}</value>
+  </data>
+  <data name="Settings.Cache" xml:space="preserve">
+    <value>包缓存</value>
+  </data>
+  <data name="Settings.Cache.Hint" xml:space="preserve">
+    <value>从仓库下载的包文件。清理后下次安装会重新下载，仓库清单不受影响。</value>
+  </data>
+  <data name="Settings.Cache.Clear" xml:space="preserve">
+    <value>清理包缓存</value>
+  </data>
+  <data name="Settings.Cache.ClearTitle" xml:space="preserve">
+    <value>清理包缓存</value>
+  </data>
+  <data name="Settings.Cache.ClearMessage" xml:space="preserve">
+    <value>将删除 {0} 的包缓存；下次装这些包会重新下载。仓库清单和缓存目录中的其他文件不受影响。</value>
+  </data>
+  <data name="Settings.CachePath" xml:space="preserve">
+    <value>包缓存目录</value>
+  </data>
+  <data name="Settings.CachePath.ConfirmTitle" xml:space="preserve">
+    <value>迁移包缓存</value>
+  </data>
+  <data name="Settings.CachePath.ConfirmMessage" xml:space="preserve">
+    <value>把已下载的包文件迁移到：
+
+{0}
+
+同名文件会被覆盖。该位置只对本程序生效。</value>
+  </data>
+  <data name="Settings.CachePath.Reset" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="Settings.CachePath.ResetTitle" xml:space="preserve">
+    <value>重置包缓存目录</value>
+  </data>
+  <data name="Settings.CachePath.ResetMessage" xml:space="preserve">
+    <value>把包缓存迁回默认位置：
+
+{0}
+
+同名文件会被覆盖。</value>
+  </data>
+  <data name="Settings.CachePath.ResetButton" xml:space="preserve">
+    <value>重置并迁移</value>
+  </data>
+  <data name="Settings.CachePath.ConfirmButton" xml:space="preserve">
+    <value>迁移</value>
+  </data>
+  <data name="Settings.CachePath.Migrating" xml:space="preserve">
+    <value>正在迁移包缓存…</value>
+  </data>
+  <data name="Settings.CachePath.Migrated" xml:space="preserve">
+    <value>已迁移 {0}</value>
+  </data>
+  <data name="Settings.CachePath.Failed" xml:space="preserve">
+    <value>迁移失败：{0}</value>
+  </data>
+  <data name="Settings.CachePath.Unsafe" xml:space="preserve">
+    <value>这个目录不能当包缓存：清理缓存时会连数据目录或备份一起删掉。</value>
+  </data>
+  <data name="Settings.CachePath.Overlapping" xml:space="preserve">
+    <value>新旧缓存目录不能相同，也不能互相包含。</value>
+  </data>
+  <data name="Plugins.Subtitle" xml:space="preserve">
+    <value>管理扩展功能</value>
+  </data>
+  <data name="Plugins.Empty" xml:space="preserve">
+    <value>还没有安装插件。用「从文件安装」添加 .vclplugin 插件包。</value>
+  </data>
+  <data name="Plugins.Search" xml:space="preserve">
+    <value>搜索插件</value>
+  </data>
+  <data name="Plugins.SearchEmpty" xml:space="preserve">
+    <value>没有匹配的插件。</value>
+  </data>
+  <data name="Plugins.Sort" xml:space="preserve">
+    <value>排序方式</value>
+  </data>
+  <data name="Plugins.Sort.Name" xml:space="preserve">
+    <value>插件名称</value>
+  </data>
+  <data name="Plugins.Sort.Installed" xml:space="preserve">
+    <value>安装时间</value>
+  </data>
+  <data name="Plugins.Sort.Enabled" xml:space="preserve">
+    <value>启用状态</value>
+  </data>
+  <data name="Plugins.Install" xml:space="preserve">
+    <value>从文件安装</value>
+  </data>
+  <data name="Plugins.OpenDirectory" xml:space="preserve">
+    <value>打开插件目录</value>
+  </data>
+  <data name="Plugins.Open" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="Plugins.Uninstall" xml:space="preserve">
+    <value>卸载</value>
+  </data>
+  <data name="Plugins.OpenData" xml:space="preserve">
+    <value>打开数据目录</value>
+  </data>
+  <data name="Plugins.ToggleHint" xml:space="preserve">
+    <value>启用或停用插件</value>
+  </data>
+  <data name="Plugins.InstallTitle" xml:space="preserve">
+    <value>选择插件包</value>
+  </data>
+  <data name="Plugins.FileFilter" xml:space="preserve">
+    <value>VCL 插件 (*.vclplugin)|*.vclplugin</value>
+  </data>
+  <data name="Plugins.LoadFailed" xml:space="preserve">
+    <value>读取插件列表失败：{0}</value>
+  </data>
+  <data name="Plugins.InstallInvalid" xml:space="preserve">
+    <value>插件包无效：{0}</value>
+  </data>
+  <data name="Plugins.InstallDone" xml:space="preserve">
+    <value>已安装插件 {0}</value>
+  </data>
+  <data name="Plugins.InstallPending" xml:space="preserve">
+    <value>插件 {0} 已就绪，重启后生效</value>
+  </data>
+  <data name="Plugins.InstallFailed" xml:space="preserve">
+    <value>安装插件失败：{0}</value>
+  </data>
+  <data name="Plugins.CheckUpdates" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="Plugins.CheckingUpdates" xml:space="preserve">
+    <value>检查插件更新</value>
+  </data>
+  <data name="Plugins.UpdateTo" xml:space="preserve">
+    <value>更新到 {0}</value>
+  </data>
+  <data name="Plugins.UpdateTitle" xml:space="preserve">
+    <value>更新插件</value>
+  </data>
+  <data name="Plugins.UpdateProgressTitle" xml:space="preserve">
+    <value>正在更新插件</value>
+  </data>
+  <data name="Plugins.UpdateProgress" xml:space="preserve">
+    <value>正在下载并安装「{0}」{1}…</value>
+  </data>
+  <data name="Plugins.UpdateMessage" xml:space="preserve">
+    <value>插件「{0}」有新版本：{1} → {2}。现在下载并安装？</value>
+  </data>
+  <data name="Plugins.UpdateMessageRunning" xml:space="preserve">
+    <value>插件「{0}」正在运行，更新会关闭它，重启程序后才能再次打开：{1} → {2}。现在下载并安装？</value>
+  </data>
+  <data name="Plugins.UpdateConfirm" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Plugins.UpdateDone" xml:space="preserve">
+    <value>插件 {0} 已更新到 {1}</value>
+  </data>
+  <data name="Plugins.UpdatePending" xml:space="preserve">
+    <value>插件 {0} 已下载，重启后生效</value>
+  </data>
+  <data name="Plugins.UpdateFailed" xml:space="preserve">
+    <value>更新插件失败：{0}</value>
+  </data>
+  <data name="Plugins.UpdatePackageMismatch" xml:space="preserve">
+    <value>下载的插件包与市场记录不一致，已取消更新。</value>
+  </data>
+  <data name="Plugins.UpdateCheckFound" xml:space="preserve">
+    <value>发现 {0} 个插件可以更新</value>
+  </data>
+  <data name="Plugins.UpdateCheckUpToDate" xml:space="preserve">
+    <value>插件已是最新版本</value>
+  </data>
+  <data name="Plugins.UpdateCheckNone" xml:space="preserve">
+    <value>没有可检查更新的插件</value>
+  </data>
+  <data name="Plugins.UpdateTooLarge" xml:space="preserve">
+    <value>插件包超过允许的大小</value>
+  </data>
+  <data name="Plugins.UpdateCheckFailed" xml:space="preserve">
+    <value>检查插件更新失败：{0}</value>
+  </data>
+  <data name="Plugins.UninstallTitle" xml:space="preserve">
+    <value>卸载插件</value>
+  </data>
+  <data name="Plugins.UninstallBlockedTitle" xml:space="preserve">
+    <value>无法卸载</value>
+  </data>
+  <data name="Plugins.UninstallMessage" xml:space="preserve">
+    <value>确定卸载「{0}」？插件文件与插件数据都会被删除。</value>
+  </data>
+  <data name="Plugins.UninstallDone" xml:space="preserve">
+    <value>已卸载插件 {0}</value>
+  </data>
+  <data name="Plugins.UninstallPending" xml:space="preserve">
+    <value>插件 {0} 正在运行，重启后删除</value>
+  </data>
+  <data name="Plugins.UninstallFailed" xml:space="preserve">
+    <value>卸载插件失败：{0}</value>
+  </data>
+  <data name="Plugins.UninstallEnabled" xml:space="preserve">
+    <value>请先停用插件再卸载。</value>
+  </data>
+  <data name="Plugins.OpenFailed" xml:space="preserve">
+    <value>打开插件失败：{0}</value>
+  </data>
+  <data name="Plugins.EnableTitle" xml:space="preserve">
+    <value>启用插件</value>
+  </data>
+  <data name="Plugins.RiskWarning" xml:space="preserve">
+    <value>请勿启用来路不明的插件，本程序无法确认其安全性。</value>
+  </data>
+  <data name="Plugins.EnableConfirm" xml:space="preserve">
+    <value>接受风险并继续</value>
+  </data>
+  <data name="Plugins.EnableFailed" xml:space="preserve">
+    <value>启用插件失败</value>
+  </data>
+  <data name="Plugins.EnableBlockedDependents" xml:space="preserve">
+    <value>这些已启用的插件依赖它：{0}</value>
+  </data>
+  <data name="Plugins.EnableBlockedMissing" xml:space="preserve">
+    <value>缺少依赖能力：{0}</value>
+  </data>
+  <data name="Plugins.Status.Missing" xml:space="preserve">
+    <value>缺少依赖：{0}</value>
+  </data>
+  <data name="Plugins.MissingProvider" xml:space="preserve">
+    <value>{0}（未启用）</value>
+  </data>
+  <data name="Plugins.Status.PendingRestart" xml:space="preserve">
+    <value>重启后生效</value>
+  </data>
+  <data name="Plugins.Status.Faulted" xml:space="preserve">
+    <value>加载失败：{0}</value>
+  </data>
+  <data name="Plugins.Status.Broken" xml:space="preserve">
+    <value>插件损坏</value>
+  </data>
+  <data name="Plugins.Trust.Title" xml:space="preserve">
+    <value>安装插件</value>
+  </data>
+  <data name="Plugins.Trust.Subtitle" xml:space="preserve">
+    <value>安装前请确认插件信息与来源。</value>
+  </data>
+  <data name="Plugins.Trust.WarningTitle" xml:space="preserve">
+    <value>安全提示</value>
+  </data>
+  <data name="Plugins.Trust.DetailsTitle" xml:space="preserve">
+    <value>插件信息</value>
+  </data>
+  <data name="Plugins.Trust.Install" xml:space="preserve">
+    <value>安装</value>
+  </data>
+  <data name="Plugins.Trust.None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="Plugins.Trust.NameLabel" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Plugins.Trust.IdLabel" xml:space="preserve">
+    <value>插件 ID</value>
+  </data>
+  <data name="Plugins.Trust.VersionLabel" xml:space="preserve">
+    <value>版本</value>
+  </data>
+  <data name="Plugins.Trust.SourceLabel" xml:space="preserve">
+    <value>来源</value>
+  </data>
+  <data name="Plugins.Source.Unknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="Plugins.Trust.RequiresLabel" xml:space="preserve">
+    <value>依赖能力</value>
+  </data>
+  <data name="Backups.Options.Title" xml:space="preserve">
+    <value>备份选项</value>
+  </data>
+  <data name="Backups.Options.Library" xml:space="preserve">
+    <value>包含 Library（含着色器缓存）</value>
+  </data>
+  <data name="Backups.Options.WithoutLibrary" xml:space="preserve">
+    <value>仅保留 Library 中的 LastSceneManagerSetup.txt。还原后 Unity 需要重建缓存。</value>
+  </data>
+  <data name="Backups.Options.Warning" xml:space="preserve">
+    <value>项目使用特殊或自定义着色器时，建议勾选此项；如不确定，请保持勾选。</value>
+  </data>
+  <data name="Projects.Status.BackedUpSkipped" xml:space="preserve">
+    <value>部分备份「{0}」，已跳过 {1} 个无法读取的 Library 文件。</value>
+  </data>
+  <data name="ProjectDetail.BackupDoneSkipped" xml:space="preserve">
+    <value>部分备份「{0}」，已跳过 {1} 个无法读取的 Library 文件。</value>
+  </data>
+  <data name="Templates.Status.NoDefaultManifest" xml:space="preserve">
+    <value>找不到适用于 Unity {0} 的标准包清单。请确认该 Unity 安装完整后重试。</value>
+  </data>
+  <data name="Plugins.Update" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="ProjectDetail.Batch.More" xml:space="preserve">
+    <value>更多批量操作</value>
+  </data>
+  <data name="ProjectDetail.Batch.InstallShort" xml:space="preserve">
+    <value>安装</value>
+  </data>
+  <data name="ProjectDetail.Batch.UpgradeShort" xml:space="preserve">
+    <value>升级</value>
+  </data>
+  <data name="ProjectDetail.Batch.ReinstallShort" xml:space="preserve">
+    <value>重新安装</value>
+  </data>
+  <data name="ProjectDetail.Batch.RemoveShort" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="ProjectDetail.Batch.ClearShort" xml:space="preserve">
+    <value>清空选择</value>
+  </data>
+  <data name="Settings.RepositoriesAndPlugins" xml:space="preserve">
+    <value>仓库与插件</value>
+  </data>
+  <data name="Settings.CheckFrequency" xml:space="preserve">
+    <value>检查频率</value>
+  </data>
+  <data name="Settings.CheckFrequencyHint" xml:space="preserve">
+    <value>启动时刷新仓库并检查插件更新的频率；启动检查为每次启动立即执行，关闭则不在启动时自动检查。</value>
+  </data>
+  <data name="Settings.CheckFrequency.Startup" xml:space="preserve">
+    <value>启动检查</value>
+  </data>
+  <data name="Settings.CheckFrequency.Daily" xml:space="preserve">
+    <value>每日检查</value>
+  </data>
+  <data name="Settings.CheckFrequency.Weekly" xml:space="preserve">
+    <value>每周检查</value>
+  </data>
+  <data name="Settings.CheckFrequency.Monthly" xml:space="preserve">
+    <value>每月检查</value>
+  </data>
+  <data name="Settings.CheckFrequency.Off" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Settings.ManualCheck" xml:space="preserve">
+    <value>手动检查</value>
+  </data>
+  <data name="Settings.ManualCheckHint" xml:space="preserve">
+    <value>立即刷新仓库并检查插件更新。</value>
+  </data>
+  <data name="Settings.CheckNow" xml:space="preserve">
+    <value>立即检查</value>
+  </data>
+</root>

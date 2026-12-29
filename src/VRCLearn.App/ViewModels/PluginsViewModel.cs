@@ -216,6 +216,13 @@ public sealed partial class PluginsViewModel : PageViewModelBase
         }
     }
 
+    public async Task CheckNowAsync()
+    {
+        Rebuild();
+
+        await CheckForUpdatesAsync(announce: true);
+    }
+
     [RelayCommand]
     private async Task CheckUpdates() => await CheckForUpdatesAsync(announce: true);
 
