@@ -39,6 +39,8 @@ public sealed partial class SettingsViewModel : ObservableObject
     private readonly IReadOnlyList<Option> _buttonColors;
     private readonly IReadOnlyList<Option> _backupFormats;
     private readonly IReadOnlyList<Option> _hubAccessMethods;
+    private readonly IReadOnlyList<Option> _checkFrequencies;
+    private readonly AutoCheckService _autoCheck;
 
     private bool _configBusy;
 
@@ -64,6 +66,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         DialogService dialogs,
         ToastService toasts,
         PackageCacheViewModel cache,
+        AutoCheckService autoCheck,
         ILogger<SettingsViewModel> logger)
     {
         _logger = logger;
@@ -71,6 +74,7 @@ public sealed partial class SettingsViewModel : ObservableObject
         _editorRegistration = editorRegistration;
         _dialogs = dialogs;
         _toasts = toasts;
+        _autoCheck = autoCheck;
         Cache = cache;
         _paths = paths;
         _store = store;
@@ -102,6 +106,15 @@ public sealed partial class SettingsViewModel : ObservableObject
             new("read-config", () => localization["Settings.UnityHubAccess.ReadConfig"]),
             new("call-hub", () => localization["Settings.UnityHubAccess.CallHub"]),
         ];
+        _checkFrequencies = LocalizedOptions.CheckFrequencies(localization);
+
+        _autoCheck.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(AutoCheckService.IsRunning))
+            {
+                CheckNowCommand.NotifyCanExecuteChanged();
+            }
+        };
 
         _selectedButtonColor = _store.Current.ButtonColor;
         _animationEnabled = _store.Current.AnimationEnabled;
@@ -109,6 +122,9 @@ public sealed partial class SettingsViewModel : ObservableObject
 
         (_proxyScheme, _proxyHost, _proxyPort) = ProxyAddress.Split(_store.Current.ProxyUrl);
         _selectedBackupFormat = _store.Current.BackupFormat;
+        _selectedCheckFrequency = _checkFrequencies.Any(x => x.Value == _store.Current.CheckFrequency)
+            ? _store.Current.CheckFrequency
+            : CheckSchedule.Startup;
 
         if (LogLevelFilter.IsSupported(_store.Current.LogsLevel))
         {
@@ -135,6 +151,7 @@ public sealed partial class SettingsViewModel : ObservableObject
             LocalizedOptions.Refresh(_buttonColors);
             LocalizedOptions.Refresh(_backupFormats);
             LocalizedOptions.Refresh(_hubAccessMethods);
+            LocalizedOptions.Refresh(_checkFrequencies);
         };
     }
 
@@ -238,6 +255,24 @@ public sealed partial class SettingsViewModel : ObservableObject
     public BackupDirectoryViewModel Backups { get; }
 
     public IReadOnlyList<Option> HubAccessMethods => _hubAccessMethods;
+
+    public IReadOnlyList<Option> CheckFrequencies => _checkFrequencies;
+
+    [ObservableProperty]
+    private string _selectedCheckFrequency = CheckSchedule.Startup;
+
+    partial void OnSelectedCheckFrequencyChanged(string value)
+    {
+        _store.Current.CheckFrequency = value;
+        _store.Save();
+
+        _logger.LogInformation("自动检查频率：{Frequency}", value);
+    }
+
+    [RelayCommand(CanExecute = nameof(CanCheckNow))]
+    private Task CheckNow() => _autoCheck.CheckNowAsync();
+
+    private bool CanCheckNow() => !_autoCheck.IsRunning;
 
     [ObservableProperty]
     private string _unityHubAccessMethod = "read-config";

@@ -15,26 +15,17 @@
 
 VRCLearn Launcher manages VPM repositories, packages and Unity projects in one place. It is an independent C#/WPF application, not affiliated with VRChat Inc. or Unity Technologies.
 
-> [!WARNING]
-> If you have already built up a large number of existing projects, we do not recommend switching to this tool. Please keep using the official VCC, ALCOM or similar tools.
-
-## Screenshots
-
-<p align="center">
-  <img src="docs/images/screenshots-en.png" alt="Projects and project detail">
-</p>
-
 ## Features
 
-- **Repositories** — add VPM repositories, search packages, install and upgrade with dependency resolution
-- **Projects** — list, create and favorite projects; launch Unity with a selected editor version; back up (optionally including Library), restore and export
+- **Repositories** — add VPM repositories, search, install and upgrade packages with dependency resolution, and open `vcc://vpm/addRepo` deep links
+- **Projects** — list, create, favorite and copy projects; launch Unity with a selected version; back up (optionally including Library), restore and import/export
 - **Resources** — manage local unitypackages with covers, tags, search and manuals
-- **Launcher backup** — back up and restore launcher configuration
-- **Templates** — import and create `.vrclearn-template` projects
-- **Plugins** — install `.vclplugin` extensions from local files or by drag-and-drop. Plugins are provided by the community and are not bundled (see [docs/plugins.md](docs/plugins.md))
-- **Desktop integration** — `vcc://` deep links and file associations
-- **Update check** — checks the latest GitHub release at most once a day at startup and links to the download page
-- **Localization** — Chinese and English, with custom language packs
+- **Templates** — import and create `.vrclearn-template` projects, with template file association
+- **Plugins** — install `.vclplugin` extensions from local files or by drag-and-drop, with marketplace updates
+- **Backups** — back up projects and launcher configuration
+- **Logs** — inspect runtime logs
+- **Updates** — check the latest GitHub release at most once a day at startup
+- **Localization** — Simplified Chinese, Traditional Chinese and English
 
 ## Install
 
@@ -43,49 +34,48 @@ Download `VRCLearnLauncher-<version>-win-x64-Setup.exe` from [Releases](https://
 - Windows 10 or later, x64
 - The .NET 10 desktop runtime is bundled; no separate installation is required
 
-The installer is not code-signed yet, so Windows SmartScreen may warn on first run. Choose "More info" and then "Run anyway".
+The installer is not code-signed, so Windows SmartScreen may warn on first run. Choose "More info" and then "Run anyway".
 
-## Build
+## Build from source
 
-Requirements:
+Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
-- Windows 10 or later, x64
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
-
-Restore and build the application project:
-
-```
-dotnet restore src/VRCLearn.App/VRCLearn.App.csproj
+```bash
 dotnet build src/VRCLearn.App/VRCLearn.App.csproj -c Release
 ```
 
-Run from source:
+Run:
 
-```
+```bash
 dotnet run --project src/VRCLearn.App/VRCLearn.App.csproj
 ```
 
 Published builds target `net10.0-windows` / `win-x64` and are self-contained.
 
-GitHub Actions builds the installer on pushes to `main`, `v*` tags, and manual runs; each run uploads the Setup executable as an artifact. A `v*` tag also creates a draft GitHub Release with the Setup executable and its SHA256 checksum.
+## Data directory
+
+Data lives in `%LocalAppData%\VRCLearnLauncher`:
+
+| Directory | Contents |
+|---|---|
+| `config\` | settings, resource list, plugin state |
+| `data\` | repositories, package cache, project backups, resources, templates, plugins |
+| `logs\` | runtime logs |
+
+Override it with the `--environment <path>` argument or the `VRCL_ENVIRONMENT` environment variable.
 
 ## Project layout
 
 | Path | Contents |
 |---|---|
-| `src/VRCLearn.App` | WPF application: views, view models, localization, themes |
+| `src/VRCLearn.App` | WPF application: views, view models, localization |
 | `src/VRCLearn.Core` | Platform-independent logic, BCL only |
 | `src/VRCLearn.Infrastructure` | Windows APIs, file system, HTTP, storage |
 | `src/VRCLearn.Plugin.Sdk` | Plugin contracts; the only assembly plugins compile against |
-| `plugin-template` | Copyable plugin project template |
+| `plugin-template/` | Copyable plugin template |
 
-Dependency direction: `App` → `Infrastructure` → `Core`; plugins → `VRCLearn.Plugin.Sdk` only. Plugin packaging is documented in [docs/plugins.md](docs/plugins.md).
-
-## Data directory
-
-Data lives in `%LocalAppData%\VRCLearnLauncher`: configuration in `config\`, data in `data\`, and logs in `logs\`. The first run automatically migrates configuration from older versions.
+Dependency direction: `App` → `Infrastructure` → `Core`; plugins → `VRCLearn.Plugin.Sdk` only. Plugin development is documented in [docs/plugins.md](docs/plugins.md).
 
 ## License
 
 [MIT](LICENSE). Third-party components and their licenses are listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
-

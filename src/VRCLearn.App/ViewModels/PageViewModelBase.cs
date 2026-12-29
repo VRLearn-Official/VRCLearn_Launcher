@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.Extensions.Logging;
 using VRCLearn.App.Services;
 using VRCLearn.Core.Configuration;
+using VRCLearn.Infrastructure.Storage;
 
 namespace VRCLearn.App.ViewModels;
 
@@ -68,6 +69,11 @@ public abstract partial class PageViewModelBase(ToastService toasts) : Observabl
             try
             {
                 await work();
+            }
+            catch (BackupIndexException exception)
+            {
+                Logger.LogWarning(exception, logMessage, target);
+                Status = Localization.Format("Backups.IndexFailed", exception.Message);
             }
             catch (InsufficientDiskSpaceException exception)
             {

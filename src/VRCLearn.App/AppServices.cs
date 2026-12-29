@@ -50,6 +50,7 @@ public static class AppServices
             .AddSingleton<UpdateService>()
             .AddSingleton<UpdateViewModel>()
             .AddSingleton<LocalizationService>()
+            .AddSingleton<AutoCheckService>()
             .AddSingleton<ThemeService>()
             .AddSingleton<AnimationService>()
             .AddSingleton<NavigationService>()

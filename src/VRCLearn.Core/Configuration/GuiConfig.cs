@@ -48,6 +48,11 @@ public sealed class GuiConfig : IJsonOnDeserialized
     /// <summary>日志保留份数，<c>0</c> 表示不删。</summary>
     public int LogsRetentionCount { get; set; } = 30;
 
+    /// <summary><c>startup</c> / <c>daily</c> / <c>weekly</c> / <c>monthly</c> / <c>off</c>。</summary>
+    public string CheckFrequency { get; set; } = "startup";
+
+    public DateTimeOffset LastCheckAt { get; set; }
+
     /// <summary>藏起来的仓库 id，照常更新与解析，只是不出现在可安装列表。</summary>
     public List<string> HiddenRepositories { get; set; } = [];
 
@@ -89,6 +94,7 @@ public sealed class GuiConfig : IJsonOnDeserialized
         PluginsSorting ??= "name";
         BackupsSorting ??= "newest";
         LogsLevel ??= "Information";
+        CheckFrequency ??= "startup";
         UnityHubAccessMethod ??= "read-config";
         CachePath ??= "";
         HiddenRepositories ??= [];
