@@ -324,7 +324,7 @@
   "Projects.Remove.ConfirmMessage": "「{0}」：从列表移除不动磁盘文件；从磁盘移除会删掉整个项目目录，无法恢复。",
   "Projects.Remove.ConfirmButton": "从列表移除",
   "Projects.Remove.DiskTitle": "从磁盘移除",
-  "Projects.Remove.DiskMessage": "将删除整个项目目录「{0}」，里面的文件都会消失，无法恢复。",
+  "Projects.Remove.DiskMessage": "将删除项目目录「{0}」（{1}）及其中的所有文件。此操作无法撤销。",
   "Projects.Remove.DiskButton": "从磁盘移除",
   "Projects.Remove.NoticeTitle": "无法移除",
   "Projects.Remove.UnityBusy": "Unity 或 Unity Hub 正在运行，请先关闭再继续。",

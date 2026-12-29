@@ -324,7 +324,7 @@
   "Projects.Remove.ConfirmMessage": "「{0}」：從列表移除不動磁碟檔案；從磁碟移除會刪掉整個專案目錄，無法還原。",
   "Projects.Remove.ConfirmButton": "從列表移除",
   "Projects.Remove.DiskTitle": "從磁碟移除",
-  "Projects.Remove.DiskMessage": "將刪除整個專案目錄「{0}」，裡面的檔案都會消失，無法還原。",
+  "Projects.Remove.DiskMessage": "將刪除專案目錄「{0}」（{1}）及其中的所有檔案。此操作無法復原。",
   "Projects.Remove.DiskButton": "從磁碟移除",
   "Projects.Remove.NoticeTitle": "無法移除",
   "Projects.Remove.UnityBusy": "Unity 或 Unity Hub 正在執行，請先關閉再繼續。",

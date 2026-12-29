@@ -243,7 +243,10 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
     {
         if (!_dialogs.ShowConfirm(
                 _localization["Projects.Remove.DiskTitle"],
-                _localization.Format("Projects.Remove.DiskMessage", project.Name),
+                _localization.Format(
+                    "Projects.Remove.DiskMessage",
+                    project.ProjectPath,
+                    _localization[$"ProjectType.{project.ProjectType}"]),
                 _localization["Projects.Remove.DiskButton"],
                 danger: true))
         {
