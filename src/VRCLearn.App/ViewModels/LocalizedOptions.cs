@@ -1,4 +1,5 @@
 using VRCLearn.App.Services;
+using VRCLearn.Core.Configuration;
 
 namespace VRCLearn.App.ViewModels;
 
@@ -25,6 +26,15 @@ internal static class LocalizedOptions
         new("bilibili", () => localization["Settings.ButtonColor.Bilibili"]),
         new("grass", () => localization["Settings.ButtonColor.Grass"]),
         new("system", () => localization["Settings.ButtonColor.System"]),
+    ];
+
+    public static IReadOnlyList<Option> CheckFrequencies(LocalizationService localization) =>
+    [
+        new(CheckSchedule.Startup, () => localization["Settings.CheckFrequency.Startup"]),
+        new(CheckSchedule.Daily, () => localization["Settings.CheckFrequency.Daily"]),
+        new(CheckSchedule.Weekly, () => localization["Settings.CheckFrequency.Weekly"]),
+        new(CheckSchedule.Monthly, () => localization["Settings.CheckFrequency.Monthly"]),
+        new(CheckSchedule.Off, () => localization["Settings.CheckFrequency.Off"]),
     ];
 
     public static void Refresh(IEnumerable<Option> options)

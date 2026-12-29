@@ -227,6 +227,9 @@ public sealed partial class RepositoriesViewModel : PageViewModelBase, IPageView
     [RelayCommand(CanExecute = nameof(CanRefresh))]
     private Task RefreshAsync() => RefreshRepositoriesAsync(announce: true);
 
+    public Task RefreshNowAsync(CancellationToken cancellationToken) =>
+        RefreshRepositoriesAsync(announce: true, cancellationToken);
+
     public async Task RefreshOnStartupAsync(CancellationToken cancellationToken)
     {
         if (_service.List().Any(x => x.Url is not null))
