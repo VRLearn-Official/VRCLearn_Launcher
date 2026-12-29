@@ -137,7 +137,7 @@ public sealed partial class RepositoriesViewModel : PageViewModelBase, IPageView
     void IReorderableList.Move(object item, int insertBefore) =>
         Move((RepositoryItemViewModel)item, insertBefore);
 
-    int IReorderableList.IndexOf(object item) => ((RepositoryItemViewModel)item).Index;
+    int IReorderableList.IndexOf(object item) => item is RepositoryItemViewModel repository ? repository.Index : -1;
 
     [RelayCommand]
     private void ToggleHidden(RepositoryItemViewModel repository)
