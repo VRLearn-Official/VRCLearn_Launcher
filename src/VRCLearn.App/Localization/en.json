@@ -23,6 +23,8 @@
   "Resources.Manage": "Manage",
   "Resources.ImportSelected": "Import selected",
   "Resources.New": "New resource",
+  "Resources.ReadOnly": "Library unavailable. Writes are disabled. Check resources.json and file permissions, then restart.",
+  "Resources.SaveFailed": "Save failed. The library was reloaded.",
   "Resources.Empty": "No resources yet. Choose New resource to add one.",
   "Resources.EmptyFiltered": "No resources match the current filters.",
   "Resources.Card.Expired": "Missing",

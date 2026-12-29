@@ -73,9 +73,9 @@ public sealed partial class ResourcesViewModel : PageViewModelBase, IPageViewMod
 
     public bool HasResources => Resources.Count > 0;
 
-    public string EmptyText => _all.Count == 0
-        ? _localization["Resources.Empty"]
-        : _localization["Resources.EmptyFiltered"];
+    public string EmptyText => _store.IsReadOnly
+        ? _localization["Resources.ReadOnly"]
+        : _localization[_all.Count == 0 ? "Resources.Empty" : "Resources.EmptyFiltered"];
 
     public int SelectedCount => _all.Count(x => x.IsSelected);
 
@@ -130,6 +130,12 @@ public sealed partial class ResourcesViewModel : PageViewModelBase, IPageViewMod
     [RelayCommand]
     private void NewResource()
     {
+        if (_store.IsReadOnly)
+        {
+            Status = _localization["Resources.ReadOnly"];
+            return;
+        }
+
         if (_dialogs.ShowResourceEditor(null)?.Result is { } result)
         {
             Save(result);
@@ -175,6 +181,12 @@ public sealed partial class ResourcesViewModel : PageViewModelBase, IPageViewMod
     [RelayCommand]
     private void ManageTags()
     {
+        if (_store.IsReadOnly)
+        {
+            Status = _localization["Resources.ReadOnly"];
+            return;
+        }
+
         _dialogs.ShowTagManager();
         Reload();
     }
@@ -235,9 +247,10 @@ public sealed partial class ResourcesViewModel : PageViewModelBase, IPageViewMod
         }
 
         _store.Current.Resources.RemoveAll(x => x.Id == definition.Id);
-        _store.DeleteCover(definition);
-        _store.Save();
-        Reload();
+        if (FinishSave(_store.Save()))
+        {
+            _store.DeleteCover(definition);
+        }
     }
 
     private void Save(ResourceEditResult result)
@@ -254,13 +267,21 @@ public sealed partial class ResourcesViewModel : PageViewModelBase, IPageViewMod
             collection.Resources.Add(result.Definition);
         }
 
-        if (result.CoverPng is { } png)
+        FinishSave(result.CoverPng is { } png
+            ? _store.TrySaveWithCover(result.Definition, png)
+            : _store.Save());
+    }
+
+    private bool FinishSave(bool saved)
+    {
+        if (!saved)
         {
-            _store.SaveCover(result.Definition, png);
+            Status = _localization["Resources.SaveFailed"];
+            _store.Reload();
         }
 
-        _store.Save();
         Reload();
+        return saved;
     }
 
     private async Task ImportAsync(IReadOnlyList<ResourceDefinition> definitions)

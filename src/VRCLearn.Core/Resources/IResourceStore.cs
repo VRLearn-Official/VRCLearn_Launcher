@@ -6,11 +6,13 @@ public interface IResourceStore
 
     void Reload();
 
-    void Save();
+    bool IsReadOnly { get; }
+
+    bool Save();
 
     string CoverPath(ResourceDefinition resource);
 
-    void SaveCover(ResourceDefinition resource, ReadOnlyMemory<byte> png);
+    bool TrySaveWithCover(ResourceDefinition resource, ReadOnlyMemory<byte> png);
 
     void DeleteCover(ResourceDefinition resource);
 }
