@@ -458,6 +458,7 @@
   "Backups.Import.None": "沒有匯入任何備份",
   "Backups.Empty": "目前沒有備份。",
   "Backups.NoMatch": "沒有符合的備份。",
+  "Backups.IndexFailed": "備份檔案已儲存，但無法加入備份清單。檔案位於 {0}",
   "Backups.Restore": "還原",
   "Backups.Delete": "刪除",
   "Backups.Restore.PickTitle": "選擇還原到哪個目錄",

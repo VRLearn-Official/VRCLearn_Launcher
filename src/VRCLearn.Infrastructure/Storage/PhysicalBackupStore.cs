@@ -39,8 +39,6 @@ public sealed class PhysicalBackupStore(
         System.IO.Directory.CreateDirectory(directory);
 
         var tempPath = Path.Combine(directory, $".{Guid.NewGuid():N}.tmp");
-        string? finalPath = null;
-        var moved = false;
 
         try
         {
@@ -70,10 +68,9 @@ public sealed class PhysicalBackupStore(
             lock (_gate)
             {
                 var serial = NextSerial(request.ProjectName);
-                finalPath = NextFreePath(directory, request.ProjectName, shortHash, ref serial);
+                var finalPath = NextFreePath(directory, request.ProjectName, shortHash, ref serial);
 
                 File.Move(tempPath, finalPath);
-                moved = true;
 
                 var record = new BackupRecord
                 {
@@ -85,7 +82,11 @@ public sealed class PhysicalBackupStore(
                 };
 
                 configs.Current.BackupRecords.Add(record);
-                configs.Save();
+                if (!configs.TrySave())
+                {
+                    configs.Current.BackupRecords.Remove(record);
+                    throw new BackupIndexException(finalPath);
+                }
 
                 return record;
             }
@@ -93,11 +94,6 @@ public sealed class PhysicalBackupStore(
         catch
         {
             FileCleanup.TryDelete(tempPath);
-
-            if (moved)
-            {
-                FileCleanup.TryDelete(finalPath!);
-            }
 
             throw;
         }
@@ -308,3 +304,5 @@ public sealed class PhysicalBackupStore(
     }
 
 }
+
+public sealed class BackupIndexException(string path) : IOException(path);

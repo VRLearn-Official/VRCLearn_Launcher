@@ -44,21 +44,22 @@ public sealed class GuiConfigStore
         Changed?.Invoke(this, EventArgs.Empty);
     }
 
-    public void Save()
+    public void Save() => TrySave();
+
+    public bool TrySave()
     {
         lock (_gate)
         {
             var config = Current;
 
-            if (_readOnly)
+            if (_readOnly || !JsonFileStore.Save(_paths.GuiConfigFile, config, Complain))
             {
-                return;
+                return false;
             }
-
-            JsonFileStore.Save(_paths.GuiConfigFile, config, Complain);
         }
 
         Changed?.Invoke(this, EventArgs.Empty);
+        return true;
     }
 
     private void Complain(string message) => _logger.LogWarning("{Message}", message);
