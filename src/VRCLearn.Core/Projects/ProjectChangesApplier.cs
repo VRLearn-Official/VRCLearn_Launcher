@@ -76,7 +76,7 @@ public static class ProjectChangesApplier
 
         try
         {
-            io.DeleteDirectory(TempBase);
+            io.DeleteDirectory(transactionDirectory);
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
@@ -134,7 +134,7 @@ public static class ProjectChangesApplier
         try
         {
             await project.ReloadManifestsAsync(CancellationToken.None).ConfigureAwait(false);
-            project.Io.DeleteDirectory(TempBase);
+            project.Io.DeleteDirectory(transactionDirectory);
         }
         catch
         {
