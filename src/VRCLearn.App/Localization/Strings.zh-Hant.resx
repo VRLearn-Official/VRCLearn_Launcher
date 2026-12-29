@@ -928,13 +928,13 @@
     <value>已從磁碟刪除「{0}」</value>
   </data>
   <data name="Projects.Status.ListSaveFailed" xml:space="preserve">
-    <value>專案清單儲存失敗，已還原原本的清單。</value>
+    <value>專案列表儲存失敗，已還原先前的列表。</value>
   </data>
   <data name="Projects.Status.DeletedNotSaved" xml:space="preserve">
-    <value>已從磁碟刪除「{0}」，但專案清單未儲存。</value>
+    <value>已從磁碟刪除「{0}」，但專案列表未儲存。</value>
   </data>
   <data name="Projects.Status.RenamedNotSaved" xml:space="preserve">
-    <value>已重新命名為「{0}」，但專案清單未儲存。</value>
+    <value>已重新命名為「{0}」，但專案列表未儲存。</value>
   </data>
   <data name="Projects.Status.RemoveFailed" xml:space="preserve">
     <value>刪除「{0}」失敗，可能有檔案被佔用。</value>
@@ -1306,7 +1306,7 @@
     <value>已複製到 {0}，並加入專案列表。</value>
   </data>
   <data name="ProjectDetail.Copy.NotListed" xml:space="preserve">
-    <value>已複製到 {0}，但未加入專案清單。</value>
+    <value>已複製到 {0}，但沒有加入專案列表。</value>
   </data>
   <data name="ProjectDetail.Copy.Failed" xml:space="preserve">
     <value>複製失敗：{0}</value>

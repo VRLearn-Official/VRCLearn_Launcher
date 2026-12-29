@@ -931,10 +931,10 @@
     <value>Could not save the project list. The previous list was restored.</value>
   </data>
   <data name="Projects.Status.DeletedNotSaved" xml:space="preserve">
-    <value>Deleted “{0}” from disk, but could not save the project list.</value>
+    <value>Deleted "{0}" from disk, but could not save the project list.</value>
   </data>
   <data name="Projects.Status.RenamedNotSaved" xml:space="preserve">
-    <value>Renamed the folder to “{0}”, but could not save the project list.</value>
+    <value>Renamed to "{0}", but could not save the project list.</value>
   </data>
   <data name="Projects.Status.RemoveFailed" xml:space="preserve">
     <value>Could not delete "{0}"; a file may be in use.</value>
@@ -1306,7 +1306,7 @@
     <value>Copied to {0} and added to the project list.</value>
   </data>
   <data name="ProjectDetail.Copy.NotListed" xml:space="preserve">
-    <value>Copied to {0}, but the copy was not added to the project list.</value>
+    <value>Copied to {0}, but it could not be added to the project list.</value>
   </data>
   <data name="ProjectDetail.Copy.Failed" xml:space="preserve">
     <value>Copy failed: {0}</value>

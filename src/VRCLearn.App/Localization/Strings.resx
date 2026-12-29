@@ -1306,7 +1306,7 @@
     <value>已复制到 {0}，并加入项目列表。</value>
   </data>
   <data name="ProjectDetail.Copy.NotListed" xml:space="preserve">
-    <value>已复制到 {0}，但未加入项目列表。</value>
+    <value>已复制到 {0}，但没有加入项目列表。</value>
   </data>
   <data name="ProjectDetail.Copy.Failed" xml:space="preserve">
     <value>复制失败：{0}</value>
