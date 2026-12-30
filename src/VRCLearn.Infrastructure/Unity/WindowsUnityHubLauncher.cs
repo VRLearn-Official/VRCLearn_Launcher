@@ -215,29 +215,30 @@ public sealed class WindowsUnityHubLauncher(ILauncherSettingsStore settings) : I
     /// Hub 窗口句柄；界面未出则返回 null。
     private static nint? FindReadyWindow()
     {
-        foreach (var process in Process.GetProcessesByName(ProcessName))
+        var processes = Process.GetProcessesByName(ProcessName);
+        try
         {
-            using (process)
+            foreach (var process in processes)
             {
                 if (process.MainWindowHandle is var handle and not 0)
                 {
                     return handle;
                 }
             }
-        }
 
-        return null;
+            return null;
+        }
+        finally
+        {
+            Array.ForEach(processes, process => process.Dispose());
+        }
     }
 
     private static bool HasProcess()
     {
-        foreach (var process in Process.GetProcessesByName(ProcessName))
-        {
-            process.Dispose();
-            return true;
-        }
-
-        return false;
+        var processes = Process.GetProcessesByName(ProcessName);
+        Array.ForEach(processes, process => process.Dispose());
+        return processes.Length > 0;
     }
 
     private const uint WmClose = 0x0010;
@@ -250,9 +251,8 @@ public sealed class WindowsUnityHubLauncher(ILauncherSettingsStore settings) : I
     {
         try
         {
-            var location = Registry.LocalMachine
-                .OpenSubKey(RegistryKey)
-                ?.GetValue(RegistryValue) as string;
+            using var key = Registry.LocalMachine.OpenSubKey(RegistryKey);
+            var location = key?.GetValue(RegistryValue) as string;
 
             return string.IsNullOrWhiteSpace(location) ? null : Path.Combine(location, ExecutableName);
         }

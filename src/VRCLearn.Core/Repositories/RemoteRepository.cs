@@ -1,7 +1,6 @@
 using System.Text;
 using System.Text.Json.Nodes;
 using VRCLearn.Core.Http;
-using VRCLearn.Core.Packages;
 using VRCLearn.Core.Serialization;
 
 namespace VRCLearn.Core.Repositories;

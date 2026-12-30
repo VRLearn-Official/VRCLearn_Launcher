@@ -159,7 +159,7 @@ public static class SmoothScroll
 
     private static ScrollViewer? InnerScrollViewer(DependencyObject? source, ScrollViewer outer)
     {
-        for (var node = source; node is not null && !ReferenceEquals(node, outer); node = ParentOf(node))
+        for (var node = source; node is not null && !ReferenceEquals(node, outer); node = VisualTree.ParentOf(node))
         {
             if (node is ScrollViewer { ScrollableHeight: > 0 } viewer)
             {
@@ -180,9 +180,6 @@ public static class SmoothScroll
             ? target < inner.ScrollableHeight - Settle
             : target > Settle;
     }
-
-    private static DependencyObject? ParentOf(DependencyObject node) =>
-        node is Visual ? VisualTreeHelper.GetParent(node) : LogicalTreeHelper.GetParent(node);
 
     private static void Start()
     {

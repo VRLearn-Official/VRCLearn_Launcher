@@ -9,7 +9,6 @@ using Microsoft.Win32;
 using VRCLearn.App.ViewModels;
 using VRCLearn.App.Views;
 using VRCLearn.Core.Resources;
-using VRCLearn.Infrastructure.Storage;
 
 namespace VRCLearn.App.Services;
 

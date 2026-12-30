@@ -108,7 +108,7 @@ public sealed partial class TagManagerViewModel(
             return;
         }
 
-        var removed = ResourceOperations.RemoveExpired(store.Current, File.Exists).ToList();
+        var removed = ResourceOperations.RemoveExpired(store.Current, File.Exists);
         if (!Save()) return;
 
         foreach (var resource in removed)

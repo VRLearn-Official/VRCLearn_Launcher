@@ -5,6 +5,9 @@ namespace VRCLearn.App.Markup;
 
 internal static class VisualTree
 {
+    public static DependencyObject? ParentOf(DependencyObject node) =>
+        node is Visual ? VisualTreeHelper.GetParent(node) : LogicalTreeHelper.GetParent(node);
+
     public static T? FindDescendant<T>(DependencyObject node)
         where T : DependencyObject
     {

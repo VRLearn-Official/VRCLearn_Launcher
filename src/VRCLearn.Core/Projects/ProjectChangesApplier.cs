@@ -32,9 +32,6 @@ public static class ProjectChangesApplier
                     uninstallNames.Add(name);
                     break;
 
-                case Install:
-                    break;
-
                 case Remove:
                     removeNames.Add(name);
                     uninstallNames.Add(name);

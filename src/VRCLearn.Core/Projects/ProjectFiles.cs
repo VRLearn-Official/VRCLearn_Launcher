@@ -93,8 +93,7 @@ public static class ProjectFiles
         return !name.Equals(LastSceneManagerSetup, StringComparison.OrdinalIgnoreCase);
     }
 
-    private static bool IsInsideLibrary(string relative) =>
+    internal static bool IsInsideLibrary(string relative) =>
         relative.Equals("Library", StringComparison.OrdinalIgnoreCase)
         || relative.StartsWith("Library/", StringComparison.OrdinalIgnoreCase);
-
 }

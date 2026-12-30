@@ -100,13 +100,10 @@ public static class PluginCapabilityResolver
             enabled.Where(x => indegree[x.Id] == 0 && !missing.ContainsKey(x.Id)).Select(x => x.Id),
             StringComparer.Ordinal);
 
-        var ordered = new List<string>();
-
         while (ready.Count > 0)
         {
             var id = ready.Min!;
             ready.Remove(id);
-            ordered.Add(id);
 
             foreach (var dependent in dependents[id])
             {
@@ -125,9 +122,8 @@ public static class PluginCapabilityResolver
         }
 
         var cycles = enabled
-            .Where(x => !missing.ContainsKey(x.Id) && !ordered.Contains(x.Id, StringComparer.Ordinal))
+            .Where(x => !missing.ContainsKey(x.Id) && indegree[x.Id] > 0)
             .Select(x => x.Id)
-            .OrderBy(x => x, StringComparer.Ordinal)
             .ToList();
 
         var dependenciesById = dependencies.ToDictionary(

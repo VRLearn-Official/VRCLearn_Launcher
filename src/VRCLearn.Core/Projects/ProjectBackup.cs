@@ -64,7 +64,7 @@ public static class ProjectBackup
             }
             catch (Exception exception) when (
                 skipLockedLibraryFiles && skippedFiles is not null
-                && IsLibraryEntry(file)
+                && ProjectFiles.IsInsideLibrary(file)
                 && !file.Equals("Library/LastSceneManagerSetup.txt", StringComparison.OrdinalIgnoreCase)
                 && exception is IOException or UnauthorizedAccessException)
             {
@@ -83,10 +83,6 @@ public static class ProjectBackup
             Advance();
         }
     }
-
-    private static bool IsLibraryEntry(string relativePath) =>
-        relativePath.Equals("Library", StringComparison.OrdinalIgnoreCase)
-        || relativePath.StartsWith("Library/", StringComparison.OrdinalIgnoreCase);
 
     public const string Extension = ".zip";
 

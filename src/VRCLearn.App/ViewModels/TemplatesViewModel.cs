@@ -277,16 +277,18 @@ public sealed partial class TemplatesViewModel : PageViewModelBase
                 continue;
             }
 
-            if (!VersionRange.TryParse(dependency.Range.Trim(), out _))
+            var range = dependency.Range.Trim();
+            if (!VersionRange.TryParse(range, out _))
             {
                 Status = _localization.Format("Templates.Editor.BadRange", dependency.Range, package);
                 return;
             }
 
-            dependencies[package] = dependency.Range.Trim();
+            dependencies[package] = range;
         }
 
-        if (EditorUnityVersion.Trim().Length > 0 && !VersionRange.TryParse(EditorUnityVersion.Trim(), out _))
+        var unityVersion = EditorUnityVersion.Trim();
+        if (unityVersion.Length > 0 && !VersionRange.TryParse(unityVersion, out _))
         {
             Status = _localization.Format("Templates.Editor.BadRange", EditorUnityVersion, "unityVersion");
             return;
@@ -299,7 +301,7 @@ public sealed partial class TemplatesViewModel : PageViewModelBase
                     name,
                     _editingId ?? TemplateFormat.NewAnonymousId(),
                     editorBase.Id,
-                    EditorUnityVersion.Trim().Length > 0 ? EditorUnityVersion.Trim() : null,
+                    unityVersion.Length > 0 ? unityVersion : null,
                     dependencies,
                     [.. EditorUnityPackages],
                     DateTimeOffset.Now),

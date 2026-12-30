@@ -180,8 +180,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
         }
 
         _setup.Restart();
-        SetCurrentKey("setup");
-        CurrentPage = _setup;
+        Navigate("setup");
     }
 
     public UpdateViewModel Update { get; }

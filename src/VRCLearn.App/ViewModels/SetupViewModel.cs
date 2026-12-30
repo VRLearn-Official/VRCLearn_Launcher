@@ -89,7 +89,7 @@ public sealed partial class SetupViewModel : ObservableObject
     [RelayCommand]
     private void Next()
     {
-        if (Step < StepCount - 1)
+        if (IsNotLastStep)
         {
             Step++;
         }
@@ -98,7 +98,7 @@ public sealed partial class SetupViewModel : ObservableObject
     [RelayCommand]
     private void Back()
     {
-        if (Step > 0)
+        if (CanGoBack)
         {
             Step--;
         }

@@ -19,7 +19,7 @@ public sealed class VersionRange : IEquatable<VersionRange>
 
     public bool ContainsPre => _comparators.Any(x => x.ContainsPre);
 
-    public static VersionRange SameOrLater(PackageVersion version) => FromComparators(
+    public static VersionRange SameOrLater(PackageVersion version) => new(
     [
         new ComparatorSet(
         [
@@ -27,7 +27,7 @@ public sealed class VersionRange : IEquatable<VersionRange>
         ]),
     ]);
 
-    public static VersionRange Specific(PackageVersion version) => FromComparators(
+    public static VersionRange Specific(PackageVersion version) => new(
     [
         new ComparatorSet(
         [
@@ -35,15 +35,13 @@ public sealed class VersionRange : IEquatable<VersionRange>
         ]),
     ]);
 
-    internal static VersionRange Star(PackageVersion version) => FromComparators(
+    internal static VersionRange Star(PackageVersion version) => new(
     [
         new ComparatorSet(
         [
             new Comparator(ComparatorKind.Star, PartialVersion.FromVersion(version), null),
         ]),
     ]);
-
-    internal static VersionRange FromComparators(IReadOnlyList<ComparatorSet> comparators) => new(comparators);
 
     public static VersionRange Parse(string text)
     {

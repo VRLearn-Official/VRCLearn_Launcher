@@ -860,7 +860,6 @@ public sealed partial class ProjectDetailViewModel(
             Status = localization.Format("ProjectDetail.ApplyFailed", exception.Message);
 
             await LoadAsync();
-            return;
         }
         finally
         {
@@ -1412,18 +1411,9 @@ public sealed partial class ProjectDetailViewModel(
             {
                 foreach (var locked in _project.LockedPackages)
                 {
-                    if (catalog.HasName(locked.Name))
-                    {
-                        continue;
-                    }
-
-                    if (_project.GetInstalledPackage(locked.Name) is not null)
-                    {
-                        _customPackages.Add(locked.Name);
-                        continue;
-                    }
-
-                    if (unlockedNames.Contains(locked.Name))
+                    if (catalog.HasName(locked.Name)
+                        || _project.GetInstalledPackage(locked.Name) is not null
+                        || unlockedNames.Contains(locked.Name))
                     {
                         continue;
                     }
@@ -1771,7 +1761,7 @@ public sealed partial class ProjectDetailViewModel(
         IReadOnlyList<PackageInfo> packages,
         AddPackageOperation operation,
         bool upgradeDependents,
-        bool reportFailure = true)
+        bool reportFailure)
     {
         if (_project is null || packages.Count == 0)
         {
@@ -1842,8 +1832,8 @@ public sealed partial class ProjectDetailViewModel(
     private async Task<PendingProjectChanges?> PlanSwitchVersionAsync(
         string name,
         string version,
-        bool upgradeDependents = false,
-        bool reportFailure = true)
+        bool upgradeDependents,
+        bool reportFailure)
     {
         if (_project is null || !PackageVersion.TryParse(version, out var parsed))
         {

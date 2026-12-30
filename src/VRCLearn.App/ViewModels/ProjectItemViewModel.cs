@@ -90,7 +90,7 @@ public sealed partial class ProjectItemViewModel(string projectPath) : Observabl
             MetaLine = string.Join(
                 " · ",
                 localization[$"ProjectType.{ProjectType}"],
-                UnityVersion.Length > 0 ? $"Unity {UnityVersion}" : localization["Projects.Meta.NoUnity"],
+                $"Unity {UnityVersion}",
                 localization.Format("Projects.Meta.Added", FormatTimestamp(CreatedAt)),
                 localization.Format("Projects.Meta.Modified", FormatTimestamp(LastModified)));
         }

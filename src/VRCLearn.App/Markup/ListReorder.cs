@@ -365,11 +365,6 @@ public static class ListReorder
 
             var ghost = CreateGhost(scroller, container, width, height);
 
-            if (ghost is null)
-            {
-                return false;
-            }
-
             _scroller = scroller;
             _layer = layer;
             _rowHeight = height;
@@ -590,7 +585,7 @@ public static class ListReorder
             ghost.Move(pointer.X - _grab.X, pointer.Y - _grab.Y);
         }
 
-        private static GhostAdorner? CreateGhost(
+        private static GhostAdorner CreateGhost(
             ScrollViewer scroller,
             FrameworkElement container,
             double width,
@@ -729,7 +724,7 @@ public static class ListReorder
 
         private bool IsHandle(DependencyObject source)
         {
-            for (var node = source; node is not null; node = ParentOf(node))
+            for (var node = source; node is not null; node = VisualTree.ParentOf(node))
             {
                 if (ReferenceEquals(node, _owner))
                 {
@@ -744,8 +739,5 @@ public static class ListReorder
 
             return false;
         }
-
-        private static DependencyObject? ParentOf(DependencyObject node) =>
-            node is Visual ? VisualTreeHelper.GetParent(node) : LogicalTreeHelper.GetParent(node);
     }
 }

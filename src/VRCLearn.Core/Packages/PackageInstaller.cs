@@ -208,7 +208,7 @@ public sealed class PackageInstaller(IFileIo environment, IVpmHttpClient? http) 
 
     private static byte[]? ParseSha256(string? hex)
     {
-        if (hex is not { Length: Sha256HexLength })
+        if (hex is null)
         {
             return null;
         }

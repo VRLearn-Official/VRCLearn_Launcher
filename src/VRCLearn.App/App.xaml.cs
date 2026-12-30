@@ -11,7 +11,6 @@ using VRCLearn.Core.Configuration;
 using VRCLearn.Core.Projects;
 using VRCLearn.Core.Repositories;
 using VRCLearn.Core.Unity;
-using VRCLearn.Core.Vpm;
 using VRCLearn.Infrastructure.Http;
 using VRCLearn.Infrastructure;
 using VRCLearn.Infrastructure.Logging;
@@ -305,8 +304,6 @@ public partial class App : Application
         return true;
     }
 
-    private static string TemplatesDirectory(AppPaths paths) => paths.TemplatesDirectory;
-
     /// <summary>问过之后才把 .alcomtemplate 复制成自家格式，原文件保留。</summary>
     private static void InheritAlcomTemplates(IServiceProvider services, AppPaths paths, ILogger logger)
     {
@@ -318,7 +315,7 @@ public partial class App : Application
             return;
         }
 
-        var directory = TemplatesDirectory(paths);
+        var directory = paths.TemplatesDirectory;
         var found = TemplateCompat.Find(directory);
 
         if (found.Count == 0)
