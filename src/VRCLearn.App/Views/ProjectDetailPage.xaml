@@ -4,332 +4,345 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
     xmlns:markup="clr-namespace:VRCLearn.App.Markup"
-    xmlns:views="clr-namespace:VRCLearn.App.Views">
+    xmlns:views="clr-namespace:VRCLearn.App.Views"
+    xmlns:viewModels="clr-namespace:VRCLearn.App.ViewModels">
 
-    <ScrollViewer Style="{StaticResource PageScroll}">
-        <StackPanel>
-
-            <WrapPanel Margin="{StaticResource Gap.Field}">
-                <ui:Button
-                    Margin="0,0,4,8"
-                    Command="{Binding BackCommand}"
-                    Icon="{ui:SymbolIcon ArrowLeft24}" />
-                <ui:Button
-                    Margin="{StaticResource Gap.Wrapped}"
-                    Style="{StaticResource ToolbarButton}"
-                    Appearance="Secondary"
-                    Command="{Binding RefreshCommand}"
-                    Content="{markup:Tr ProjectDetail.Refresh}"
-                    Icon="{ui:SymbolIcon ArrowClockwise24}" />
-                <ui:Button
-                    Margin="{StaticResource Gap.Wrapped}"
-                    Style="{StaticResource ToolbarButton}"
-                    Appearance="Secondary"
-                    Command="{Binding OpenFolderCommand}"
-                    Content="{markup:Tr ProjectDetail.OpenFolder}"
-                    Icon="{ui:SymbolIcon FolderOpen24}" />
-                <ui:Button
-                    Margin="{StaticResource Gap.Wrapped}"
-                    Style="{StaticResource ToolbarButton}"
-                    Appearance="Secondary"
-                    Command="{Binding BackupCommand}"
-                    Content="{markup:Tr ProjectDetail.Backup}"
-                    Icon="{ui:SymbolIcon Archive24}" />
-                <ui:Button
-                    Margin="{StaticResource Gap.Wrapped}"
-                    Style="{StaticResource ToolbarButton}"
-                    Appearance="Secondary"
-                    Command="{Binding CopyCommand}"
-                    Content="{markup:Tr ProjectDetail.Copy}"
-                    Icon="{ui:SymbolIcon Copy24}" />
-                <ui:Button
-                    Margin="{StaticResource Gap.Wrapped}"
-                    Style="{StaticResource ToolbarButton}"
-                    Appearance="Secondary"
-                    Command="{Binding CreateTemplateCommand}"
-                    Content="{markup:Tr ProjectDetail.CreateTemplate}"
-                    Icon="{ui:SymbolIcon DocumentAdd24}" />
-                <StackPanel Margin="{StaticResource Gap.Wrapped}" Orientation="Horizontal">
-                    <ComboBox
-                        MinWidth="150"
-                        Margin="0,0,8,0"
-                        VerticalAlignment="Center"
-                        DisplayMemberPath="Display"
-                        ItemsSource="{Binding InstalledEditors}"
-                        SelectedItem="{Binding SelectedEditor}"
-                        ToolTip="{Binding EditorCaption}"
-                        Visibility="{Binding HasEditors, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                    <views:UnityActionButton
-                        ButtonStyle="{StaticResource ToolbarButton}"
-                        BringToFrontCommand="{Binding BringUnityToFrontCommand}"
-                        IsUnityRunning="{Binding IsUnityRunning}"
-                        LaunchCommand="{Binding OpenInUnityCommand}" />
-                </StackPanel>
-                <Grid Visibility="{Binding RefreshCommand.IsRunning, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
-                    <ui:ProgressRing
-                        Margin="4,0,0,8"
-                        Style="{StaticResource SpinningRing}"
-                        Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                </Grid>
-            </WrapPanel>
-
-            <StackPanel Margin="{StaticResource Gap.Small}" Orientation="Horizontal">
-                <ui:Button
-                    Appearance="Secondary"
-                    Command="{Binding InstallInUnityHubCommand}"
-                    Content="{markup:Tr ProjectDetail.UnityInstallInHub}"
-                    Visibility="{Binding HasUnityHubInstallLink, Converter={StaticResource BooleanToVisibilityConverter}}" />
-            </StackPanel>
-
-            <ui:InfoBar
-                Margin="{StaticResource Gap.Row}"
-                IsClosable="False"
-                IsOpen="{Binding NeedsResolve, Mode=OneWay}"
-                Message="{Binding ResolveMessage}"
-                Severity="Warning">
-                <ui:Button
-                    Margin="0,10,0,0"
-                    HorizontalAlignment="Left"
-                    Appearance="Primary"
-                    Command="{Binding ResolveCommand}"
-                    Content="{markup:Tr ProjectDetail.Resolve}" />
-            </ui:InfoBar>
-
-            <ui:Card Margin="0,10,0,0" Padding="16,10">
-                <Grid x:Name="BatchToolbar" Loaded="OnBatchToolbarLoaded" SizeChanged="OnBatchToolbarSizeChanged">
+    <UserControl.Resources>
+        <DataTemplate DataType="{x:Type viewModels:PackageRowViewModel}">
+            <ui:Card Style="{StaticResource RowCard}">
+                <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" MinWidth="0" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock
-                        x:Name="BatchTitle"
-                        Margin="0,0,12,0"
+
+                    <CheckBox
+                        Grid.Column="0"
+                        Margin="0,0,10,0"
                         VerticalAlignment="Center"
-                        FontWeight="SemiBold"
-                        SizeChanged="OnBatchToolbarSizeChanged"
-                        Text="{markup:Tr ProjectDetail.Batch.Title}" />
-                    <StackPanel x:Name="BatchActions" Grid.Column="1" Orientation="Horizontal">
+                        IsChecked="{Binding IsSelected}"
+                        Visibility="{Binding CanSelect, Converter={StaticResource BooleanToVisibilityConverter}}" />
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <Grid HorizontalAlignment="Left">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock
+                                Grid.Column="0"
+                                VerticalAlignment="Center"
+                                FontWeight="SemiBold"
+                                Text="{Binding DisplayName}"
+                                TextTrimming="CharacterEllipsis"
+                                ToolTip="{Binding DisplayName}" />
+                            <Border
+                                Grid.Column="1"
+                                Margin="{StaticResource Gap.Inline}"
+                                Padding="6,1"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource TagChip}"
+                                Visibility="{Binding IsCustom, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <TextBlock FontSize="{StaticResource FontSize.Caption}" Text="{markup:Tr ProjectDetail.CustomTag}" />
+                            </Border>
+                            <ui:SymbolIcon
+                                Grid.Column="2"
+                                Margin="{StaticResource Gap.Inline}"
+                                VerticalAlignment="Center"
+                                FontSize="{StaticResource IconSize.Inline}"
+                                Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                                Symbol="Warning24"
+                                ToolTip="{markup:Tr ProjectDetail.UnlockedHint}"
+                                Visibility="{Binding IsUnlocked, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                        </Grid>
+                        <TextBlock
+                            Margin="0,2,0,0"
+                            Style="{StaticResource Caption}"
+                            Text="{Binding Name}"
+                            TextTrimming="CharacterEllipsis"
+                            TextWrapping="NoWrap"
+                            ToolTip="{Binding Name}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Style="{StaticResource RowActions}">
                         <ui:Button
-                            x:Name="InstallSelectedButton"
+                            Margin="0,0,10,0"
                             Style="{StaticResource RowButton}"
                             Appearance="Secondary"
-                            SizeChanged="OnBatchToolbarSizeChanged"
-                            Command="{Binding InstallSelectedCommand}"
-                            Content="{markup:Tr ProjectDetail.Batch.InstallShort}"
-                            ToolTip="{markup:Tr ProjectDetail.Batch.Install}" />
+                            Click="OnUpgradeClick"
+                            Content="{Binding NewerVersion}"
+                            Icon="{ui:SymbolIcon ArrowCircleUp24}"
+                            ToolTip="{markup:Tr ProjectDetail.NewerAvailable}"
+                            Visibility="{Binding HasNewerVersion, Converter={StaticResource BooleanToVisibilityConverter}}" />
+
+                        <ComboBox
+                            MinWidth="110"
+                            VerticalAlignment="Center"
+                            IsEnabled="{Binding CanChooseVersion}"
+                            ItemsSource="{Binding AvailableVersions}"
+                            SelectedItem="{Binding SelectedVersion}"
+                            Visibility="{Binding HasVersions, Converter={StaticResource BooleanToVisibilityConverter}}" />
+
                         <ui:Button
-                            x:Name="UpgradeSelectedButton"
                             Style="{StaticResource RowButton}"
                             Appearance="Secondary"
-                            SizeChanged="OnBatchToolbarSizeChanged"
-                            Command="{Binding UpgradeSelectedCommand}"
-                            Content="{markup:Tr ProjectDetail.Batch.UpgradeShort}"
-                            ToolTip="{markup:Tr ProjectDetail.Batch.Upgrade}" />
+                            Command="{markup:RowCommand ReinstallCommand}"
+                            CommandParameter="{Binding}"
+                            Content="{markup:Tr ProjectDetail.Reinstall}"
+                            IsEnabled="{Binding CanReinstall}"
+                            Visibility="{Binding IsInstalled, Converter={StaticResource BooleanToVisibilityConverter}}" />
                         <ui:Button
-                            x:Name="UpgradeAllButton"
                             Style="{StaticResource RowButton}"
                             Appearance="Secondary"
-                            SizeChanged="OnBatchToolbarSizeChanged"
-                            Command="{Binding UpgradeAllCommand}"
-                            Content="{markup:Tr ProjectDetail.Batch.UpgradeAll}"
-                            ToolTip="{markup:Tr ProjectDetail.Batch.UpgradeAll}" />
+                            Command="{markup:RowCommand RemoveCommand}"
+                            CommandParameter="{Binding}"
+                            Content="{markup:Tr ProjectDetail.Remove}"
+                            IsEnabled="{Binding CanRemove}"
+                            Visibility="{Binding IsInstalled, Converter={StaticResource BooleanToVisibilityConverter}}" />
                         <ui:Button
-                            x:Name="ReinstallSelectedButton"
                             Style="{StaticResource RowButton}"
-                            Appearance="Secondary"
-                            SizeChanged="OnBatchToolbarSizeChanged"
-                            Command="{Binding ReinstallSelectedCommand}"
-                            Content="{markup:Tr ProjectDetail.Batch.ReinstallShort}"
-                            ToolTip="{markup:Tr ProjectDetail.Batch.Reinstall}" />
-                        <ui:Button
-                            x:Name="RemoveSelectedButton"
-                            Style="{StaticResource RowButton}"
-                            Appearance="Secondary"
-                            SizeChanged="OnBatchToolbarSizeChanged"
-                            Command="{Binding RemoveSelectedCommand}"
-                            Content="{markup:Tr ProjectDetail.Batch.RemoveShort}"
-                            ToolTip="{markup:Tr ProjectDetail.Batch.Remove}" />
-                        <ui:Button
-                            x:Name="ClearSelectionButton"
-                            Style="{StaticResource RowButton}"
-                            Appearance="Secondary"
-                            SizeChanged="OnBatchToolbarSizeChanged"
-                            Command="{Binding ClearSelectionCommand}"
-                            Content="{markup:Tr ProjectDetail.Batch.ClearShort}"
-                            ToolTip="{markup:Tr ProjectDetail.Batch.Clear}" />
-                        <ui:Button
-                            x:Name="BatchMoreButton"
-                            Style="{StaticResource RowButton}"
-                            Appearance="Secondary"
-                            SizeChanged="OnBatchToolbarSizeChanged"
-                            AutomationProperties.Name="{markup:Tr ProjectDetail.Batch.More}"
-                            Click="OnBatchMoreClick"
-                            Icon="{ui:SymbolIcon MoreHorizontal24}"
-                            ToolTip="{markup:Tr ProjectDetail.Batch.More}">
-                            <ui:Button.ContextMenu>
-                                <ContextMenu Placement="Bottom" Opened="OnBatchMenuOpened"
-                                             DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
-                                    <MenuItem x:Name="InstallSelectedOverflowItem" Visibility="Collapsed"
-                                              Command="{Binding InstallSelectedCommand}"
-                                              IsEnabled="{Binding CanInstallSelected}"
-                                              Header="{markup:Tr ProjectDetail.Batch.Install}" />
-                                    <MenuItem x:Name="UpgradeSelectedOverflowItem" Visibility="Collapsed"
-                                              Command="{Binding UpgradeSelectedCommand}"
-                                              IsEnabled="{Binding CanUpgradeSelected}"
-                                              Header="{markup:Tr ProjectDetail.Batch.Upgrade}" />
-                                    <MenuItem x:Name="UpgradeAllOverflowItem" Visibility="Collapsed"
-                                              Command="{Binding UpgradeAllCommand}"
-                                              IsEnabled="{Binding CanUpgradeAll}"
-                                              Header="{markup:Tr ProjectDetail.Batch.UpgradeAll}" />
-                                    <MenuItem x:Name="ReinstallSelectedOverflowItem" Visibility="Collapsed"
-                                              Command="{Binding ReinstallSelectedCommand}"
-                                              Header="{markup:Tr ProjectDetail.Batch.Reinstall}" />
-                                    <MenuItem x:Name="RemoveSelectedOverflowItem" Visibility="Collapsed"
-                                              Command="{Binding RemoveSelectedCommand}"
-                                              Header="{markup:Tr ProjectDetail.Batch.Remove}" />
-                                    <MenuItem x:Name="ClearSelectionOverflowItem" Visibility="Collapsed"
-                                              Command="{Binding ClearSelectionCommand}"
-                                              Header="{markup:Tr ProjectDetail.Batch.Clear}" />
-                                </ContextMenu>
-                            </ui:Button.ContextMenu>
-                        </ui:Button>
+                            Appearance="Primary"
+                            Command="{markup:RowCommand InstallPackageCommand}"
+                            CommandParameter="{Binding}"
+                            Content="{markup:Tr ProjectDetail.Add}"
+                            Visibility="{Binding CanAdd, Converter={StaticResource BooleanToVisibilityConverter}}" />
                     </StackPanel>
                 </Grid>
             </ui:Card>
+        </DataTemplate>
+    </UserControl.Resources>
 
-            <ui:TextBox
-                Margin="0,10,0,0"
-                PlaceholderText="{markup:Tr ProjectDetail.SearchPlaceholder}"
-                Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+    <ItemsControl
+        Padding="{StaticResource PagePadding}"
+        Style="{StaticResource VirtualizedItems}"
+        VirtualizingPanel.VirtualizationMode="Standard">
+        <ItemsControl.ItemContainerStyle>
+            <Style TargetType="FrameworkElement">
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="Width" Value="{Binding ViewportWidth, RelativeSource={RelativeSource AncestorType=ScrollViewer}}" />
+            </Style>
+        </ItemsControl.ItemContainerStyle>
+        <ItemsControl.ItemsSource>
+            <CompositeCollection>
+                <StackPanel Margin="0,0,0,8">
+                    <WrapPanel Margin="{StaticResource Gap.Field}">
+                        <ui:Button
+                            Margin="0,0,4,8"
+                            Command="{Binding BackCommand}"
+                            Icon="{ui:SymbolIcon ArrowLeft24}" />
+                        <ui:Button
+                            Margin="{StaticResource Gap.Wrapped}"
+                            Style="{StaticResource ToolbarButton}"
+                            Appearance="Secondary"
+                            Command="{Binding RefreshCommand}"
+                            Content="{markup:Tr ProjectDetail.Refresh}"
+                            Icon="{ui:SymbolIcon ArrowClockwise24}" />
+                        <ui:Button
+                            Margin="{StaticResource Gap.Wrapped}"
+                            Style="{StaticResource ToolbarButton}"
+                            Appearance="Secondary"
+                            Command="{Binding OpenFolderCommand}"
+                            Content="{markup:Tr ProjectDetail.OpenFolder}"
+                            Icon="{ui:SymbolIcon FolderOpen24}" />
+                        <ui:Button
+                            Margin="{StaticResource Gap.Wrapped}"
+                            Style="{StaticResource ToolbarButton}"
+                            Appearance="Secondary"
+                            Command="{Binding BackupCommand}"
+                            Content="{markup:Tr ProjectDetail.Backup}"
+                            Icon="{ui:SymbolIcon Archive24}" />
+                        <ui:Button
+                            Margin="{StaticResource Gap.Wrapped}"
+                            Style="{StaticResource ToolbarButton}"
+                            Appearance="Secondary"
+                            Command="{Binding CopyCommand}"
+                            Content="{markup:Tr ProjectDetail.Copy}"
+                            Icon="{ui:SymbolIcon Copy24}" />
+                        <ui:Button
+                            Margin="{StaticResource Gap.Wrapped}"
+                            Style="{StaticResource ToolbarButton}"
+                            Appearance="Secondary"
+                            Command="{Binding CreateTemplateCommand}"
+                            Content="{markup:Tr ProjectDetail.CreateTemplate}"
+                            Icon="{ui:SymbolIcon DocumentAdd24}" />
+                        <StackPanel Margin="{StaticResource Gap.Wrapped}" Orientation="Horizontal">
+                            <ComboBox
+                                MinWidth="150"
+                                Margin="0,0,8,0"
+                                VerticalAlignment="Center"
+                                DisplayMemberPath="Display"
+                                ItemsSource="{Binding InstalledEditors}"
+                                SelectedItem="{Binding SelectedEditor}"
+                                ToolTip="{Binding EditorCaption}"
+                                Visibility="{Binding HasEditors, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                            <views:UnityActionButton
+                                ButtonStyle="{StaticResource ToolbarButton}"
+                                BringToFrontCommand="{Binding BringUnityToFrontCommand}"
+                                IsUnityRunning="{Binding IsUnityRunning}"
+                                LaunchCommand="{Binding OpenInUnityCommand}" />
+                        </StackPanel>
+                        <Grid Visibility="{Binding RefreshCommand.IsRunning, Converter={StaticResource InverseBooleanToVisibilityConverter}}">
+                            <ui:ProgressRing
+                                Margin="4,0,0,8"
+                                Style="{StaticResource SpinningRing}"
+                                Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                        </Grid>
+                    </WrapPanel>
 
-            <ItemsControl Margin="{StaticResource Gap.Small}" ItemsSource="{Binding PackageView}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <ui:Card Style="{StaticResource RowCard}">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
+                    <StackPanel Margin="{StaticResource Gap.Small}" Orientation="Horizontal">
+                        <ui:Button
+                            Appearance="Secondary"
+                            Command="{Binding InstallInUnityHubCommand}"
+                            Content="{markup:Tr ProjectDetail.UnityInstallInHub}"
+                            Visibility="{Binding HasUnityHubInstallLink, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    </StackPanel>
 
-                                <CheckBox
-                                    Grid.Column="0"
-                                    Margin="0,0,10,0"
-                                    VerticalAlignment="Center"
-                                    IsChecked="{Binding IsSelected}"
-                                    Visibility="{Binding CanSelect, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    <ui:InfoBar
+                        Margin="{StaticResource Gap.Row}"
+                        IsClosable="False"
+                        IsOpen="{Binding NeedsResolve, Mode=OneWay}"
+                        Message="{Binding ResolveMessage}"
+                        Severity="Warning">
+                        <ui:Button
+                            Margin="0,10,0,0"
+                            HorizontalAlignment="Left"
+                            Appearance="Primary"
+                            Command="{Binding ResolveCommand}"
+                            Content="{markup:Tr ProjectDetail.Resolve}" />
+                    </ui:InfoBar>
 
-                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                    <Grid HorizontalAlignment="Left">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
+                    <ui:Card Margin="0,10,0,0" Padding="16,10">
+                        <Grid x:Name="BatchToolbar" Loaded="OnBatchToolbarLoaded" SizeChanged="OnBatchToolbarSizeChanged">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" MinWidth="0" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock
+                                x:Name="BatchTitle"
+                                Margin="0,0,12,0"
+                                VerticalAlignment="Center"
+                                FontWeight="SemiBold"
+                                SizeChanged="OnBatchToolbarSizeChanged"
+                                Text="{markup:Tr ProjectDetail.Batch.Title}" />
+                            <StackPanel x:Name="BatchActions" Grid.Column="1" Orientation="Horizontal">
+                                <ui:Button
+                                    x:Name="InstallSelectedButton"
+                                    Style="{StaticResource RowButton}"
+                                    Appearance="Secondary"
+                                    SizeChanged="OnBatchToolbarSizeChanged"
+                                    Command="{Binding InstallSelectedCommand}"
+                                    Content="{markup:Tr ProjectDetail.Batch.InstallShort}"
+                                    ToolTip="{markup:Tr ProjectDetail.Batch.Install}" />
+                                <ui:Button
+                                    x:Name="UpgradeSelectedButton"
+                                    Style="{StaticResource RowButton}"
+                                    Appearance="Secondary"
+                                    SizeChanged="OnBatchToolbarSizeChanged"
+                                    Command="{Binding UpgradeSelectedCommand}"
+                                    Content="{markup:Tr ProjectDetail.Batch.UpgradeShort}"
+                                    ToolTip="{markup:Tr ProjectDetail.Batch.Upgrade}" />
+                                <ui:Button
+                                    x:Name="UpgradeAllButton"
+                                    Style="{StaticResource RowButton}"
+                                    Appearance="Secondary"
+                                    SizeChanged="OnBatchToolbarSizeChanged"
+                                    Command="{Binding UpgradeAllCommand}"
+                                    Content="{markup:Tr ProjectDetail.Batch.UpgradeAll}"
+                                    ToolTip="{markup:Tr ProjectDetail.Batch.UpgradeAll}" />
+                                <ui:Button
+                                    x:Name="ReinstallSelectedButton"
+                                    Style="{StaticResource RowButton}"
+                                    Appearance="Secondary"
+                                    SizeChanged="OnBatchToolbarSizeChanged"
+                                    Command="{Binding ReinstallSelectedCommand}"
+                                    Content="{markup:Tr ProjectDetail.Batch.ReinstallShort}"
+                                    ToolTip="{markup:Tr ProjectDetail.Batch.Reinstall}" />
+                                <ui:Button
+                                    x:Name="RemoveSelectedButton"
+                                    Style="{StaticResource RowButton}"
+                                    Appearance="Secondary"
+                                    SizeChanged="OnBatchToolbarSizeChanged"
+                                    Command="{Binding RemoveSelectedCommand}"
+                                    Content="{markup:Tr ProjectDetail.Batch.RemoveShort}"
+                                    ToolTip="{markup:Tr ProjectDetail.Batch.Remove}" />
+                                <ui:Button
+                                    x:Name="ClearSelectionButton"
+                                    Style="{StaticResource RowButton}"
+                                    Appearance="Secondary"
+                                    SizeChanged="OnBatchToolbarSizeChanged"
+                                    Command="{Binding ClearSelectionCommand}"
+                                    Content="{markup:Tr ProjectDetail.Batch.ClearShort}"
+                                    ToolTip="{markup:Tr ProjectDetail.Batch.Clear}" />
+                                <ui:Button
+                                    x:Name="BatchMoreButton"
+                                    Style="{StaticResource RowButton}"
+                                    Appearance="Secondary"
+                                    SizeChanged="OnBatchToolbarSizeChanged"
+                                    AutomationProperties.Name="{markup:Tr ProjectDetail.Batch.More}"
+                                    Click="OnBatchMoreClick"
+                                    Icon="{ui:SymbolIcon MoreHorizontal24}"
+                                    ToolTip="{markup:Tr ProjectDetail.Batch.More}">
+                                    <ui:Button.ContextMenu>
+                                        <ContextMenu Placement="Bottom" Opened="OnBatchMenuOpened"
+                                                     DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}">
+                                            <MenuItem x:Name="InstallSelectedOverflowItem" Visibility="Collapsed"
+                                                      Command="{Binding InstallSelectedCommand}"
+                                                      IsEnabled="{Binding CanInstallSelected}"
+                                                      Header="{markup:Tr ProjectDetail.Batch.Install}" />
+                                            <MenuItem x:Name="UpgradeSelectedOverflowItem" Visibility="Collapsed"
+                                                      Command="{Binding UpgradeSelectedCommand}"
+                                                      IsEnabled="{Binding CanUpgradeSelected}"
+                                                      Header="{markup:Tr ProjectDetail.Batch.Upgrade}" />
+                                            <MenuItem x:Name="UpgradeAllOverflowItem" Visibility="Collapsed"
+                                                      Command="{Binding UpgradeAllCommand}"
+                                                      IsEnabled="{Binding CanUpgradeAll}"
+                                                      Header="{markup:Tr ProjectDetail.Batch.UpgradeAll}" />
+                                            <MenuItem x:Name="ReinstallSelectedOverflowItem" Visibility="Collapsed"
+                                                      Command="{Binding ReinstallSelectedCommand}"
+                                                      Header="{markup:Tr ProjectDetail.Batch.Reinstall}" />
+                                            <MenuItem x:Name="RemoveSelectedOverflowItem" Visibility="Collapsed"
+                                                      Command="{Binding RemoveSelectedCommand}"
+                                                      Header="{markup:Tr ProjectDetail.Batch.Remove}" />
+                                            <MenuItem x:Name="ClearSelectionOverflowItem" Visibility="Collapsed"
+                                                      Command="{Binding ClearSelectionCommand}"
+                                                      Header="{markup:Tr ProjectDetail.Batch.Clear}" />
+                                        </ContextMenu>
+                                    </ui:Button.ContextMenu>
+                                </ui:Button>
+                            </StackPanel>
+                        </Grid>
+                    </ui:Card>
 
-                                        <TextBlock
-                                            Grid.Column="0"
-                                            VerticalAlignment="Center"
-                                            FontWeight="SemiBold"
-                                            Text="{Binding DisplayName}"
-                                            TextTrimming="CharacterEllipsis"
-                                            ToolTip="{Binding DisplayName}" />
-                                        <Border
-                                            Grid.Column="1"
-                                            Margin="{StaticResource Gap.Inline}"
-                                            Padding="6,1"
-                                            VerticalAlignment="Center"
-                                            Style="{StaticResource TagChip}"
-                                            Visibility="{Binding IsCustom, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                            <TextBlock FontSize="{StaticResource FontSize.Caption}" Text="{markup:Tr ProjectDetail.CustomTag}" />
-                                        </Border>
-                                        <ui:SymbolIcon
-                                            Grid.Column="2"
-                                            Margin="{StaticResource Gap.Inline}"
-                                            VerticalAlignment="Center"
-                                            FontSize="{StaticResource IconSize.Inline}"
-                                            Foreground="{DynamicResource SystemFillColorCautionBrush}"
-                                            Symbol="Warning24"
-                                            ToolTip="{markup:Tr ProjectDetail.UnlockedHint}"
-                                            Visibility="{Binding IsUnlocked, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                                    </Grid>
-                                    <TextBlock
-                                        Margin="0,2,0,0"
-                                        Style="{StaticResource Caption}"
-                                        Text="{Binding Name}"
-                                        TextTrimming="CharacterEllipsis"
-                                        TextWrapping="NoWrap"
-                                        ToolTip="{Binding Name}" />
-                                </StackPanel>
-
-                                <StackPanel Grid.Column="2" Style="{StaticResource RowActions}">
-                                    <ui:Button
-                                        Margin="0,0,10,0"
-                                        Style="{StaticResource RowButton}"
-                                        Appearance="Secondary"
-                                        Click="OnUpgradeClick"
-                                        Content="{Binding NewerVersion}"
-                                        Icon="{ui:SymbolIcon ArrowCircleUp24}"
-                                        ToolTip="{markup:Tr ProjectDetail.NewerAvailable}"
-                                        Visibility="{Binding HasNewerVersion, Converter={StaticResource BooleanToVisibilityConverter}}" />
-
-                                    <ComboBox
-                                        MinWidth="110"
-                                        VerticalAlignment="Center"
-                                        IsEnabled="{Binding CanChooseVersion}"
-                                        ItemsSource="{Binding AvailableVersions}"
-                                        SelectedItem="{Binding SelectedVersion}"
-                                        Visibility="{Binding HasVersions, Converter={StaticResource BooleanToVisibilityConverter}}" />
-
-                                    <ui:Button
-                                        Style="{StaticResource RowButton}"
-                                        Appearance="Secondary"
-                                        Command="{markup:RowCommand ReinstallCommand}"
-                                        CommandParameter="{Binding}"
-                                        Content="{markup:Tr ProjectDetail.Reinstall}"
-                                        IsEnabled="{Binding CanReinstall}"
-                                        Visibility="{Binding IsInstalled, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                                    <ui:Button
-                                        Style="{StaticResource RowButton}"
-                                        Appearance="Secondary"
-                                        Command="{markup:RowCommand RemoveCommand}"
-                                        CommandParameter="{Binding}"
-                                        Content="{markup:Tr ProjectDetail.Remove}"
-                                        IsEnabled="{Binding CanRemove}"
-                                        Visibility="{Binding IsInstalled, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                                    <ui:Button
-                                        Style="{StaticResource RowButton}"
-                                        Appearance="Primary"
-                                        Command="{markup:RowCommand InstallPackageCommand}"
-                                        CommandParameter="{Binding}"
-                                        Content="{markup:Tr ProjectDetail.Add}"
-                                        Visibility="{Binding CanAdd, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                                </StackPanel>
-                            </Grid>
-                            </ui:Card>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-
-            <StackPanel Margin="{StaticResource Gap.Large}">
-                <TextBlock
-                    Margin="0"
-                    Style="{StaticResource SectionTitle}"
-                    Text="{markup:Tr ProjectDetail.UnityArguments}" />
-                <StackPanel Margin="{StaticResource Gap.Small}">
-                    <TextBox
-                        MinHeight="52"
-                        AcceptsReturn="True"
-                        Text="{Binding UnityArgumentsText, UpdateSourceTrigger=PropertyChanged}"
-                        TextWrapping="Wrap"
-                        VerticalScrollBarVisibility="Auto" />
-                    <TextBlock
-                        Margin="{StaticResource Gap.Small}"
-                        Style="{StaticResource Caption}"
-                        Text="{markup:Tr ProjectDetail.UnityArgumentsHint}" />
+                    <ui:TextBox
+                        Margin="0,10,0,0"
+                        PlaceholderText="{markup:Tr ProjectDetail.SearchPlaceholder}"
+                        Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
                 </StackPanel>
-            </StackPanel>
-        </StackPanel>
-    </ScrollViewer>
+
+                <CollectionContainer x:Name="PackageRows" />
+
+                <StackPanel Margin="{StaticResource Gap.Large}">
+                    <TextBlock
+                        Margin="0"
+                        Style="{StaticResource SectionTitle}"
+                        Text="{markup:Tr ProjectDetail.UnityArguments}" />
+                    <StackPanel Margin="{StaticResource Gap.Small}">
+                        <TextBox
+                            MinHeight="52"
+                            AcceptsReturn="True"
+                            Text="{Binding UnityArgumentsText, UpdateSourceTrigger=PropertyChanged}"
+                            TextWrapping="Wrap"
+                            VerticalScrollBarVisibility="Auto" />
+                        <TextBlock
+                            Margin="{StaticResource Gap.Small}"
+                            Style="{StaticResource Caption}"
+                            Text="{markup:Tr ProjectDetail.UnityArgumentsHint}" />
+                    </StackPanel>
+                </StackPanel>
+            </CompositeCollection>
+        </ItemsControl.ItemsSource>
+    </ItemsControl>
 </UserControl>
