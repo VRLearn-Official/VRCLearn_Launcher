@@ -8,6 +8,7 @@ using Microsoft.Extensions.Logging;
 using Microsoft.Win32;
 using VRCLearn.App.ViewModels;
 using VRCLearn.App.Views;
+using VRCLearn.Core.Projects;
 using VRCLearn.Core.Resources;
 
 namespace VRCLearn.App.Services;
@@ -224,6 +225,23 @@ public sealed class DialogService
         return dialog.ShowDialog() == true ? dialog.SelectedTags : null;
     }
 
+    public CategoryDraft? ShowProjectCategoryManager(string projectPath, string projectName)
+    {
+        var viewModel = new CategoryManagerViewModel(
+            _services.GetRequiredService<ProjectService>(),
+            projectPath,
+            projectName,
+            this,
+            _services.GetRequiredService<LocalizationService>());
+
+        _logger.LogInformation("打开项目分类管理对话框");
+
+        if (!Show(new CategoryManagerDialog { DataContext = viewModel })) return null;
+
+        _logger.LogInformation("已保存项目分类");
+        return viewModel.Draft;
+    }
+
     public void ShowTagManager()
     {
         var dialog = new TagManagerDialog
@@ -317,11 +335,15 @@ public sealed class DialogService
     }
 
     /// <summary>改个名字；取消返回 null。</summary>
-    public string? ShowRename(string title, string currentName, string confirmText)
+    public string? ShowRename(
+        string title,
+        string currentName,
+        string confirmText,
+        Func<string, string?>? validate = null)
     {
         Record(title, currentName);
 
-        var dialog = new RenameDialog(title, currentName, confirmText);
+        var dialog = new RenameDialog(title, currentName, confirmText, validate);
 
         Prepare(dialog);
 

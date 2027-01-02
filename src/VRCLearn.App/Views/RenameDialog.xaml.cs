@@ -6,10 +6,17 @@ namespace VRCLearn.App.Views;
 
 public partial class RenameDialog : DialogWindowBase
 {
-    public RenameDialog(string title, string currentName, string confirmText)
+    private readonly Func<string, string?> _validate;
+
+    public RenameDialog(
+        string title,
+        string currentName,
+        string confirmText,
+        Func<string, string?>? validate = null)
     {
         InitializeComponent();
 
+        _validate = validate ?? ValidateProjectName;
         Title = title;
         ConfirmButton.Content = confirmText;
 
@@ -24,19 +31,23 @@ public partial class RenameDialog : DialogWindowBase
 
     public string NewName => NameBox.Text.Trim();
 
-    private void OnConfirmClick(object sender, RoutedEventArgs e)
+    private static string? ValidateProjectName(string name)
     {
-        var name = NewName;
-
         if (name.Length == 0)
         {
-            StatusText.Text = LocalizationService.Instance["Templates.Status.NameEmpty"];
-            return;
+            return LocalizationService.Instance["Templates.Status.NameEmpty"];
         }
 
-        if (!ProjectService.IsValidName(name))
+        return ProjectService.IsValidName(name)
+            ? null
+            : LocalizationService.Instance.Format("Templates.Status.NameInvalid", name);
+    }
+
+    private void OnConfirmClick(object sender, RoutedEventArgs e)
+    {
+        if (_validate(NewName) is { } error)
         {
-            StatusText.Text = LocalizationService.Instance.Format("Templates.Status.NameInvalid", name);
+            StatusText.Text = error;
             return;
         }
 

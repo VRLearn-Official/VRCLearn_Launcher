@@ -78,10 +78,13 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
         FilteredProjects = CollectionViewSource.GetDefaultView(Projects);
         FilteredProjects.Filter = item => item is ProjectItemViewModel project && Matches(project);
 
+        RefreshCategoryOptions(_configStore.Current.ProjectCategoryFilter);
+
         _localization.PropertyChanged += (_, _) =>
         {
             LocalizedOptions.Refresh(_sortingKeys);
             LocalizedOptions.Refresh(_sortingDirections);
+            LocalizedOptions.Refresh(CategoryFilterOptions);
             _ = ReloadAsync();
         };
     }
@@ -129,23 +132,36 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
 
     public bool HasProjects => Projects.Count > 0;
 
-    public bool IsSearchEmpty => HasProjects && FilteredProjects.IsEmpty;
+    public bool IsSearchEmpty =>
+        HasProjects && FilteredProjects.IsEmpty && !string.IsNullOrWhiteSpace(SearchText);
+
+    public bool IsCategoryEmpty =>
+        HasProjects && FilteredProjects.IsEmpty && string.IsNullOrWhiteSpace(SearchText)
+        && SelectedCategoryFilter.Length > 0;
 
     [ObservableProperty]
     private string _searchText = "";
 
-    partial void OnSearchTextChanged(string value)
+    partial void OnSearchTextChanged(string value) => RefreshFilter();
+
+    private void RefreshFilter()
     {
         FilteredProjects.Refresh();
+        NotifyEmptyState();
+    }
+
+    private void NotifyEmptyState()
+    {
         OnPropertyChanged(nameof(IsSearchEmpty));
+        OnPropertyChanged(nameof(IsCategoryEmpty));
     }
 
     private bool Matches(ProjectItemViewModel project)
     {
         var query = SearchText.Trim();
 
-        return query.Length == 0
-            || project.Name.Contains(query, StringComparison.OrdinalIgnoreCase);
+        return (query.Length == 0 || project.Name.Contains(query, StringComparison.OrdinalIgnoreCase))
+            && MatchesCategory(project);
     }
 
     private void ShowStatus(string? text) => Status = text;
@@ -523,6 +539,13 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
                 return loaded;
             });
 
+            // 在后台读取结束后取最新归属，避免重载期间保存的分类被旧结果覆盖。
+            RefreshCategoryOptions(_configStore.Current.ProjectCategoryFilter);
+            foreach (var item in items)
+            {
+                item.Categories = _service.CategoriesOf(item.ProjectPath);
+            }
+
             var sorted = ProjectSorting.Apply(items, SelectedSorting).OrderByDescending(x => x.IsFavorite).ToArray();
             if (Projects.Count != sorted.Length || Projects.Zip(sorted).Any(pair => !pair.First.HasSameListContent(pair.Second)))
             {
@@ -532,7 +555,7 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
         });
 
         OnPropertyChanged(nameof(HasProjects));
-        OnPropertyChanged(nameof(IsSearchEmpty));
+        NotifyEmptyState();
     }
 
     private void PruneTracking()
