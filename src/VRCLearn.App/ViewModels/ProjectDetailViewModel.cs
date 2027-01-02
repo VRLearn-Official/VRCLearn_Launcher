@@ -610,9 +610,17 @@ public sealed partial class ProjectDetailViewModel(
             ProjectName,
             async () =>
             {
-                await progress.RunAsync(
-                    localization["Progress.Copy"],
-                    reporter => copies.CopyAsync(_project, destination, reporter, CancellationToken.None));
+                try
+                {
+                    await progress.RunAsync(
+                        localization["Progress.Copy"],
+                        reporter => copies.CopyAsync(_project, destination, reporter, CancellationToken.None));
+                }
+                catch (InvalidCopyTargetException)
+                {
+                    Status = localization["ProjectDetail.Copy.BadTarget"];
+                    return;
+                }
 
                 var added = projects.Add(destination);
                 Status = localization.Format(

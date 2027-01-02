@@ -1296,6 +1296,9 @@
   <data name="ProjectDetail.Copy.Destination" xml:space="preserve">
     <value>複製到</value>
   </data>
+  <data name="ProjectDetail.Copy.BadTarget" xml:space="preserve">
+    <value>請選擇原專案以外的新目錄或空目錄。</value>
+  </data>
   <data name="ProjectDetail.Copy.Confirm" xml:space="preserve">
     <value>確認複製</value>
   </data>

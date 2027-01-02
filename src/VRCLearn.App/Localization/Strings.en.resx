@@ -1296,6 +1296,9 @@
   <data name="ProjectDetail.Copy.Destination" xml:space="preserve">
     <value>Copy to</value>
   </data>
+  <data name="ProjectDetail.Copy.BadTarget" xml:space="preserve">
+    <value>Choose a new or empty folder outside the original project.</value>
+  </data>
   <data name="ProjectDetail.Copy.Confirm" xml:space="preserve">
     <value>Confirm copy</value>
   </data>

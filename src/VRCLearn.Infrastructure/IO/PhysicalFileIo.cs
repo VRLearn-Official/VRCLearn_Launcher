@@ -64,6 +64,14 @@ public sealed class PhysicalFileIo : IFileIo
         return Task.FromResult<Stream>(File.Create(path));
     }
 
+    public Task<Stream> CreateNewAsync(string relativePath, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var path = Resolve(relativePath);
+        EnsureParentDirectory(path);
+        return Task.FromResult<Stream>(File.Open(path, FileMode.CreateNew, FileAccess.Write, FileShare.None));
+    }
+
     private static void EnsureParentDirectory(string path)
     {
         if (Path.GetDirectoryName(path) is { } directory)
