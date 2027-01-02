@@ -73,7 +73,7 @@ public sealed partial class ProjectsViewModel
     private bool MatchesCategory(ProjectItemViewModel project) => SelectedCategoryFilter switch
     {
         "" => true,
-        Uncategorized => !project.HasCategories,
+        Uncategorized => project.Categories.Count == 0,
         var value => project.Categories.Contains(value[CategoryPrefix.Length..], StringComparer.OrdinalIgnoreCase),
     };
 

@@ -25,8 +25,6 @@ public sealed partial class ProjectItemViewModel(string projectPath) : Observabl
 
     public IReadOnlyList<string> Categories { get; internal set; } = [];
 
-    public bool HasCategories => Categories.Count > 0;
-
     public string CategoryButtonText { get; private set; } = "";
 
     public bool IsFavorite { get; private set; }

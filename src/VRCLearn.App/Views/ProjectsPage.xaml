@@ -6,19 +6,6 @@
     xmlns:markup="clr-namespace:VRCLearn.App.Markup"
     xmlns:views="clr-namespace:VRCLearn.App.Views">
 
-    <UserControl.Resources>
-        <!-- 只约束项目页的长分类名，悬停可读全名。 -->
-        <Style x:Key="ProjectTagItem" TargetType="ContentPresenter">
-            <Style.Resources>
-                <Style TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
-                    <Setter Property="MaxWidth" Value="156" />
-                    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
-                    <Setter Property="ToolTip" Value="{Binding}" />
-                </Style>
-            </Style.Resources>
-        </Style>
-    </UserControl.Resources>
-
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -167,29 +154,17 @@
                                     Symbol="Star24" />
                             </ui:Button>
 
-                            <WrapPanel x:Name="NameAndTags" Grid.Column="1">
-                                <DockPanel x:Name="ProjectName" VerticalAlignment="Center">
-                                    <ui:SymbolIcon
-                                        DockPanel.Dock="Right"
-                                        Margin="8,0,0,0"
-                                        FontSize="{StaticResource IconSize.Inline}"
-                                        Foreground="{DynamicResource SystemFillColorCautionBrush}"
-                                        Symbol="Warning24"
-                                        ToolTip="{Binding Summary}"
-                                        Visibility="{Binding IsUnreadable, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                                    <TextBlock VerticalAlignment="Center" Style="{StaticResource RowTitle}" Text="{Binding Name}" ToolTip="{Binding Name}" />
-                                </DockPanel>
-                                <views:TagChips
-                                    Margin="8,0,0,-8"
-                                    ItemsSource="{Binding Categories}"
-                                    Visibility="{Binding HasCategories, Converter={StaticResource BooleanToVisibilityConverter}}">
-                                    <views:TagChips.Resources>
-                                        <Style TargetType="ItemsControl">
-                                            <Setter Property="ItemContainerStyle" Value="{StaticResource ProjectTagItem}" />
-                                        </Style>
-                                    </views:TagChips.Resources>
-                                </views:TagChips>
-                            </WrapPanel>
+                            <DockPanel x:Name="ProjectName" Grid.Column="1" VerticalAlignment="Center">
+                                <ui:SymbolIcon
+                                    DockPanel.Dock="Right"
+                                    Margin="8,0,0,0"
+                                    FontSize="{StaticResource IconSize.Inline}"
+                                    Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                                    Symbol="Warning24"
+                                    ToolTip="{Binding Summary}"
+                                    Visibility="{Binding IsUnreadable, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                <TextBlock VerticalAlignment="Center" Style="{StaticResource RowTitle}" Text="{Binding Name}" ToolTip="{Binding Name}" />
+                            </DockPanel>
 
                             <DockPanel
                                 x:Name="ProjectInfo"
@@ -272,7 +247,7 @@
                             <Setter TargetName="Favorite" Property="MinHeight" Value="26" />
                             <Setter TargetName="Favorite" Property="Height" Value="26" />
                             <Setter TargetName="Favorite" Property="Margin" Value="0,0,6,0" />
-                            <Setter TargetName="NameAndTags" Property="Grid.ColumnSpan" Value="2" />
+                            <Setter TargetName="ProjectName" Property="Grid.ColumnSpan" Value="2" />
                             <Setter TargetName="ProjectName" Property="VerticalAlignment" Value="Top" />
                             <Setter TargetName="ProjectName" Property="MinHeight" Value="26" />
                             <Setter TargetName="Dates" Property="Visibility" Value="Visible" />
