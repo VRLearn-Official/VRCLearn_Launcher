@@ -1,5 +1,4 @@
 using System.Collections.ObjectModel;
-using System.Collections.Specialized;
 using System.ComponentModel;
 using System.IO;
 using System.Windows.Data;
@@ -29,7 +28,7 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
     private readonly ProgressService _progress;
     private readonly ILogger<ProjectsViewModel> _logger;
     private readonly SemaphoreSlim _reloadGate = new(1, 1);
-    private readonly ProjectRows _projects = new();
+    private readonly ObservableRows<ProjectItemViewModel> _projects = new();
     private readonly IReadOnlyList<Option> _sortingKeys;
     private readonly IReadOnlyList<Option> _sortingDirections;
     private readonly HashSet<string> _refreshedAfterLaunch = new(StringComparer.OrdinalIgnoreCase);
@@ -540,22 +539,5 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
         var paths = Projects.Select(x => x.ProjectPath).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         _refreshedAfterLaunch.IntersectWith(paths);
-    }
-
-    private sealed class ProjectRows : ObservableCollection<ProjectItemViewModel>
-    {
-        public void ReplaceWith(IReadOnlyList<ProjectItemViewModel> rows)
-        {
-            CheckReentrancy();
-            Items.Clear();
-            foreach (var row in rows)
-            {
-                Items.Add(row);
-            }
-
-            OnPropertyChanged(new PropertyChangedEventArgs(nameof(Count)));
-            OnPropertyChanged(new PropertyChangedEventArgs("Item[]"));
-            OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Reset));
-        }
     }
 }

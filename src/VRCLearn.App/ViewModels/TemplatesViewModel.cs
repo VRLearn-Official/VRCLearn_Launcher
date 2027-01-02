@@ -501,6 +501,7 @@ public sealed class TemplateOption(ProjectTemplate template, bool isFavorite, Lo
 public sealed partial class TemplateDependencyViewModel : ObservableObject
 {
     private readonly PackageCatalog _catalog;
+    private readonly ObservableRows<string> _versions = new();
 
     public TemplateDependencyViewModel(string package, string range, PackageCatalog catalog)
     {
@@ -518,18 +519,15 @@ public sealed partial class TemplateDependencyViewModel : ObservableObject
     private string _range;
 
     /// <summary>该包可选版本；认不出来时为空。</summary>
-    public ObservableCollection<string> Versions { get; } = [];
+    public ObservableCollection<string> Versions => _versions;
 
     partial void OnPackageChanged(string value) => RefreshVersions();
 
     private void RefreshVersions()
     {
-        Versions.Clear();
-
-        foreach (var version in _catalog.GetVersions(Package).OrderByDescending(x => x.Version))
-        {
-            Versions.Add(version.Version.ToString());
-        }
+        _versions.ReplaceWith([.. _catalog.GetVersions(Package)
+            .OrderByDescending(x => x.Version)
+            .Select(x => x.Version.ToString())]);
     }
 }
 
