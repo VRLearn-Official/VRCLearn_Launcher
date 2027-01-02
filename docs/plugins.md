@@ -73,8 +73,6 @@ VRCLearn Launcher 的【插件】页由本地 `.vclplugin` 包扩展。每个插
 
 宿主提供 WPF-UI 与 CommunityToolkit.Mvvm 的运行时副本；插件可以引用，但打包时不要放入 DLL。
 
-以 `net10.0-windows` 为目标构建的插件，`minHostVersion` 至少写 `1.28.0`；旧版以 `net8.0-windows` 构建的插件仍可在 1.28.0 及以后的宿主中加载。
-
 ```csharp
 public sealed class HelloPlugin : IVclPlugin
 {

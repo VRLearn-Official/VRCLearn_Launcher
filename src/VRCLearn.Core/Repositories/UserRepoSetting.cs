@@ -25,6 +25,5 @@ public sealed class UserRepoSetting
         Name = name,
         Url = url,
         Id = id ?? url?.AbsoluteUri,
-        Headers = [],
     };
 }

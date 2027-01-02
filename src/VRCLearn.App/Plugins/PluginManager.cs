@@ -1,4 +1,3 @@
-using System.IO;
 using System.Net;
 using System.ComponentModel;
 using Microsoft.Extensions.Logging;
@@ -21,7 +20,6 @@ public sealed class PluginManager : IDisposable
     private readonly ILogger<PluginManager> _logger;
     private readonly PluginServiceRegistry _services = new();
     private readonly PluginLoader _loader;
-    private IReadOnlyList<PluginSnapshot> _snapshots = [];
     private PluginResolution _resolution = new(
         new Dictionary<string, IReadOnlyList<string>>(),
         new Dictionary<string, IReadOnlyList<string>>(),
@@ -83,12 +81,7 @@ public sealed class PluginManager : IDisposable
 
         _resolution = PluginCapabilityResolver.Resolve(nodes);
 
-        _snapshots =
-        [
-            .. installed.Select(x => Snapshot(x, installed)).OrderBy(x => x.Installed.Id, StringComparer.Ordinal),
-        ];
-
-        return _snapshots;
+        return [.. installed.Select(x => Snapshot(x, installed))];
     }
 
     public async Task<PluginActionFailure?> SetEnabledAsync(string id, bool enabled)
@@ -129,7 +122,7 @@ public sealed class PluginManager : IDisposable
         var dependents = _resolution.Dependencies
             .Where(x => x.Value.Contains(id, StringComparer.Ordinal))
             .Select(x => x.Key)
-            .Where(x => !string.Equals(x, id, StringComparison.Ordinal) && _states.IsEnabled(x))
+            .Where(_states.IsEnabled)
             .OrderBy(x => x, StringComparer.Ordinal)
             .ToList();
 
@@ -328,7 +321,7 @@ public sealed class PluginManager : IDisposable
                 .Select(requirement => $"{requirement.Capability} >= {requirement.MinVersion}"),
         ];
 
-    private PluginResolution Resolve(IReadOnlyList<PluginSnapshot> snapshots, IReadOnlySet<string> enabledIds) =>
+    private static PluginResolution Resolve(IReadOnlyList<PluginSnapshot> snapshots, IReadOnlySet<string> enabledIds) =>
         PluginCapabilityResolver.Resolve(
             snapshots
                 .Where(x => x.Manifest is not null)

@@ -1,4 +1,3 @@
-using System.Net.Http;
 using Microsoft.Extensions.Logging;
 using VRCLearn.Core.Configuration;
 using VRCLearn.Core.Plugins;

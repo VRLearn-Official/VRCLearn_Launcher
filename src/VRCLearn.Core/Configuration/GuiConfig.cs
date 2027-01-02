@@ -36,6 +36,10 @@ public sealed class GuiConfig : IJsonOnDeserialized
     /// <summary><c>name</c> / <c>type</c> / <c>unity</c> / <c>createdAt</c> / <c>lastModified</c>，可再跟 <c>Reversed</c> 表示倒序。</summary>
     public string ProjectSorting { get; set; } = "lastModified";
 
+    /// <summary>空表示全部，<c>uncategorized</c> 表示未分类，<c>cat:</c> 后面跟分类名。</summary>
+    [JsonConverter(typeof(CategoryFilterConverter))]
+    public string ProjectCategoryFilter { get; set; } = "";
+
     /// <summary><c>name</c> / <c>installed</c> / <c>enabled</c>。</summary>
     public string PluginsSorting { get; set; } = "name";
 
@@ -47,6 +51,11 @@ public sealed class GuiConfig : IJsonOnDeserialized
 
     /// <summary>日志保留份数，<c>0</c> 表示不删。</summary>
     public int LogsRetentionCount { get; set; } = 30;
+
+    /// <summary><c>startup</c> / <c>daily</c> / <c>weekly</c> / <c>monthly</c> / <c>off</c>。</summary>
+    public string CheckFrequency { get; set; } = "startup";
+
+    public DateTimeOffset LastCheckAt { get; set; }
 
     /// <summary>藏起来的仓库 id，照常更新与解析，只是不出现在可安装列表。</summary>
     public List<string> HiddenRepositories { get; set; } = [];
@@ -86,9 +95,11 @@ public sealed class GuiConfig : IJsonOnDeserialized
         ProxyUrl ??= "";
         BackupFormat ??= "default";
         ProjectSorting ??= "lastModified";
+        ProjectCategoryFilter ??= "";
         PluginsSorting ??= "name";
         BackupsSorting ??= "newest";
         LogsLevel ??= "Information";
+        CheckFrequency ??= "startup";
         UnityHubAccessMethod ??= "read-config";
         CachePath ??= "";
         HiddenRepositories ??= [];

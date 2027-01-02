@@ -32,6 +32,11 @@ public static class ApproximateMatch
                 continue;
             }
 
+            if (rank == 0)
+            {
+                return 0;
+            }
+
             if (best is null || rank < best)
             {
                 best = rank;
@@ -111,6 +116,12 @@ public static class ApproximateMatch
 
         foreach (var token in Tokens(text))
         {
+            // 至少要增删这么多字符。长度差已超出容错范围时不必建距离矩阵。
+            if (Math.Abs(term.Length - token.Length) > allowed)
+            {
+                continue;
+            }
+
             var distance = Distance(term, token);
 
             if (distance <= allowed && distance < closest)

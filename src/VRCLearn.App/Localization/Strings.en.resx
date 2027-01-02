@@ -1,0 +1,2290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="@language" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Page.OperationFailed" xml:space="preserve">
+    <value>Operation failed: {0}</value>
+  </data>
+  <data name="Nav.Backups" xml:space="preserve">
+    <value>Backups</value>
+  </data>
+  <data name="Nav.Projects" xml:space="preserve">
+    <value>Projects</value>
+  </data>
+  <data name="Packages.User.Title" xml:space="preserve">
+    <value>User package folders</value>
+  </data>
+  <data name="Packages.User.Hint" xml:space="preserve">
+    <value>Each folder counts as a package and overrides the same name and version from repos.</value>
+  </data>
+  <data name="Packages.User.Hide" xml:space="preserve">
+    <value>Hide user packages</value>
+  </data>
+  <data name="Packages.User.Add" xml:space="preserve">
+    <value>Add folder</value>
+  </data>
+  <data name="Packages.User.None" xml:space="preserve">
+    <value>No user package folders added yet.</value>
+  </data>
+  <data name="Packages.User.Added" xml:space="preserve">
+    <value>Added {0}</value>
+  </data>
+  <data name="Packages.User.Removed" xml:space="preserve">
+    <value>Removed "{0}"</value>
+  </data>
+  <data name="Packages.User.AlreadyAdded" xml:space="preserve">
+    <value>That folder is already added.</value>
+  </data>
+  <data name="Packages.User.NotAFolder" xml:space="preserve">
+    <value>An absolute path is required.</value>
+  </data>
+  <data name="Packages.User.BadPackage" xml:space="preserve">
+    <value>No package.json in that folder.</value>
+  </data>
+  <data name="Packages.User.Unreadable" xml:space="preserve">
+    <value>package.json could not be read</value>
+  </data>
+  <data name="Nav.Resources" xml:space="preserve">
+    <value>Resources</value>
+  </data>
+  <data name="Nav.Repositories" xml:space="preserve">
+    <value>Repos</value>
+  </data>
+  <data name="Nav.Templates" xml:space="preserve">
+    <value>Templates</value>
+  </data>
+  <data name="Resources.Subtitle" xml:space="preserve">
+    <value>Locally managed unitypackage assets.</value>
+  </data>
+  <data name="Resources.SearchPlaceholder" xml:space="preserve">
+    <value>Search resources</value>
+  </data>
+  <data name="Resources.Filter" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="Resources.Manage" xml:space="preserve">
+    <value>Manage</value>
+  </data>
+  <data name="Resources.ImportSelected" xml:space="preserve">
+    <value>Import selected</value>
+  </data>
+  <data name="Resources.New" xml:space="preserve">
+    <value>New resource</value>
+  </data>
+  <data name="Resources.ReadOnly" xml:space="preserve">
+    <value>Library unavailable. Writes are disabled. Check resources.json and file permissions, then restart.</value>
+  </data>
+  <data name="Resources.SaveFailed" xml:space="preserve">
+    <value>Save failed. The library was reloaded.</value>
+  </data>
+  <data name="Resources.Empty" xml:space="preserve">
+    <value>No resources yet. Choose New resource to add one.</value>
+  </data>
+  <data name="Resources.EmptyFiltered" xml:space="preserve">
+    <value>No resources match the current filters.</value>
+  </data>
+  <data name="Resources.Card.Expired" xml:space="preserve">
+    <value>Missing</value>
+  </data>
+  <data name="Resources.Card.Manual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="Resources.Card.Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Resources.Card.Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Resources.Edit.NewTitle" xml:space="preserve">
+    <value>New resource</value>
+  </data>
+  <data name="Resources.Edit.Title" xml:space="preserve">
+    <value>Edit resource</value>
+  </data>
+  <data name="Resources.Edit.Hint" xml:space="preserve">
+    <value>Describe the resource; choose the target project when importing.</value>
+  </data>
+  <data name="Resources.Edit.Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Resources.Edit.Tags" xml:space="preserve">
+    <value>Tags</value>
+  </data>
+  <data name="Resources.Edit.TagsEmpty" xml:space="preserve">
+    <value>No tags yet. Create them under Manage.</value>
+  </data>
+  <data name="Resources.Edit.TagsHint" xml:space="preserve">
+    <value>Select the tags for this resource.</value>
+  </data>
+  <data name="Resources.Edit.Cover" xml:space="preserve">
+    <value>Cover</value>
+  </data>
+  <data name="Resources.Edit.CoverHint" xml:space="preserve">
+    <value>A square image works best; other ratios are letterboxed.</value>
+  </data>
+  <data name="Resources.Edit.CoverPick" xml:space="preserve">
+    <value>Choose image</value>
+  </data>
+  <data name="Resources.Edit.Manual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="Resources.Edit.ManualHint" xml:space="preserve">
+    <value>A local document, or an https / http / IPv4 / IPv6 link.</value>
+  </data>
+  <data name="Resources.Edit.ManualPlaceholder" xml:space="preserve">
+    <value>Local document path or link</value>
+  </data>
+  <data name="Resources.Edit.ManualPick" xml:space="preserve">
+    <value>Choose document</value>
+  </data>
+  <data name="Resources.Edit.ManualMissing" xml:space="preserve">
+    <value>File not found</value>
+  </data>
+  <data name="Resources.Edit.ManualUnsupported" xml:space="preserve">
+    <value>Unsupported file type</value>
+  </data>
+  <data name="Resources.Edit.Packages" xml:space="preserve">
+    <value>unitypackage files</value>
+  </data>
+  <data name="Resources.Edit.PackagesHint" xml:space="preserve">
+    <value>Add multiple files; they are imported in order.</value>
+  </data>
+  <data name="Resources.Edit.PackagesAdd" xml:space="preserve">
+    <value>Add files</value>
+  </data>
+  <data name="Resources.Edit.PackageMissing" xml:space="preserve">
+    <value>File not found</value>
+  </data>
+  <data name="Resources.Edit.Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Resources.Edit.NameEmpty" xml:space="preserve">
+    <value>Enter a name.</value>
+  </data>
+  <data name="Resources.Edit.PackagesEmpty" xml:space="preserve">
+    <value>Add at least one unitypackage file.</value>
+  </data>
+  <data name="Resources.Edit.Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Resources.Edit.RemoveResource" xml:space="preserve">
+    <value>Remove from library</value>
+  </data>
+  <data name="Resources.Edit.CoverInvalid" xml:space="preserve">
+    <value>Could not read the image: {0}</value>
+  </data>
+  <data name="Resources.Edit.CoverUnreadable" xml:space="preserve">
+    <value>Could not read the image.</value>
+  </data>
+  <data name="Resources.Filter.Title" xml:space="preserve">
+    <value>Filter by tags</value>
+  </data>
+  <data name="Resources.Filter.Hint" xml:space="preserve">
+    <value>Select any tag to show matching resources.</value>
+  </data>
+  <data name="Resources.Filter.Empty" xml:space="preserve">
+    <value>No tags yet. Create them under Manage.</value>
+  </data>
+  <data name="Resources.Filter.Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="Resources.Filter.Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Resources.Manage.Title" xml:space="preserve">
+    <value>Manage tags</value>
+  </data>
+  <data name="Resources.Manage.Hint" xml:space="preserve">
+    <value>Tags group and filter resources.</value>
+  </data>
+  <data name="Resources.Manage.AddPlaceholder" xml:space="preserve">
+    <value>New tag</value>
+  </data>
+  <data name="Resources.Manage.Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Resources.Manage.Empty" xml:space="preserve">
+    <value>No tags yet.</value>
+  </data>
+  <data name="Resources.Manage.Exists" xml:space="preserve">
+    <value>That tag already exists.</value>
+  </data>
+  <data name="Resources.Manage.RemoveTitle" xml:space="preserve">
+    <value>Delete tag</value>
+  </data>
+  <data name="Resources.Manage.RemoveMessage" xml:space="preserve">
+    <value>Delete the tag "{0}"? It will also be removed from every resource.</value>
+  </data>
+  <data name="Resources.Manage.RemoveConfirm" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Resources.Manage.Cleanup" xml:space="preserve">
+    <value>Clean up missing</value>
+  </data>
+  <data name="Resources.Manage.CleanupTitle" xml:space="preserve">
+    <value>Clean up missing</value>
+  </data>
+  <data name="Resources.Manage.CleanupMessage" xml:space="preserve">
+    <value>These resources have no existing unitypackage files left. Their records will be deleted (no files are deleted):
+
+{0}</value>
+  </data>
+  <data name="Resources.Manage.CleanupConfirm" xml:space="preserve">
+    <value>Delete records</value>
+  </data>
+  <data name="Resources.Manage.CleanupNone" xml:space="preserve">
+    <value>Nothing to clean up.</value>
+  </data>
+  <data name="Resources.Manage.CleanupDone" xml:space="preserve">
+    <value>Removed {0} missing resources.</value>
+  </data>
+  <data name="Resources.Manual.Missing" xml:space="preserve">
+    <value>The manual file does not exist.</value>
+  </data>
+  <data name="Resources.Manual.Unsupported" xml:space="preserve">
+    <value>This file type cannot be opened as a manual.</value>
+  </data>
+  <data name="Resources.Manual.OpenFailed" xml:space="preserve">
+    <value>Could not open the manual: {0}</value>
+  </data>
+  <data name="Resources.Picker.Title" xml:space="preserve">
+    <value>Import into project</value>
+  </data>
+  <data name="Resources.Picker.Hint" xml:space="preserve">
+    <value>Choose the Unity project to import into.</value>
+  </data>
+  <data name="Resources.Picker.Count" xml:space="preserve">
+    <value>Importing {0} resources.</value>
+  </data>
+  <data name="Resources.Picker.Warning" xml:space="preserve">
+    <value>unitypackage files are extracted into Assets or Packages according to their paths and are not written to vpm-manifest.json.</value>
+  </data>
+  <data name="Resources.Picker.Empty" xml:space="preserve">
+    <value>No usable Unity projects.</value>
+  </data>
+  <data name="Resources.Picker.Unreadable" xml:space="preserve">
+    <value>Project unreadable</value>
+  </data>
+  <data name="Resources.Picker.Running" xml:space="preserve">
+    <value>Running</value>
+  </data>
+  <data name="Resources.Picker.Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="PluginPicker.Title" xml:space="preserve">
+    <value>Choose a Unity project</value>
+  </data>
+  <data name="PluginPicker.Hint" xml:space="preserve">
+    <value>Choose the Unity project to install into.</value>
+  </data>
+  <data name="PluginPicker.Summary" xml:space="preserve">
+    <value>The package is copied into the project's Packages folder.</value>
+  </data>
+  <data name="PluginPicker.Note" xml:space="preserve">
+    <value>Packages/manifest.json and vpm-manifest.json are not modified.</value>
+  </data>
+  <data name="PluginPicker.Confirm" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="PluginPicker.Empty" xml:space="preserve">
+    <value>No usable Unity projects.</value>
+  </data>
+  <data name="Resources.Import.NoProject" xml:space="preserve">
+    <value>No project is available to import into.</value>
+  </data>
+  <data name="Resources.Import.Nothing" xml:space="preserve">
+    <value>There are no files to import.</value>
+  </data>
+  <data name="Resources.Import.Done" xml:space="preserve">
+    <value>Imported {0} files.</value>
+  </data>
+  <data name="Resources.Import.Partial" xml:space="preserve">
+    <value>Imported {0} files, {1} failed.</value>
+  </data>
+  <data name="Resources.Import.Failed" xml:space="preserve">
+    <value>Import failed: {0}</value>
+  </data>
+  <data name="Resources.Import.Progress" xml:space="preserve">
+    <value>Importing resources</value>
+  </data>
+  <data name="Resources.Import.Checking" xml:space="preserve">
+    <value>Checking for conflicts</value>
+  </data>
+  <data name="Resources.Import.CheckFailed" xml:space="preserve">
+    <value>Could not check for import conflicts: {0}</value>
+  </data>
+  <data name="Resources.Import.Conflict.Title" xml:space="preserve">
+    <value>The target project already has files with these names</value>
+  </data>
+  <data name="Resources.Import.Conflict.Message" xml:space="preserve">
+    <value>Importing into "{0}" will overwrite {1} existing file(s), including related .meta files. The original data cannot be recovered. Confirm that you have backed up the project before continuing.</value>
+  </data>
+  <data name="Resources.Import.Conflict.Confirm" xml:space="preserve">
+    <value>Import anyway</value>
+  </data>
+  <data name="Resources.Import.Conflict.DetailTitle" xml:space="preserve">
+    <value>Files that will be overwritten</value>
+  </data>
+  <data name="Resources.Import.Conflict.MetaOnlyItem" xml:space="preserve">
+    <value>{0} (only .meta)</value>
+  </data>
+  <data name="Resources.Import.Conflict.BatchTitle" xml:space="preserve">
+    <value>Some packages will overwrite the same files</value>
+  </data>
+  <data name="Resources.Import.Conflict.BatchMessage" xml:space="preserve">
+    <value>Some packages will write to the same paths in "{0}". The last package to write each file successfully will replace the previous contents. Back up your project before continuing.</value>
+  </data>
+  <data name="Resources.Import.Conflict.BatchConfirm" xml:space="preserve">
+    <value>Overwrite and import</value>
+  </data>
+  <data name="Resources.Import.Conflict.BatchHeading" xml:space="preserve">
+    <value>Files shared by selected packages ({0})</value>
+  </data>
+  <data name="Resources.Import.Conflict.ExistingHeading" xml:space="preserve">
+    <value>Existing project files ({0})</value>
+  </data>
+  <data name="Resources.Import.Conflict.BatchItem" xml:space="preserve">
+    <value>{0}
+    Import order: {1}</value>
+  </data>
+  <data name="Resources.Import.Conflict.More" xml:space="preserve">
+    <value>…and {0} more.</value>
+  </data>
+  <data name="Resources.Remove.Title" xml:space="preserve">
+    <value>Remove resource</value>
+  </data>
+  <data name="Resources.Remove.Message" xml:space="preserve">
+    <value>Remove "{0}" from the library? The source files will not be deleted.</value>
+  </data>
+  <data name="Resources.Remove.Confirm" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Drop.Invalid" xml:space="preserve">
+    <value>Unrecognized content</value>
+  </data>
+  <data name="Drop.Hint" xml:space="preserve">
+    <value>Drop to import projects, backups, plugins, or templates</value>
+  </data>
+  <data name="Setup.Heading" xml:space="preserve">
+    <value>First-run wizard</value>
+  </data>
+  <data name="Setup.StepCaption" xml:space="preserve">
+    <value>Step {0} of {1}</value>
+  </data>
+  <data name="Setup.Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Setup.Locations" xml:space="preserve">
+    <value>Folders</value>
+  </data>
+  <data name="Setup.LocationsHint" xml:space="preserve">
+    <value>You can change these later in Settings.</value>
+  </data>
+  <data name="Setup.AppearanceHint" xml:space="preserve">
+    <value>Applies immediately; can be changed later in Settings.</value>
+  </data>
+  <data name="Setup.Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Setup.Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Setup.Finish" xml:space="preserve">
+    <value>Finish</value>
+  </data>
+  <data name="AlcomTemplates.Title" xml:space="preserve">
+    <value>Inherit ALCOM templates?</value>
+  </data>
+  <data name="AlcomTemplates.Message" xml:space="preserve">
+    <value>Found {0} ALCOM template file(s) in the template folder. Inherit them?</value>
+  </data>
+  <data name="AlcomTemplates.Inherit" xml:space="preserve">
+    <value>Inherit</value>
+  </data>
+  <data name="AlcomTemplates.Fresh" xml:space="preserve">
+    <value>Start fresh</value>
+  </data>
+  <data name="Settings.RerunSetup" xml:space="preserve">
+    <value>Run the wizard again</value>
+  </data>
+  <data name="Settings.RerunSetupHint" xml:space="preserve">
+    <value>Runs the wizard again; nothing is lost.</value>
+  </data>
+  <data name="Settings.RerunSetupButton" xml:space="preserve">
+    <value>Run again</value>
+  </data>
+  <data name="Settings.ProjectPath" xml:space="preserve">
+    <value>Default folder for new projects</value>
+  </data>
+  <data name="Settings.ProjectPathHint" xml:space="preserve">
+    <value>Default folder when creating a project from a template.</value>
+  </data>
+  <data name="Templates.Builtin.Blank" xml:space="preserve">
+    <value>Blank project</value>
+  </data>
+  <data name="Templates.Subtitle" xml:space="preserve">
+    <value>A template decides what a new project starts with.</value>
+  </data>
+  <data name="Templates.Favorite" xml:space="preserve">
+    <value>Favorite</value>
+  </data>
+  <data name="Templates.Unfavorite" xml:space="preserve">
+    <value>Unfavorite</value>
+  </data>
+  <data name="Templates.Remove" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Templates.Remove.ConfirmTitle" xml:space="preserve">
+    <value>Delete template</value>
+  </data>
+  <data name="Templates.Remove.ConfirmMessage" xml:space="preserve">
+    <value>Deletes the template file "{0}"; cannot be undone.</value>
+  </data>
+  <data name="Templates.Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Templates.Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Templates.ImportClash" xml:space="preserve">
+    <value>"{0}" has the same id as the existing template "{1}"</value>
+  </data>
+  <data name="Templates.ImportOverride" xml:space="preserve">
+    <value>Overwrite with the imported template</value>
+  </data>
+  <data name="Templates.ImportCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Templates.Status.Removed" xml:space="preserve">
+    <value>Deleted template "{0}"</value>
+  </data>
+  <data name="Templates.Status.Gone" xml:space="preserve">
+    <value>The template file no longer exists.</value>
+  </data>
+  <data name="Templates.Status.Imported" xml:space="preserve">
+    <value>Import complete: {0} added.</value>
+  </data>
+  <data name="Templates.Status.ImportedWithClashes" xml:space="preserve">
+    <value>Import complete: {0} added; {1} with matching ids need attention.</value>
+  </data>
+  <data name="Templates.Status.Overridden" xml:space="preserve">
+    <value>Overwrote {0} templates.</value>
+  </data>
+  <data name="Templates.New" xml:space="preserve">
+    <value>New template</value>
+  </data>
+  <data name="Templates.Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Templates.Duplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="Templates.Editor.New" xml:space="preserve">
+    <value>New template</value>
+  </data>
+  <data name="Templates.Editor.Edit" xml:space="preserve">
+    <value>Edit "{0}"</value>
+  </data>
+  <data name="Templates.Editor.Duplicate" xml:space="preserve">
+    <value>Duplicate "{0}"</value>
+  </data>
+  <data name="Templates.Editor.CopyName" xml:space="preserve">
+    <value>Copy of {0}</value>
+  </data>
+  <data name="Templates.Editor.Base" xml:space="preserve">
+    <value>Based on</value>
+  </data>
+  <data name="Templates.Editor.UnityVersion" xml:space="preserve">
+    <value>Unity version</value>
+  </data>
+  <data name="Templates.Editor.UnityVersionHint" xml:space="preserve">
+    <value>Format like 2022.x.x; empty uses the selected template's version.</value>
+  </data>
+  <data name="Templates.Editor.Dependencies" xml:space="preserve">
+    <value>Extra packages</value>
+  </data>
+  <data name="Templates.Editor.DependenciesHint" xml:space="preserve">
+    <value>Written to the manifest when the project is created, then installed as usual.</value>
+  </data>
+  <data name="Templates.Editor.AddDependency" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Templates.Editor.UnityPackages" xml:space="preserve">
+    <value>.unitypackage</value>
+  </data>
+  <data name="Templates.Editor.UnityPackagesHint" xml:space="preserve">
+    <value>Recorded in the template, not imported yet.</value>
+  </data>
+  <data name="Templates.Editor.AddUnityPackage" xml:space="preserve">
+    <value>Add files</value>
+  </data>
+  <data name="Templates.Editor.Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Templates.Editor.Cancel" xml:space="preserve">
+    <value>Discard</value>
+  </data>
+  <data name="Templates.Editor.NoBase" xml:space="preserve">
+    <value>A "Based on" template has to be selected.</value>
+  </data>
+  <data name="Templates.Editor.NameEmpty" xml:space="preserve">
+    <value>Template name cannot be empty.</value>
+  </data>
+  <data name="Templates.Editor.BadRange" xml:space="preserve">
+    <value>{0} is not a valid version range: {1}</value>
+  </data>
+  <data name="Templates.Status.Saved" xml:space="preserve">
+    <value>Template "{0}" saved.</value>
+  </data>
+  <data name="Templates.Status.SaveFailed" xml:space="preserve">
+    <value>Could not save the template: {0}</value>
+  </data>
+  <data name="Templates.Template" xml:space="preserve">
+    <value>Template</value>
+  </data>
+  <data name="Templates.Unavailable" xml:space="preserve">
+    <value>"{0}", base template missing</value>
+  </data>
+  <data name="Templates.Status.NotUsable" xml:space="preserve">
+    <value>Template unavailable: its base template is not on this machine.</value>
+  </data>
+  <data name="Templates.UnityVersion" xml:space="preserve">
+    <value>Unity version</value>
+  </data>
+  <data name="Templates.UnityVersionInstalled" xml:space="preserve">
+    <value>{0}, installed</value>
+  </data>
+  <data name="Templates.UnityVersionMissing" xml:space="preserve">
+    <value>Install a VRChat SDK-supported Unity version first.</value>
+  </data>
+  <data name="Templates.Name" xml:space="preserve">
+    <value>Project name</value>
+  </data>
+  <data name="Templates.Location" xml:space="preserve">
+    <value>Location</value>
+  </data>
+  <data name="Templates.Browse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="Templates.Create" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="Templates.Status.Creating" xml:space="preserve">
+    <value>Creating...</value>
+  </data>
+  <data name="Templates.Status.NameEmpty" xml:space="preserve">
+    <value>Project name cannot be empty.</value>
+  </data>
+  <data name="Templates.Status.NameInvalid" xml:space="preserve">
+    <value>That name cannot be used for a folder: "{0}"</value>
+  </data>
+  <data name="Templates.Status.LocationEmpty" xml:space="preserve">
+    <value>Project location cannot be empty.</value>
+  </data>
+  <data name="Templates.Status.Occupied" xml:space="preserve">
+    <value>{0} is not an empty folder; pick another name or location.</value>
+  </data>
+  <data name="Templates.Status.Failed" xml:space="preserve">
+    <value>Creation failed: {0}. The unfinished folder stays at {1} and can be deleted by hand.</value>
+  </data>
+  <data name="Progress.Backup" xml:space="preserve">
+    <value>Backing up</value>
+  </data>
+  <data name="Progress.Delete" xml:space="preserve">
+    <value>Deleting</value>
+  </data>
+  <data name="Progress.Restore" xml:space="preserve">
+    <value>Restoring</value>
+  </data>
+  <data name="Progress.Copy" xml:space="preserve">
+    <value>Copying</value>
+  </data>
+  <data name="Progress.Apply" xml:space="preserve">
+    <value>Applying package changes</value>
+  </data>
+  <data name="Progress.Cache" xml:space="preserve">
+    <value>Moving the package cache</value>
+  </data>
+  <data name="Progress.BackupMigration" xml:space="preserve">
+    <value>Moving backups</value>
+  </data>
+  <data name="Progress.Count" xml:space="preserve">
+    <value>{0} / {1} done</value>
+  </data>
+  <data name="Progress.Preparing" xml:space="preserve">
+    <value>Preparing...</value>
+  </data>
+  <data name="Progress.Hint" xml:space="preserve">
+    <value>Don't close this window or use the app while it runs.</value>
+  </data>
+  <data name="Progress.Processing" xml:space="preserve">
+    <value>Processing {0}</value>
+  </data>
+  <data name="Progress.Cancelling" xml:space="preserve">
+    <value>Cancelling...</value>
+  </data>
+  <data name="Nav.Logs" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="Nav.Plugins" xml:space="preserve">
+    <value>Plugins</value>
+  </data>
+  <data name="Logs.Level" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="Logs.Subtitle" xml:space="preserve">
+    <value>Include the log when reporting a problem.</value>
+  </data>
+  <data name="Logs.AutoRefresh" xml:space="preserve">
+    <value>Auto refresh</value>
+  </data>
+  <data name="Logs.Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Logs.Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Logs.OpenFolder" xml:space="preserve">
+    <value>Open log folder</value>
+  </data>
+  <data name="Logs.Empty" xml:space="preserve">
+    <value>No log entries yet.</value>
+  </data>
+  <data name="Logs.Exported" xml:space="preserve">
+    <value>Exported to {0}</value>
+  </data>
+  <data name="Logs.ExportFailed" xml:space="preserve">
+    <value>Export failed: {0}</value>
+  </data>
+  <data name="Nav.Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Nav.UpdateAvailable" xml:space="preserve">
+    <value>New version</value>
+  </data>
+  <data name="Caption.Minimize" xml:space="preserve">
+    <value>Minimize</value>
+  </data>
+  <data name="Caption.Maximize" xml:space="preserve">
+    <value>Maximize</value>
+  </data>
+  <data name="Caption.Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="Caption.Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Dialog.Confirm" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Dialog.Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DiskSpace.NotEnough" xml:space="preserve">
+    <value>Not enough disk space: need {0}, {1} available. Free up space and try again.</value>
+  </data>
+  <data name="Dialog.Create" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="Dialog.UnhandledTitle" xml:space="preserve">
+    <value>Something went wrong</value>
+  </data>
+  <data name="Dialog.UnhandledMessage" xml:space="preserve">
+    <value>An unhandled error occurred; the last action may not have finished. Details are in the log.</value>
+  </data>
+  <data name="Repositories.UrlPlaceholder" xml:space="preserve">
+    <value>https://example.com/index.json</value>
+  </data>
+  <data name="Repositories.Subtitle" xml:space="preserve">
+    <value>Package sources. Drag rows to reorder priority.</value>
+  </data>
+  <data name="Repositories.Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Repositories.Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Repositories.Refreshing" xml:space="preserve">
+    <value>Refreshing repositories…</value>
+  </data>
+  <data name="Repositories.RefreshingProgress" xml:space="preserve">
+    <value>Refreshing repositories… {0} / {1}</value>
+  </data>
+  <data name="Repositories.ImportTitle" xml:space="preserve">
+    <value>Import repos</value>
+  </data>
+  <data name="Repositories.Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Repositories.ImportHint" xml:space="preserve">
+    <value>Import repos from a repo list file.</value>
+  </data>
+  <data name="Repositories.ImportFromFile" xml:space="preserve">
+    <value>From file</value>
+  </data>
+  <data name="Repositories.ImportFromLink" xml:space="preserve">
+    <value>From link</value>
+  </data>
+  <data name="Repositories.ImportConfirm" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Repositories.Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Repositories.Hide" xml:space="preserve">
+    <value>Hide</value>
+  </data>
+  <data name="Repositories.Show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Repositories.Hidden" xml:space="preserve">
+    <value>Hidden</value>
+  </data>
+  <data name="Repositories.Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Repositories.Remove.Title" xml:space="preserve">
+    <value>Remove repo</value>
+  </data>
+  <data name="Repositories.Remove.Message" xml:space="preserve">
+    <value>Remove the repo "{0}"?</value>
+  </data>
+  <data name="Repositories.List" xml:space="preserve">
+    <value>Added repos</value>
+  </data>
+  <data name="Repositories.Empty" xml:space="preserve">
+    <value>No repos added yet.</value>
+  </data>
+  <data name="Repositories.NotLoaded" xml:space="preserve">
+    <value>Not loaded</value>
+  </data>
+  <data name="Repositories.PackageCount" xml:space="preserve">
+    <value>{0} packages</value>
+  </data>
+  <data name="Repositories.Status.Added" xml:space="preserve">
+    <value>Added {0}</value>
+  </data>
+  <data name="Repositories.Status.AlreadyAdded" xml:space="preserve">
+    <value>{0} is already added</value>
+  </data>
+  <data name="Repositories.Status.Unreachable" xml:space="preserve">
+    <value>Could not reach {0}: {1}</value>
+  </data>
+  <data name="Repositories.Status.InvalidContent" xml:space="preserve">
+    <value>{0} is not a valid VPM repo</value>
+  </data>
+  <data name="Repositories.Status.SaveFailed" xml:space="preserve">
+    <value>Could not save settings; the change was not written to disk</value>
+  </data>
+  <data name="Repositories.Status.InvalidUrl" xml:space="preserve">
+    <value>Enter a valid URL</value>
+  </data>
+  <data name="Repositories.Status.FileMissing" xml:space="preserve">
+    <value>File not found: {0}</value>
+  </data>
+  <data name="Repositories.Status.Removed" xml:space="preserve">
+    <value>Removed repo "{0}"</value>
+  </data>
+  <data name="Repositories.Status.Stale" xml:space="preserve">
+    <value>The repo list changed; try again</value>
+  </data>
+  <data name="Repositories.Status.IndexOutOfRange" xml:space="preserve">
+    <value>That repo no longer exists</value>
+  </data>
+  <data name="Repositories.Status.Refreshed" xml:space="preserve">
+    <value>{0} updated, {1} unchanged, {2} failed</value>
+  </data>
+  <data name="Repositories.Status.RefreshFailed" xml:space="preserve">
+    <value>{0} repositories failed to refresh</value>
+  </data>
+  <data name="Repositories.Status.Imported" xml:space="preserve">
+    <value>Import complete: {0} added, {1} already present, {2} failed, {3} lines could not be parsed</value>
+  </data>
+  <data name="Repositories.Status.ImportDownloadFailed" xml:space="preserve">
+    <value>Could not download {0}: {1}</value>
+  </data>
+  <data name="Repositories.LinkTitle" xml:space="preserve">
+    <value>Add repo</value>
+  </data>
+  <data name="Repositories.LinkMessage" xml:space="preserve">
+    <value>A link asks to add the repo "{0}". Continue?</value>
+  </data>
+  <data name="Repositories.LinkMessageWithHeaders" xml:space="preserve">
+    <value>A link asks to add the repo "{0}" with {1} request headers. Continue?</value>
+  </data>
+  <data name="Repositories.LinkAlreadyTitle" xml:space="preserve">
+    <value>Already added</value>
+  </data>
+  <data name="Repositories.LinkAlreadyMessage" xml:space="preserve">
+    <value>"{0}" is already in the repo list.</value>
+  </data>
+  <data name="Projects.Add" xml:space="preserve">
+    <value>Import project</value>
+  </data>
+  <data name="Projects.Search" xml:space="preserve">
+    <value>Search projects</value>
+  </data>
+  <data name="Projects.SearchEmpty" xml:space="preserve">
+    <value>No matching projects.</value>
+  </data>
+  <data name="Projects.CategoryFilter.ToolTip" xml:space="preserve">
+    <value>Filter by category</value>
+  </data>
+  <data name="Projects.CategoryFilter.All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Projects.CategoryFilter.Uncategorized" xml:space="preserve">
+    <value>Uncategorized</value>
+  </data>
+  <data name="Projects.Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Projects.CategoryEmpty" xml:space="preserve">
+    <value>No projects in this category.</value>
+  </data>
+  <data name="Projects.Categories.Title" xml:space="preserve">
+    <value>Manage Categories</value>
+  </data>
+  <data name="Projects.Categories.Hint" xml:space="preserve">
+    <value>Categories label and filter projects. A project can have several categories.</value>
+  </data>
+  <data name="Projects.Categories.AddPlaceholder" xml:space="preserve">
+    <value>New category</value>
+  </data>
+  <data name="Projects.Categories.Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Projects.Categories.Empty" xml:space="preserve">
+    <value>No categories yet.</value>
+  </data>
+  <data name="Projects.Categories.Exists" xml:space="preserve">
+    <value>Category already exists.</value>
+  </data>
+  <data name="Projects.Categories.ReservedName" xml:space="preserve">
+    <value>"All" and "Uncategorized" cannot be used as category names.</value>
+  </data>
+  <data name="Projects.Categories.RenameTitle" xml:space="preserve">
+    <value>Rename Category</value>
+  </data>
+  <data name="Projects.Categories.Rename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Projects.Categories.DeleteTitle" xml:space="preserve">
+    <value>Delete Category</value>
+  </data>
+  <data name="Projects.Categories.DeleteMessage" xml:space="preserve">
+    <value>Delete category "{0}"? It will also be removed from every project.</value>
+  </data>
+  <data name="Projects.Categories.DeleteConfirm" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Projects.Categories.ProjectSection" xml:space="preserve">
+    <value>Categories for "{0}"</value>
+  </data>
+  <data name="Projects.Categories.ProjectEmpty" xml:space="preserve">
+    <value>No categories yet. Add one above first.</value>
+  </data>
+  <data name="Projects.Categories.SaveFailed" xml:space="preserve">
+    <value>Save failed. Check the configuration file and permissions.</value>
+  </data>
+  <data name="Projects.Categories.EditToolTip" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Projects.Categories.DeleteToolTip" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Projects.Categories.NameEmpty" xml:space="preserve">
+    <value>Category name cannot be empty.</value>
+  </data>
+  <data name="Projects.CategoryFilter.SaveFailed" xml:space="preserve">
+    <value>Could not save the category filter. It may reset when you restart the launcher.</value>
+  </data>
+  <data name="Projects.Sort" xml:space="preserve">
+    <value>Sort</value>
+  </data>
+  <data name="Projects.Sort.Key.Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Projects.Sort.Key.Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Projects.Sort.Key.Unity" xml:space="preserve">
+    <value>Unity version</value>
+  </data>
+  <data name="Projects.Sort.Key.Created" xml:space="preserve">
+    <value>Created</value>
+  </data>
+  <data name="Projects.Sort.Key.Modified" xml:space="preserve">
+    <value>Modified</value>
+  </data>
+  <data name="Projects.Sort.Ascending" xml:space="preserve">
+    <value>Ascending</value>
+  </data>
+  <data name="Projects.Sort.Descending" xml:space="preserve">
+    <value>Descending</value>
+  </data>
+  <data name="Projects.Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Projects.OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="Projects.Rename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Projects.Rename.Title" xml:space="preserve">
+    <value>Rename project</value>
+  </data>
+  <data name="Projects.Rename.Confirm" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Projects.Rename.NoticeTitle" xml:space="preserve">
+    <value>Cannot rename</value>
+  </data>
+  <data name="Projects.Status.UnityBusy" xml:space="preserve">
+    <value>Unity or Unity Hub is running. Close it before continuing.</value>
+  </data>
+  <data name="Projects.Status.Renamed" xml:space="preserve">
+    <value>Renamed to "{0}"</value>
+  </data>
+  <data name="Projects.Status.RenameExists" xml:space="preserve">
+    <value>"{0}" already exists</value>
+  </data>
+  <data name="Projects.Status.RenameFailed" xml:space="preserve">
+    <value>Rename failed — the project may be in use</value>
+  </data>
+  <data name="Projects.Remove" xml:space="preserve">
+    <value>Remove from list</value>
+  </data>
+  <data name="Projects.Empty" xml:space="preserve">
+    <value>No projects yet. Use the button above to pick a Unity project folder.</value>
+  </data>
+  <data name="Projects.PickerTitle" xml:space="preserve">
+    <value>Select a Unity project folder</value>
+  </data>
+  <data name="Projects.Summary" xml:space="preserve">
+    <value>Unity {0} · {1} packages installed</value>
+  </data>
+  <data name="Projects.Summary.Empty" xml:space="preserve">
+    <value>Unity {0} · no packages installed</value>
+  </data>
+  <data name="Projects.Unreadable" xml:space="preserve">
+    <value>Could not read project: {0}</value>
+  </data>
+  <data name="Projects.Status.Added" xml:space="preserve">
+    <value>Added {0}</value>
+  </data>
+  <data name="Projects.Status.AlreadyAdded" xml:space="preserve">
+    <value>{0} is already in the list</value>
+  </data>
+  <data name="Projects.Status.NotAProject" xml:space="preserve">
+    <value>{0} is not a Unity project: ProjectSettings/ProjectVersion.txt is missing</value>
+  </data>
+  <data name="Projects.Status.Removed" xml:space="preserve">
+    <value>Removed "{0}" from the list</value>
+  </data>
+  <data name="Projects.Status.RemovedFromDisk" xml:space="preserve">
+    <value>Deleted "{0}" from disk</value>
+  </data>
+  <data name="Projects.Status.ListSaveFailed" xml:space="preserve">
+    <value>Could not save the project list. The previous list was restored.</value>
+  </data>
+  <data name="Projects.Status.DeletedNotSaved" xml:space="preserve">
+    <value>Deleted "{0}" from disk, but could not save the project list.</value>
+  </data>
+  <data name="Projects.Status.RenamedNotSaved" xml:space="preserve">
+    <value>Renamed to "{0}", but could not save the project list.</value>
+  </data>
+  <data name="Projects.Status.RemoveFailed" xml:space="preserve">
+    <value>Could not delete "{0}"; a file may be in use.</value>
+  </data>
+  <data name="Projects.Status.NotFound" xml:space="preserve">
+    <value>That project is no longer in the list</value>
+  </data>
+  <data name="Projects.Status.BackingUp" xml:space="preserve">
+    <value>Backing up "{0}"...</value>
+  </data>
+  <data name="Projects.Status.BackedUp" xml:space="preserve">
+    <value>Backed up as "{0}"</value>
+  </data>
+  <data name="Projects.Status.BackupFailed" xml:space="preserve">
+    <value>Backup failed: {0}</value>
+  </data>
+  <data name="Projects.Status.UnityLaunched" xml:space="preserve">
+    <value>Starting project "{0}"</value>
+  </data>
+  <data name="Projects.Status.UnityAlreadyOpen" xml:space="preserve">
+    <value>Unity already has "{0}" open</value>
+  </data>
+  <data name="Projects.Status.UnityOpening" xml:space="preserve">
+    <value>Starting "{0}"; please wait</value>
+  </data>
+  <data name="Projects.Status.UnityNotFound" xml:space="preserve">
+    <value>Unity {0} is not installed. Add an editor in Settings or install one with Unity Hub.</value>
+  </data>
+  <data name="Projects.Status.UnityFailed" xml:space="preserve">
+    <value>Could not launch "{0}": {1}</value>
+  </data>
+  <data name="Projects.Status.UnityTimeout" xml:space="preserve">
+    <value>Timed out starting "{0}"; the launch was cancelled</value>
+  </data>
+  <data name="Projects.Favorite" xml:space="preserve">
+    <value>Favorite</value>
+  </data>
+  <data name="Projects.Unfavorite" xml:space="preserve">
+    <value>Unfavorite</value>
+  </data>
+  <data name="Projects.More" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="Projects.Meta.NoUnity" xml:space="preserve">
+    <value>Unity version unknown</value>
+  </data>
+  <data name="Projects.Meta.Added" xml:space="preserve">
+    <value>Added {0}</value>
+  </data>
+  <data name="Projects.Meta.Modified" xml:space="preserve">
+    <value>Modified {0}</value>
+  </data>
+  <data name="Projects.Remove.ConfirmTitle" xml:space="preserve">
+    <value>Remove from list</value>
+  </data>
+  <data name="Projects.Remove.ConfirmMessage" xml:space="preserve">
+    <value>"{0}": removing from the list leaves files on disk; removing from disk deletes the whole project folder for good.</value>
+  </data>
+  <data name="Projects.Remove.ConfirmButton" xml:space="preserve">
+    <value>Remove from list</value>
+  </data>
+  <data name="Projects.Remove.DiskTitle" xml:space="preserve">
+    <value>Delete from disk</value>
+  </data>
+  <data name="Projects.Remove.DiskMessage" xml:space="preserve">
+    <value>This will delete the project folder "{0}" ({1}) and all its contents. This cannot be undone.</value>
+  </data>
+  <data name="Projects.Remove.DiskButton" xml:space="preserve">
+    <value>Delete from disk</value>
+  </data>
+  <data name="Projects.Remove.NoticeTitle" xml:space="preserve">
+    <value>Cannot remove</value>
+  </data>
+  <data name="Projects.Remove.UnityBusy" xml:space="preserve">
+    <value>Unity or Unity Hub is running. Close it before continuing.</value>
+  </data>
+  <data name="Projects.Subtitle" xml:space="preserve">
+    <value>Click a project for details; "Launch Unity" opens it directly.</value>
+  </data>
+  <data name="Projects.New" xml:space="preserve">
+    <value>New project</value>
+  </data>
+  <data name="Projects.LaunchUnity" xml:space="preserve">
+    <value>Launch Unity</value>
+  </data>
+  <data name="Projects.BringToFront" xml:space="preserve">
+    <value>Switch to Unity</value>
+  </data>
+  <data name="ProjectDetail.Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="ProjectDetail.Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ProjectDetail.OpenFolder" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="List.Separator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="ProjectType.Unknown" xml:space="preserve">
+    <value>Unknown type</value>
+  </data>
+  <data name="ProjectType.LegacySdk2" xml:space="preserve">
+    <value>Legacy SDK2 project</value>
+  </data>
+  <data name="ProjectType.LegacyWorlds" xml:space="preserve">
+    <value>Legacy SDK3 Worlds project</value>
+  </data>
+  <data name="ProjectType.LegacyAvatars" xml:space="preserve">
+    <value>Legacy SDK3 Avatars project</value>
+  </data>
+  <data name="ProjectType.UpmWorlds" xml:space="preserve">
+    <value>UPM Worlds project</value>
+  </data>
+  <data name="ProjectType.UpmAvatars" xml:space="preserve">
+    <value>UPM Avatars project</value>
+  </data>
+  <data name="ProjectType.UpmStarter" xml:space="preserve">
+    <value>UPM Starter project</value>
+  </data>
+  <data name="ProjectType.Worlds" xml:space="preserve">
+    <value>Worlds project</value>
+  </data>
+  <data name="ProjectType.Avatars" xml:space="preserve">
+    <value>Avatars project</value>
+  </data>
+  <data name="ProjectType.VpmStarter" xml:space="preserve">
+    <value>VPM Starter project</value>
+  </data>
+  <data name="ProjectDetail.Unreadable" xml:space="preserve">
+    <value>Could not read project: {0}</value>
+  </data>
+  <data name="ProjectDetail.SearchPlaceholder" xml:space="preserve">
+    <value>Search package name</value>
+  </data>
+  <data name="ProjectDetail.Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="ProjectDetail.Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="ProjectDetail.Remove.Title" xml:space="preserve">
+    <value>Remove packages</value>
+  </data>
+  <data name="ProjectDetail.Remove.Message" xml:space="preserve">
+    <value>This will remove "{0}" from the project.</value>
+  </data>
+  <data name="ProjectDetail.Remove.MessageMany" xml:space="preserve">
+    <value>This will remove the {0} selected packages from the project.</value>
+  </data>
+  <data name="ProjectDetail.Remove.Orphans.Title" xml:space="preserve">
+    <value>Packages left unused will be removed as well</value>
+  </data>
+  <data name="ProjectDetail.Remove.Orphan" xml:space="preserve">
+    <value>- "{0}"</value>
+  </data>
+  <data name="ProjectDetail.Remove.Confirm" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="ProjectDetail.Remove.Done" xml:space="preserve">
+    <value>Removed {0} package(s).</value>
+  </data>
+  <data name="ProjectDetail.Batch.Title" xml:space="preserve">
+    <value>Manage packages</value>
+  </data>
+  <data name="ProjectDetail.Batch.Install" xml:space="preserve">
+    <value>Install selected</value>
+  </data>
+  <data name="ProjectDetail.Batch.Upgrade" xml:space="preserve">
+    <value>Upgrade selected</value>
+  </data>
+  <data name="ProjectDetail.Batch.Reinstall" xml:space="preserve">
+    <value>Reinstall selected</value>
+  </data>
+  <data name="ProjectDetail.Batch.Remove" xml:space="preserve">
+    <value>Remove selected</value>
+  </data>
+  <data name="ProjectDetail.Batch.UpgradeAll" xml:space="preserve">
+    <value>Upgrade all</value>
+  </data>
+  <data name="ProjectDetail.Batch.Clear" xml:space="preserve">
+    <value>Clear selection</value>
+  </data>
+  <data name="ProjectDetail.Batch.Installed" xml:space="preserve">
+    <value>Installed {0} package(s).</value>
+  </data>
+  <data name="ProjectDetail.Batch.Upgraded" xml:space="preserve">
+    <value>Upgraded {0} package(s).</value>
+  </data>
+  <data name="ProjectDetail.Batch.Reinstalled" xml:space="preserve">
+    <value>Reinstalled {0} package(s).</value>
+  </data>
+  <data name="ProjectDetail.Install.Done" xml:space="preserve">
+    <value>Added "{0}" {1}.</value>
+  </data>
+  <data name="ProjectDetail.PackageOperationFailed" xml:space="preserve">
+    <value>Package operation failed: {0}</value>
+  </data>
+  <data name="ProjectDetail.NewerAvailable" xml:space="preserve">
+    <value>A newer version is available in repos</value>
+  </data>
+  <data name="ProjectDetail.VersionUnavailable" xml:space="preserve">
+    <value>"{0}" has no {1} in any repo.</value>
+  </data>
+  <data name="ProjectDetail.VersionSwitchFailed" xml:space="preserve">
+    <value>Could not switch versions: {0}</value>
+  </data>
+  <data name="ProjectDetail.ApplyChanges.Title" xml:space="preserve">
+    <value>Apply changes</value>
+  </data>
+  <data name="ProjectDetail.ApplyChanges.Incompatible" xml:space="preserve">
+    <value>May be incompatible with other packages</value>
+  </data>
+  <data name="ProjectDetail.ApplyChanges.AffectedUpgradeLine" xml:space="preserve">
+    <value>{0} {1} must be upgraded to {2}</value>
+  </data>
+  <data name="ProjectDetail.ApplyChanges.AffectedDowngradeLine" xml:space="preserve">
+    <value>{0} {1} must be downgraded to {2}</value>
+  </data>
+  <data name="ProjectDetail.ApplyChanges.AffectedLine" xml:space="preserve">
+    <value>{0} version {1}</value>
+  </data>
+  <data name="ProjectDetail.Change.UpgradeLine" xml:space="preserve">
+    <value>Upgrade {0} from {1} to {2}</value>
+  </data>
+  <data name="ProjectDetail.Change.DowngradeLine" xml:space="preserve">
+    <value>Downgrade {0} from {1} to {2}</value>
+  </data>
+  <data name="ProjectDetail.Change.InstallLine" xml:space="preserve">
+    <value>Install {0} {1}</value>
+  </data>
+  <data name="ProjectDetail.Change.ReinstallLine" xml:space="preserve">
+    <value>Reinstall {0} {1}</value>
+  </data>
+  <data name="ProjectDetail.Upgrade.Done" xml:space="preserve">
+    <value>Upgraded "{0}" to {1}.</value>
+  </data>
+  <data name="ProjectDetail.SwitchVersion.Done" xml:space="preserve">
+    <value>Switched "{0}" to {1}.</value>
+  </data>
+  <data name="ProjectDetail.VersionChange.ConflictTitle" xml:space="preserve">
+    <value>Dependencies could not be resolved</value>
+  </data>
+  <data name="ProjectDetail.VersionChange.ConflictHint" xml:space="preserve">
+    <value>Upgrade or remove the following packages before retrying:</value>
+  </data>
+  <data name="ProjectDetail.Reinstall" xml:space="preserve">
+    <value>Reinstall</value>
+  </data>
+  <data name="ProjectDetail.UnlockedHint" xml:space="preserve">
+    <value>This package is not in the VPM manifest. Use Unity's Package Manager to manage or remove it.</value>
+  </data>
+  <data name="ProjectDetail.CustomTag" xml:space="preserve">
+    <value>Not in repository</value>
+  </data>
+  <data name="ProjectDetail.Apply" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="ProjectDetail.Apply.All" xml:space="preserve">
+    <value>Apply all</value>
+  </data>
+  <data name="ProjectDetail.Apply.OnlyThis" xml:space="preserve">
+    <value>Apply this one</value>
+  </data>
+  <data name="ProjectDetail.Applied" xml:space="preserve">
+    <value>Changes applied.</value>
+  </data>
+  <data name="ProjectDetail.AppliedWithLeftovers" xml:space="preserve">
+    <value>Changes applied; {0} legacy files could not be deleted, usually because Unity holds them.</value>
+  </data>
+  <data name="ProjectDetail.ApplyFailed" xml:space="preserve">
+    <value>Could not apply the changes: {0}</value>
+  </data>
+  <data name="ProjectDetail.Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="ProjectDetail.InstallingDependencies" xml:space="preserve">
+    <value>Installing packages…</value>
+  </data>
+  <data name="ProjectDetail.Backup" xml:space="preserve">
+    <value>Back up</value>
+  </data>
+  <data name="Unity.StartingHub" xml:space="preserve">
+    <value>Starting Unity Hub...</value>
+  </data>
+  <data name="Unity.Hub.NotFound" xml:space="preserve">
+    <value>Unity Hub was not found, so the Unity started now may not be signed in. Set the Unity Hub path in Settings.</value>
+  </data>
+  <data name="Unity.Hub.Failed" xml:space="preserve">
+    <value>Unity Hub failed to start; the Unity started now may not be signed in.</value>
+  </data>
+  <data name="Unity.Hub.Timeout" xml:space="preserve">
+    <value>Unity Hub startup timed out; the Unity started now may not be signed in.</value>
+  </data>
+  <data name="Unity.BringToFront.BroughtToFront" xml:space="preserve">
+    <value>The Unity window was brought to the front.</value>
+  </data>
+  <data name="Unity.BringToFront.FailedToBringToFront" xml:space="preserve">
+    <value>The Unity window was found, but the system would not let it take focus. Its taskbar icon is flashing; click it to switch.</value>
+  </data>
+  <data name="Unity.BringToFront.WindowNotFound" xml:space="preserve">
+    <value>No Unity window found for this project. It may be closed, or several projects are open and cannot be told apart; switch from the taskbar.</value>
+  </data>
+  <data name="ProjectDetail.UnityArguments" xml:space="preserve">
+    <value>Unity launch arguments</value>
+  </data>
+  <data name="ProjectDetail.UnityArgumentsHint" xml:space="preserve">
+    <value>One per line, appended after -projectPath. Empty uses the global arguments from Settings.</value>
+  </data>
+  <data name="ProjectDetail.UnityUpgrade.Title" xml:space="preserve">
+    <value>Higher Unity version selected</value>
+  </data>
+  <data name="ProjectDetail.UnityUpgrade.Message" xml:space="preserve">
+    <value>The selected Unity {0} is newer than the project's current {1}. Unity will upgrade the project itself; back it up first.</value>
+  </data>
+  <data name="ProjectDetail.UnityUpgrade.Ok" xml:space="preserve">
+    <value>Got it</value>
+  </data>
+  <data name="ProjectDetail.UnityUpgrade.Backup" xml:space="preserve">
+    <value>Back up</value>
+  </data>
+  <data name="ProjectDetail.UnityEditor" xml:space="preserve">
+    <value>Unity editor version</value>
+  </data>
+  <data name="ProjectDetail.UnityInstallInHub" xml:space="preserve">
+    <value>Install this version with Unity Hub</value>
+  </data>
+  <data name="ProjectDetail.BackupDone" xml:space="preserve">
+    <value>Backup complete: {0}</value>
+  </data>
+  <data name="ProjectDetail.Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="ProjectDetail.CreateTemplate" xml:space="preserve">
+    <value>New template</value>
+  </data>
+  <data name="ProjectDetail.Template.ConfirmMessage" xml:space="preserve">
+    <value>Create a template based on the "{0}" project?</value>
+  </data>
+  <data name="ProjectDetail.Template.ConfirmButton" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="ProjectDetail.Template.Saved" xml:space="preserve">
+    <value>Created template "{0}" from this project.</value>
+  </data>
+  <data name="ProjectDetail.Template.Failed" xml:space="preserve">
+    <value>Could not create the template: {0}</value>
+  </data>
+  <data name="ProjectDetail.Browse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="ProjectDetail.Copy.Title" xml:space="preserve">
+    <value>Copy project</value>
+  </data>
+  <data name="ProjectDetail.Copy.Hint" xml:space="preserve">
+    <value>Copies Library too, so the copy opens straight away, at a large cost in disk space.</value>
+  </data>
+  <data name="ProjectDetail.Copy.Destination" xml:space="preserve">
+    <value>Copy to</value>
+  </data>
+  <data name="ProjectDetail.Copy.BadTarget" xml:space="preserve">
+    <value>Choose a new or empty folder outside the original project.</value>
+  </data>
+  <data name="ProjectDetail.Copy.Confirm" xml:space="preserve">
+    <value>Confirm copy</value>
+  </data>
+  <data name="ProjectDetail.Copy.Working" xml:space="preserve">
+    <value>Copying to {0}...</value>
+  </data>
+  <data name="ProjectDetail.Copy.Done" xml:space="preserve">
+    <value>Copied to {0} and added to the project list.</value>
+  </data>
+  <data name="ProjectDetail.Copy.NotListed" xml:space="preserve">
+    <value>Copied to {0}, but it could not be added to the project list.</value>
+  </data>
+  <data name="ProjectDetail.Copy.Failed" xml:space="preserve">
+    <value>Copy failed: {0}</value>
+  </data>
+  <data name="ProjectDetail.BackupFailed" xml:space="preserve">
+    <value>Backup failed: {0}</value>
+  </data>
+  <data name="ProjectDetail.RepositoriesRefreshed" xml:space="preserve">
+    <value>Repositories were updated. Reopen the project details to see the latest package versions.</value>
+  </data>
+  <data name="ProjectDetail.NeedsResolve" xml:space="preserve">
+    <value>The manifest and what is installed disagree. Try installing these manually:
+{0}</value>
+  </data>
+  <data name="ProjectDetail.Resolve" xml:space="preserve">
+    <value>Fix mismatch</value>
+  </data>
+  <data name="ProjectDetail.MissingDependencies" xml:space="preserve">
+    <value>Not in any repo: {0}</value>
+  </data>
+  <data name="ProjectDetail.NotInstalled" xml:space="preserve">
+    <value>Not in the manifest: {0}</value>
+  </data>
+  <data name="ProjectDetail.Change.AddDependency" xml:space="preserve">
+    <value>Add "{0}" to the dependency list</value>
+  </data>
+  <data name="ProjectDetail.Change.Remove.Requested" xml:space="preserve">
+    <value>Remove "{0}"</value>
+  </data>
+  <data name="ProjectDetail.Change.Remove.Legacy" xml:space="preserve">
+    <value>Remove "{0}", superseded by a newer package</value>
+  </data>
+  <data name="ProjectDetail.Change.Remove.Unused" xml:space="preserve">
+    <value>Remove "{0}", no longer depended on</value>
+  </data>
+  <data name="ProjectDetail.Change.RemoveLegacyAsset" xml:space="preserve">
+    <value>Clean up {0}: legacy files left by "{1}"</value>
+  </data>
+  <data name="ProjectDetail.Conflict.Unity" xml:space="preserve">
+    <value>"{0}" is not compatible with the current Unity version.</value>
+  </data>
+  <data name="ProjectDetail.Conflict.Packages" xml:space="preserve">
+    <value>"{1}" depends on "{0}"; removing "{0}" would leave "{1}" missing a dependency.</value>
+  </data>
+  <data name="ProjectDetail.Conflict.Root" xml:space="preserve">
+    <value>The version requirement for "{0}" in the project manifest's dependencies cannot be satisfied.</value>
+  </data>
+  <data name="ProjectDetail.Conflict.Unlocked" xml:space="preserve">
+    <value>Unregistered folder "{0}" will be moved out of Packages, then deleted if possible after applying changes.</value>
+  </data>
+  <data name="Backups.Subtitle" xml:space="preserve">
+    <value>Backups from every project.</value>
+  </data>
+  <data name="Backups.SearchPlaceholder" xml:space="preserve">
+    <value>Search project names</value>
+  </data>
+  <data name="Backups.Sort.Newest" xml:space="preserve">
+    <value>Newest first</value>
+  </data>
+  <data name="Backups.Sort.Oldest" xml:space="preserve">
+    <value>Oldest first</value>
+  </data>
+  <data name="Backups.OpenDirectory" xml:space="preserve">
+    <value>Open backup folder</value>
+  </data>
+  <data name="Backups.FileMoved" xml:space="preserve">
+    <value>File moved</value>
+  </data>
+  <data name="Backups.Import" xml:space="preserve">
+    <value>Import backup archives</value>
+  </data>
+  <data name="Backups.Import.PickTitle" xml:space="preserve">
+    <value>Choose backup archives</value>
+  </data>
+  <data name="Backups.Import.NoticeTitle" xml:space="preserve">
+    <value>Import backup archives</value>
+  </data>
+  <data name="Backups.Import.NoticeMessage" xml:space="preserve">
+    <value>Importing copies the archives into the backup folder and never deletes the originals. Make sure the backup drive has enough free space.</value>
+  </data>
+  <data name="Backups.Import.NoticeButton" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="Backups.Import.Done" xml:space="preserve">
+    <value>Imported {0} backups</value>
+  </data>
+  <data name="Backups.Import.Partial" xml:space="preserve">
+    <value>Imported {0} backups, {1} failed</value>
+  </data>
+  <data name="Backups.Import.None" xml:space="preserve">
+    <value>No backups were imported</value>
+  </data>
+  <data name="Backups.Empty" xml:space="preserve">
+    <value>No backups.</value>
+  </data>
+  <data name="Backups.NoMatch" xml:space="preserve">
+    <value>No matching backups.</value>
+  </data>
+  <data name="Backups.IndexFailed" xml:space="preserve">
+    <value>Archive saved but not added to the backup list. File location: {0}</value>
+  </data>
+  <data name="Backups.Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="Backups.Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Backups.Restore.PickTitle" xml:space="preserve">
+    <value>Choose where to restore</value>
+  </data>
+  <data name="Backups.Restore.ConfirmTitle" xml:space="preserve">
+    <value>Restore backup</value>
+  </data>
+  <data name="Backups.Restore.ConfirmButton" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="Backups.Restore.Target" xml:space="preserve">
+    <value>Extracting to: {0}</value>
+  </data>
+  <data name="Backups.Restore.UnityRunning" xml:space="preserve">
+    <value>Unity or Unity Hub is running. Close it before continuing.</value>
+  </data>
+  <data name="Backups.Restore.Caches" xml:space="preserve">
+    <value>If the backup does not include Library, shader and other caches are rebuilt after restoring, so the first launch is slower.</value>
+  </data>
+  <data name="Backups.Status.Restoring" xml:space="preserve">
+    <value>Restoring "{0}"...</value>
+  </data>
+  <data name="Backups.Status.Restored" xml:space="preserve">
+    <value>Restored to {0} and added to the project list.</value>
+  </data>
+  <data name="Backups.Status.RestoredAlreadyListed" xml:space="preserve">
+    <value>Restored to {0}; the folder was already in the project list.</value>
+  </data>
+  <data name="Backups.Status.RestoredNotListed" xml:space="preserve">
+    <value>Restored to {0}, but it could not be added to the project list.</value>
+  </data>
+  <data name="Backups.Status.RestoreFailed" xml:space="preserve">
+    <value>Restore failed: {0}</value>
+  </data>
+  <data name="Backups.Status.Deleted" xml:space="preserve">
+    <value>Moved "{0}" to the Recycle Bin</value>
+  </data>
+  <data name="Backups.Status.DeleteFailed" xml:space="preserve">
+    <value>Could not delete the backup: {0}</value>
+  </data>
+  <data name="Backups.Delete.ConfirmTitle" xml:space="preserve">
+    <value>Delete backup</value>
+  </data>
+  <data name="Backups.Delete.ConfirmMessage" xml:space="preserve">
+    <value>"{0}" will be moved to the Recycle Bin.</value>
+  </data>
+  <data name="Backups.Delete.ConfirmButton" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Backups.Note" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="Backups.Note.Title.Edit" xml:space="preserve">
+    <value>Edit note</value>
+  </data>
+  <data name="Backups.Note.Hint" xml:space="preserve">
+    <value>Can be left empty.</value>
+  </data>
+  <data name="Backups.Note.Start" xml:space="preserve">
+    <value>Start backup</value>
+  </data>
+  <data name="Backups.Note.Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Backups.Status.NoteSaved" xml:space="preserve">
+    <value>Note saved</value>
+  </data>
+  <data name="Backups.Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Backups.Export.PickTitle" xml:space="preserve">
+    <value>Choose export folder</value>
+  </data>
+  <data name="Backups.Export.OverwriteTitle" xml:space="preserve">
+    <value>Replace existing file</value>
+  </data>
+  <data name="Backups.Export.OverwriteMessage" xml:space="preserve">
+    <value>"{0}" already exists. Replace it?</value>
+  </data>
+  <data name="Backups.Export.OverwriteButton" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="Backups.Status.Exported" xml:space="preserve">
+    <value>Exported to {0}</value>
+  </data>
+  <data name="Backups.Status.ExportSameFolder" xml:space="preserve">
+    <value>The backup is already in that folder</value>
+  </data>
+  <data name="Backups.Status.ExportFailed" xml:space="preserve">
+    <value>Export failed: {0}</value>
+  </data>
+  <data name="Placeholder.Title" xml:space="preserve">
+    <value>Not implemented yet</value>
+  </data>
+  <data name="Placeholder.Body" xml:space="preserve">
+    <value>This page will be implemented in a later stage of the project.</value>
+  </data>
+  <data name="Settings.Subtitle" xml:space="preserve">
+    <value>Appearance, network, Unity, projects, backups and file associations.</value>
+  </data>
+  <data name="Settings.Appearance" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="Settings.Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Settings.Theme.System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Settings.Theme.Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Settings.Theme.Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Settings.ThemeHint" xml:space="preserve">
+    <value>Switch between light, dark or system theme.</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Settings.LanguageHint" xml:space="preserve">
+    <value>Language used by the interface and messages.</value>
+  </data>
+  <data name="Settings.Language.System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Settings.ButtonColor" xml:space="preserve">
+    <value>Button color</value>
+  </data>
+  <data name="Settings.ButtonColorHint" xml:space="preserve">
+    <value>Color scheme for primary buttons and accents.</value>
+  </data>
+  <data name="Settings.ButtonColor.Diamond" xml:space="preserve">
+    <value>Deep blue</value>
+  </data>
+  <data name="Settings.ButtonColor.Bilibili" xml:space="preserve">
+    <value>Bilibili pink</value>
+  </data>
+  <data name="Settings.ButtonColor.Grass" xml:space="preserve">
+    <value>Grass green</value>
+  </data>
+  <data name="Settings.ButtonColor.System" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="Settings.Animation" xml:space="preserve">
+    <value>Interface animations</value>
+  </data>
+  <data name="Settings.AnimationHint" xml:space="preserve">
+    <value>Transition animations for pages and dialogs.</value>
+  </data>
+  <data name="Settings.Prerelease" xml:space="preserve">
+    <value>Use beta packages</value>
+  </data>
+  <data name="Settings.PrereleaseHint" xml:space="preserve">
+    <value>Search and install will include beta versions.</value>
+  </data>
+  <data name="Settings.Logs" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="Settings.LogsLevel" xml:space="preserve">
+    <value>Log level</value>
+  </data>
+  <data name="Settings.LogsLevelHint" xml:space="preserve">
+    <value>The min level written to the log.</value>
+  </data>
+  <data name="Settings.LogsRetention" xml:space="preserve">
+    <value>Files to keep</value>
+  </data>
+  <data name="Settings.LogsRetentionHint" xml:space="preserve">
+    <value>One file per launch; only the most recent are kept.</value>
+  </data>
+  <data name="Settings.Network" xml:space="preserve">
+    <value>Network</value>
+  </data>
+  <data name="Settings.Proxy" xml:space="preserve">
+    <value>Use proxy</value>
+  </data>
+  <data name="Settings.ProxyHint" xml:space="preserve">
+    <value>Repos and downloads go through this proxy.</value>
+  </data>
+  <data name="Settings.Backup" xml:space="preserve">
+    <value>Backups</value>
+  </data>
+  <data name="Settings.Links" xml:space="preserve">
+    <value>File associations</value>
+  </data>
+  <data name="Settings.UseForVccProtocol" xml:space="preserve">
+    <value>Open vcc:// links with this launcher</value>
+  </data>
+  <data name="Settings.UseForAlcomTemplate" xml:space="preserve">
+    <value>Open .vrclearn-template files with this launcher</value>
+  </data>
+  <data name="Settings.UseForAlcomTemplateHint" xml:space="preserve">
+    <value>Double-clicking a .vrclearn-template file imports it directly.</value>
+  </data>
+  <data name="Settings.UseForVccProtocolHint" xml:space="preserve">
+    <value>Adds package repos from browser links.</value>
+  </data>
+  <data name="Settings.BackupFormat" xml:space="preserve">
+    <value>Compression</value>
+  </data>
+  <data name="Settings.BackupFormat.Default" xml:space="preserve">
+    <value>Standard compression</value>
+  </data>
+  <data name="Settings.BackupFormat.Store" xml:space="preserve">
+    <value>No compression, favors speed</value>
+  </data>
+  <data name="Settings.BackupFormat.Best" xml:space="preserve">
+    <value>Max compression, smallest files</value>
+  </data>
+  <data name="Settings.BackupFormatHint" xml:space="preserve">
+    <value>Library is optional. Root Logs, obj and Temp folders and all .git directories are excluded.</value>
+  </data>
+  <data name="Settings.BackupDirectory" xml:space="preserve">
+    <value>Backup folder</value>
+  </data>
+  <data name="Settings.BackupDirectoryHint" xml:space="preserve">
+    <value>Defaults to Backup/ under this app's data folder; migrated settings still point at the old VCC backup folder. Backups can reach several GB; another drive is safer.</value>
+  </data>
+  <data name="Settings.BackupPath.ConfirmTitle" xml:space="preserve">
+    <value>Move backups</value>
+  </data>
+  <data name="Settings.BackupPath.ConfirmMessage" xml:space="preserve">
+    <value>Move the {0} backups recorded in the current backup folder to:
+
+{1}
+
+Only backups recorded by this app are moved; other files in the folder stay untouched. Files with the same name are overwritten.</value>
+  </data>
+  <data name="Settings.BackupPath.ConfirmButton" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="Settings.BackupPath.Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Settings.BackupPath.ResetTitle" xml:space="preserve">
+    <value>Reset the backup folder</value>
+  </data>
+  <data name="Settings.BackupPath.ResetMessage" xml:space="preserve">
+    <value>Move the {0} backups recorded in the current backup folder back to the default location:
+
+{1}
+
+Only backups recorded by this app are moved; other files in the folder stay untouched. Files with the same name are overwritten.</value>
+  </data>
+  <data name="Settings.BackupPath.ResetButton" xml:space="preserve">
+    <value>Reset and move</value>
+  </data>
+  <data name="Settings.BackupPath.EmptyTitle" xml:space="preserve">
+    <value>Change backup folder</value>
+  </data>
+  <data name="Settings.BackupPath.EmptyMessage" xml:space="preserve">
+    <value>The current backup folder has no backups to move. Switch to:
+
+{0}</value>
+  </data>
+  <data name="Settings.BackupPath.EmptyButton" xml:space="preserve">
+    <value>Switch</value>
+  </data>
+  <data name="Settings.BackupPath.Migrating" xml:space="preserve">
+    <value>Moving backups…</value>
+  </data>
+  <data name="Settings.BackupPath.Migrated" xml:space="preserve">
+    <value>Moved {0} backups ({1})</value>
+  </data>
+  <data name="Settings.BackupPath.Failed" xml:space="preserve">
+    <value>Moving backups failed: {0}</value>
+  </data>
+  <data name="Settings.BackupPath.Overlapping" xml:space="preserve">
+    <value>The old and new backup folders must be different and must not be inside one another.</value>
+  </data>
+  <data name="Settings.BackupPath.Switched" xml:space="preserve">
+    <value>Backup folder changed</value>
+  </data>
+  <data name="Settings.Unity" xml:space="preserve">
+    <value>Unity</value>
+  </data>
+  <data name="Settings.UnityHub" xml:space="preserve">
+    <value>Unity Hub path</value>
+  </data>
+  <data name="Settings.Browse" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="Settings.UnityEditors" xml:space="preserve">
+    <value>Manually added editors</value>
+  </data>
+  <data name="Settings.UnityEditorsHint" xml:space="preserve">
+    <value>Auto-detection covers Unity Hub installs only; editors installed elsewhere go here. This app uses VRChat SDK-supported Unity versions.</value>
+  </data>
+  <data name="Settings.UnityEditorsEmpty" xml:space="preserve">
+    <value>No manually added editors.</value>
+  </data>
+  <data name="Settings.UnityEditorsAdd" xml:space="preserve">
+    <value>Add editor</value>
+  </data>
+  <data name="Settings.UnityEditor.Added" xml:space="preserve">
+    <value>Added Unity {0}</value>
+  </data>
+  <data name="Settings.UnityEditor.Unrecognized" xml:space="preserve">
+    <value>{0} is not a Unity editor and was not added</value>
+  </data>
+  <data name="Settings.UnityEditor.WarningTitle" xml:space="preserve">
+    <value>Unity version</value>
+  </data>
+  <data name="Settings.UnityEditor.Warning" xml:space="preserve">
+    <value>This app uses VRChat SDK-supported Unity versions. Using the version you picked may cause unexpected results.</value>
+  </data>
+  <data name="Settings.UnityEditor.AddAnyway" xml:space="preserve">
+    <value>Add anyway</value>
+  </data>
+  <data name="Settings.UnityArguments" xml:space="preserve">
+    <value>Launch arguments</value>
+  </data>
+  <data name="Settings.UnityArgumentsHint" xml:space="preserve">
+    <value>One per line, appended after -projectPath. Empty adds nothing.</value>
+  </data>
+  <data name="Settings.UnityHubAccess" xml:space="preserve">
+    <value>Method for obtaining the editor list</value>
+  </data>
+  <data name="Settings.UnityHubAccess.ReadConfig" xml:space="preserve">
+    <value>Read config file</value>
+  </data>
+  <data name="Settings.UnityHubAccess.CallHub" xml:space="preserve">
+    <value>Call Unity Hub</value>
+  </data>
+  <data name="Settings.UnityHubAccessHint" xml:space="preserve">
+    <value>Reading the config file is faster; calling Unity Hub is slower but works when reading fails.</value>
+  </data>
+  <data name="Settings.UnityHubRefresh" xml:space="preserve">
+    <value>Detect again</value>
+  </data>
+  <data name="Settings.UnityHubNotFound" xml:space="preserve">
+    <value>Not found</value>
+  </data>
+  <data name="Settings.Data" xml:space="preserve">
+    <value>Projects and packages</value>
+  </data>
+  <data name="Settings.About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Settings.SoftwareName" xml:space="preserve">
+    <value>Software name</value>
+  </data>
+  <data name="Settings.Licenses" xml:space="preserve">
+    <value>Open-source licenses</value>
+  </data>
+  <data name="Settings.Repository" xml:space="preserve">
+    <value>Source repo</value>
+  </data>
+  <data name="Settings.Feedback" xml:space="preserve">
+    <value>Feedback</value>
+  </data>
+  <data name="Settings.Version" xml:space="preserve">
+    <value>Current version</value>
+  </data>
+  <data name="Settings.CheckUpdate" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="Settings.Update.UpToDate" xml:space="preserve">
+    <value>Up to date</value>
+  </data>
+  <data name="Settings.Update.Available" xml:space="preserve">
+    <value>Download v{0}</value>
+  </data>
+  <data name="Settings.Update.Failed" xml:space="preserve">
+    <value>Check failed</value>
+  </data>
+  <data name="Startup.Update.Title" xml:space="preserve">
+    <value>Update available</value>
+  </data>
+  <data name="Startup.Update.Message" xml:space="preserve">
+    <value>A new version of the program is available. Updating soon is recommended to keep it running smoothly.</value>
+  </data>
+  <data name="Startup.Update.GetLatest" xml:space="preserve">
+    <value>Get latest</value>
+  </data>
+  <data name="Settings.DataDirectory" xml:space="preserve">
+    <value>Data folder</value>
+  </data>
+  <data name="Settings.OpenDataDirectory" xml:space="preserve">
+    <value>Open folder</value>
+  </data>
+  <data name="Settings.ManagerBackup" xml:space="preserve">
+    <value>Launcher backup</value>
+  </data>
+  <data name="Settings.ManagerBackupHint" xml:space="preserve">
+    <value>The backup contains settings, repository lists, templates and resource records; it does not include project files, covers or caches.</value>
+  </data>
+  <data name="Settings.ManagerBackup.Backup" xml:space="preserve">
+    <value>Back up</value>
+  </data>
+  <data name="Settings.ManagerBackup.Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="Settings.ConfigBackupHint" xml:space="preserve">
+    <value>A settings backup contains settings, repos, templates and resource library records; covers, project files and caches are excluded.</value>
+  </data>
+  <data name="Settings.ConfigBackup" xml:space="preserve">
+    <value>Back up settings</value>
+  </data>
+  <data name="Settings.ConfigBackup.Empty" xml:space="preserve">
+    <value>There are no files to back up</value>
+  </data>
+  <data name="Settings.ConfigBackup.Done" xml:space="preserve">
+    <value>Backed up {0} files ({1}) to: {2}</value>
+  </data>
+  <data name="Settings.ConfigBackup.Failed" xml:space="preserve">
+    <value>Backing up settings failed: {0}</value>
+  </data>
+  <data name="Settings.ConfigBusy" xml:space="preserve">
+    <value>A settings backup or restore is already running. Please wait.</value>
+  </data>
+  <data name="Settings.ConfigRestore" xml:space="preserve">
+    <value>Restore settings</value>
+  </data>
+  <data name="Settings.ConfigRestore.PickTitle" xml:space="preserve">
+    <value>Choose a backup archive</value>
+  </data>
+  <data name="Settings.ConfigRestore.Hint" xml:space="preserve">
+    <value>Restoring overwrites the current settings.</value>
+  </data>
+  <data name="Settings.ConfigRestore.ConfirmTitle" xml:space="preserve">
+    <value>Restore settings</value>
+  </data>
+  <data name="Settings.ConfigRestore.ConfirmMessage" xml:space="preserve">
+    <value>Restoring overwrites the current settings. Continue?</value>
+  </data>
+  <data name="Settings.ConfigRestore.ConfirmButton" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="Settings.ConfigRestore.Empty" xml:space="preserve">
+    <value>The archive contains no files to restore</value>
+  </data>
+  <data name="Settings.ConfigRestore.DoneTitle" xml:space="preserve">
+    <value>Restore settings</value>
+  </data>
+  <data name="Settings.ConfigRestore.Done" xml:space="preserve">
+    <value>Restored {0} files. Restart the app to apply the restored settings.</value>
+  </data>
+  <data name="Settings.ConfigRestore.Partial" xml:space="preserve">
+    <value>Restored {0} files, {1} failed. Restart the app to apply the restored settings.</value>
+  </data>
+  <data name="Settings.ConfigRestore.Restart" xml:space="preserve">
+    <value>Restart now</value>
+  </data>
+  <data name="Settings.ConfigRestore.RestartFailed" xml:space="preserve">
+    <value>Could not restart. Close and reopen the app manually.</value>
+  </data>
+  <data name="Settings.ConfigRestore.Failed" xml:space="preserve">
+    <value>Restoring settings failed: {0}</value>
+  </data>
+  <data name="Settings.Cache" xml:space="preserve">
+    <value>Package cache</value>
+  </data>
+  <data name="Settings.Cache.Hint" xml:space="preserve">
+    <value>Package archives downloaded from repos. Clearing them means the next install downloads again; repo listings are untouched.</value>
+  </data>
+  <data name="Settings.Cache.Clear" xml:space="preserve">
+    <value>Clear package cache</value>
+  </data>
+  <data name="Settings.Cache.ClearTitle" xml:space="preserve">
+    <value>Clear package cache</value>
+  </data>
+  <data name="Settings.Cache.ClearMessage" xml:space="preserve">
+    <value>Deletes {0} of downloaded package files; the next install of those packages downloads again. Repo listings and other files in the cache folder are untouched.</value>
+  </data>
+  <data name="Settings.CachePath" xml:space="preserve">
+    <value>Package cache folder</value>
+  </data>
+  <data name="Settings.CachePath.ConfirmTitle" xml:space="preserve">
+    <value>Move package cache</value>
+  </data>
+  <data name="Settings.CachePath.ConfirmMessage" xml:space="preserve">
+    <value>The downloaded package archives move to:
+
+{0}
+
+Files with the same name are overwritten. Only VRCLearn Launcher uses this location.</value>
+  </data>
+  <data name="Settings.CachePath.Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Settings.CachePath.ResetTitle" xml:space="preserve">
+    <value>Reset the package cache folder</value>
+  </data>
+  <data name="Settings.CachePath.ResetMessage" xml:space="preserve">
+    <value>The package cache moves back to the default location:
+
+{0}
+
+Files with the same name are overwritten.</value>
+  </data>
+  <data name="Settings.CachePath.ResetButton" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Settings.CachePath.ConfirmButton" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="Settings.CachePath.Migrating" xml:space="preserve">
+    <value>Moving the package cache…</value>
+  </data>
+  <data name="Settings.CachePath.Migrated" xml:space="preserve">
+    <value>Moved {0}</value>
+  </data>
+  <data name="Settings.CachePath.Failed" xml:space="preserve">
+    <value>Move failed: {0}</value>
+  </data>
+  <data name="Settings.CachePath.Unsafe" xml:space="preserve">
+    <value>This folder cannot hold the package cache: clearing it would also delete the data folder or the backups.</value>
+  </data>
+  <data name="Settings.CachePath.Overlapping" xml:space="preserve">
+    <value>The old and new cache folders must be different and must not be inside one another.</value>
+  </data>
+  <data name="Plugins.Subtitle" xml:space="preserve">
+    <value>Manage extensions</value>
+  </data>
+  <data name="Plugins.Empty" xml:space="preserve">
+    <value>No plugins installed. Use "Install" to add a .vclplugin package.</value>
+  </data>
+  <data name="Plugins.Search" xml:space="preserve">
+    <value>Search plugins</value>
+  </data>
+  <data name="Plugins.SearchEmpty" xml:space="preserve">
+    <value>No matching plugins.</value>
+  </data>
+  <data name="Plugins.Sort" xml:space="preserve">
+    <value>Sort by</value>
+  </data>
+  <data name="Plugins.Sort.Name" xml:space="preserve">
+    <value>Plugin name</value>
+  </data>
+  <data name="Plugins.Sort.Installed" xml:space="preserve">
+    <value>Install time</value>
+  </data>
+  <data name="Plugins.Sort.Enabled" xml:space="preserve">
+    <value>Enabled state</value>
+  </data>
+  <data name="Plugins.Install" xml:space="preserve">
+    <value>Install from file</value>
+  </data>
+  <data name="Plugins.OpenDirectory" xml:space="preserve">
+    <value>Open plugin folder</value>
+  </data>
+  <data name="Plugins.Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Plugins.Uninstall" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="Plugins.OpenData" xml:space="preserve">
+    <value>Open data folder</value>
+  </data>
+  <data name="Plugins.ToggleHint" xml:space="preserve">
+    <value>Enable or disable this plugin</value>
+  </data>
+  <data name="Plugins.InstallTitle" xml:space="preserve">
+    <value>Select plugin package</value>
+  </data>
+  <data name="Plugins.FileFilter" xml:space="preserve">
+    <value>VCL plugin (*.vclplugin)|*.vclplugin</value>
+  </data>
+  <data name="Plugins.LoadFailed" xml:space="preserve">
+    <value>Could not load plugins: {0}</value>
+  </data>
+  <data name="Plugins.InstallInvalid" xml:space="preserve">
+    <value>Invalid plugin package: {0}</value>
+  </data>
+  <data name="Plugins.InstallDone" xml:space="preserve">
+    <value>Installed plugin {0}</value>
+  </data>
+  <data name="Plugins.InstallPending" xml:space="preserve">
+    <value>Plugin {0} is ready and will take effect after restart</value>
+  </data>
+  <data name="Plugins.InstallFailed" xml:space="preserve">
+    <value>Could not install plugin: {0}</value>
+  </data>
+  <data name="Plugins.CheckUpdates" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="Plugins.CheckingUpdates" xml:space="preserve">
+    <value>Checking for plugin updates</value>
+  </data>
+  <data name="Plugins.UpdateTo" xml:space="preserve">
+    <value>Update to {0}</value>
+  </data>
+  <data name="Plugins.UpdateTitle" xml:space="preserve">
+    <value>Update plugin</value>
+  </data>
+  <data name="Plugins.UpdateProgressTitle" xml:space="preserve">
+    <value>Updating plugin</value>
+  </data>
+  <data name="Plugins.UpdateProgress" xml:space="preserve">
+    <value>Downloading and installing "{0}" {1}…</value>
+  </data>
+  <data name="Plugins.UpdateMessage" xml:space="preserve">
+    <value>A new version of "{0}" is available: {1} → {2}. Download and install it now?</value>
+  </data>
+  <data name="Plugins.UpdateMessageRunning" xml:space="preserve">
+    <value>"{0}" is running and will be closed for the update. It can be opened again only after restarting: {1} → {2}. Download and install it now?</value>
+  </data>
+  <data name="Plugins.UpdateConfirm" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Plugins.UpdateDone" xml:space="preserve">
+    <value>Updated {0} to {1}</value>
+  </data>
+  <data name="Plugins.UpdatePending" xml:space="preserve">
+    <value>{0} has been downloaded and will take effect after restart</value>
+  </data>
+  <data name="Plugins.UpdateFailed" xml:space="preserve">
+    <value>Could not update plugin: {0}</value>
+  </data>
+  <data name="Plugins.UpdatePackageMismatch" xml:space="preserve">
+    <value>The downloaded package does not match the market record; the update was cancelled.</value>
+  </data>
+  <data name="Plugins.UpdateCheckFound" xml:space="preserve">
+    <value>{0} plugin update(s) available</value>
+  </data>
+  <data name="Plugins.UpdateCheckUpToDate" xml:space="preserve">
+    <value>Plugins are up to date</value>
+  </data>
+  <data name="Plugins.UpdateCheckNone" xml:space="preserve">
+    <value>No installed plugin declares an update hub</value>
+  </data>
+  <data name="Plugins.UpdateTooLarge" xml:space="preserve">
+    <value>The plugin package is larger than the allowed size</value>
+  </data>
+  <data name="Plugins.UpdateCheckFailed" xml:space="preserve">
+    <value>Could not check for plugin updates: {0}</value>
+  </data>
+  <data name="Plugins.UninstallTitle" xml:space="preserve">
+    <value>Uninstall plugin</value>
+  </data>
+  <data name="Plugins.UninstallBlockedTitle" xml:space="preserve">
+    <value>Cannot uninstall</value>
+  </data>
+  <data name="Plugins.UninstallMessage" xml:space="preserve">
+    <value>Uninstall "{0}"? Plugin files and plugin data will be deleted.</value>
+  </data>
+  <data name="Plugins.UninstallDone" xml:space="preserve">
+    <value>Uninstalled plugin {0}</value>
+  </data>
+  <data name="Plugins.UninstallPending" xml:space="preserve">
+    <value>Plugin {0} is running and will be removed after restart</value>
+  </data>
+  <data name="Plugins.UninstallFailed" xml:space="preserve">
+    <value>Could not uninstall plugin: {0}</value>
+  </data>
+  <data name="Plugins.UninstallEnabled" xml:space="preserve">
+    <value>Disable the plugin before uninstalling it.</value>
+  </data>
+  <data name="Plugins.OpenFailed" xml:space="preserve">
+    <value>Could not open plugin: {0}</value>
+  </data>
+  <data name="Plugins.EnableTitle" xml:space="preserve">
+    <value>Enable plugin</value>
+  </data>
+  <data name="Plugins.RiskWarning" xml:space="preserve">
+    <value>Do not enable plugins from unknown sources; this app cannot verify their safety.</value>
+  </data>
+  <data name="Plugins.EnableConfirm" xml:space="preserve">
+    <value>Accept the risk and continue</value>
+  </data>
+  <data name="Plugins.EnableFailed" xml:space="preserve">
+    <value>Could not enable plugin</value>
+  </data>
+  <data name="Plugins.EnableBlockedDependents" xml:space="preserve">
+    <value>These enabled plugins depend on it: {0}</value>
+  </data>
+  <data name="Plugins.EnableBlockedMissing" xml:space="preserve">
+    <value>Missing capabilities: {0}</value>
+  </data>
+  <data name="Plugins.Status.Missing" xml:space="preserve">
+    <value>Missing: {0}</value>
+  </data>
+  <data name="Plugins.MissingProvider" xml:space="preserve">
+    <value>{0} (disabled)</value>
+  </data>
+  <data name="Plugins.Status.PendingRestart" xml:space="preserve">
+    <value>Restart to apply</value>
+  </data>
+  <data name="Plugins.Status.Faulted" xml:space="preserve">
+    <value>Failed to load: {0}</value>
+  </data>
+  <data name="Plugins.Status.Broken" xml:space="preserve">
+    <value>Broken plugin</value>
+  </data>
+  <data name="Plugins.Trust.Title" xml:space="preserve">
+    <value>Install plugin</value>
+  </data>
+  <data name="Plugins.Trust.Subtitle" xml:space="preserve">
+    <value>Review the plugin details and source before installing.</value>
+  </data>
+  <data name="Plugins.Trust.WarningTitle" xml:space="preserve">
+    <value>Security notice</value>
+  </data>
+  <data name="Plugins.Trust.DetailsTitle" xml:space="preserve">
+    <value>Plugin details</value>
+  </data>
+  <data name="Plugins.Trust.Install" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="Plugins.Trust.None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Plugins.Trust.NameLabel" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Plugins.Trust.IdLabel" xml:space="preserve">
+    <value>Plugin ID</value>
+  </data>
+  <data name="Plugins.Trust.VersionLabel" xml:space="preserve">
+    <value>Version</value>
+  </data>
+  <data name="Plugins.Trust.SourceLabel" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Plugins.Source.Unknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Plugins.Trust.RequiresLabel" xml:space="preserve">
+    <value>Requires</value>
+  </data>
+  <data name="Backups.Options.Title" xml:space="preserve">
+    <value>Backup options</value>
+  </data>
+  <data name="Backups.Options.Library" xml:space="preserve">
+    <value>Include Library and shader cache</value>
+  </data>
+  <data name="Backups.Options.WithoutLibrary" xml:space="preserve">
+    <value>Only LastSceneManagerSetup.txt is kept in Library. Unity rebuilds the cache after restore.</value>
+  </data>
+  <data name="Backups.Options.Warning" xml:space="preserve">
+    <value>Check this option when the project uses special or custom shaders; if unsure, keep it checked.</value>
+  </data>
+  <data name="Projects.Status.BackedUpSkipped" xml:space="preserve">
+    <value>Partial backup: {0}. Skipped {1} unreadable Library files.</value>
+  </data>
+  <data name="ProjectDetail.BackupDoneSkipped" xml:space="preserve">
+    <value>Partial backup: {0}. Skipped {1} unreadable Library files.</value>
+  </data>
+  <data name="Templates.Status.NoDefaultManifest" xml:space="preserve">
+    <value>No standard package manifest was found for Unity {0}. Check that the Unity installation is complete and try again.</value>
+  </data>
+  <data name="Plugins.Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="ProjectDetail.Batch.More" xml:space="preserve">
+    <value>More bulk actions</value>
+  </data>
+  <data name="ProjectDetail.Batch.InstallShort" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="ProjectDetail.Batch.UpgradeShort" xml:space="preserve">
+    <value>Upgrade</value>
+  </data>
+  <data name="ProjectDetail.Batch.ReinstallShort" xml:space="preserve">
+    <value>Reinstall</value>
+  </data>
+  <data name="ProjectDetail.Batch.RemoveShort" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="ProjectDetail.Batch.ClearShort" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Settings.RepositoriesAndPlugins" xml:space="preserve">
+    <value>Repositories and plugins</value>
+  </data>
+  <data name="Settings.CheckFrequency" xml:space="preserve">
+    <value>Check frequency</value>
+  </data>
+  <data name="Settings.CheckFrequencyHint" xml:space="preserve">
+    <value>How often to refresh repositories and check plugin updates on launch; Every launch runs them right away, Off disables automatic checks on launch.</value>
+  </data>
+  <data name="Settings.CheckFrequency.Startup" xml:space="preserve">
+    <value>Every launch</value>
+  </data>
+  <data name="Settings.CheckFrequency.Daily" xml:space="preserve">
+    <value>Daily</value>
+  </data>
+  <data name="Settings.CheckFrequency.Weekly" xml:space="preserve">
+    <value>Weekly</value>
+  </data>
+  <data name="Settings.CheckFrequency.Monthly" xml:space="preserve">
+    <value>Monthly</value>
+  </data>
+  <data name="Settings.CheckFrequency.Off" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Settings.ManualCheck" xml:space="preserve">
+    <value>Manual check</value>
+  </data>
+  <data name="Settings.ManualCheckHint" xml:space="preserve">
+    <value>Refresh repositories and check plugin updates now.</value>
+  </data>
+  <data name="Settings.CheckNow" xml:space="preserve">
+    <value>Check now</value>
+  </data>
+</root>

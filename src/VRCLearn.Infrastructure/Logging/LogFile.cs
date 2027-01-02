@@ -40,7 +40,7 @@ public static class LogFile
         using var reader = new StreamReader(stream);
         var lines = reader.ReadToEnd().Split('\n', StringSplitOptions.RemoveEmptyEntries);
 
-        var skip = start > 0 && lines.Length > 0 ? 1 : 0;
+        var skip = start > 0 ? 1 : 0;
 
         var result = new List<LogLine>(lines.Length);
         var level = LogLevel.Information;

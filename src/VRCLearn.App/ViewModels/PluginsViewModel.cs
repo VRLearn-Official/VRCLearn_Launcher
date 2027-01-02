@@ -216,6 +216,13 @@ public sealed partial class PluginsViewModel : PageViewModelBase
         }
     }
 
+    public async Task CheckNowAsync()
+    {
+        Rebuild();
+
+        await CheckForUpdatesAsync(announce: true);
+    }
+
     [RelayCommand]
     private async Task CheckUpdates() => await CheckForUpdatesAsync(announce: true);
 
@@ -649,13 +656,11 @@ public sealed partial class PluginsViewModel : PageViewModelBase
     {
         var error = _manager.Open(item.Id);
 
-        if (error is null)
+        if (error is not null)
         {
-            Rebuild();
-            return;
+            Status = _localization.Format("Plugins.OpenFailed", error);
         }
 
-        Status = _localization.Format("Plugins.OpenFailed", error);
         Rebuild();
     }
 

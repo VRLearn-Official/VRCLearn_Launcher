@@ -44,27 +44,20 @@ internal sealed record PartialVersion(
             buffer.Skip();
             patch = ParseSegment(buffer);
 
-            if (buffer.First == '-')
+            if (buffer.First is { } next && IsIdentifierStart(next))
             {
-                if (buffer.At(1) is null or '.')
-                {
-                    prerelease = Prerelease.Parse(IdentifierParser.Parse(buffer, allowLeadingZero: false));
-                }
-                else
+                if (next == '-' && buffer.At(1) is not (null or '.'))
                 {
                     buffer.Skip();
-                    prerelease = Prerelease.Parse(IdentifierParser.Parse(buffer, allowLeadingZero: false));
                 }
-            }
-            else if (buffer.First is { } next && IsIdentifierStart(next))
-            {
-                prerelease = Prerelease.Parse(IdentifierParser.Parse(buffer, allowLeadingZero: false));
+
+                prerelease = Prerelease.Read(buffer);
             }
 
             if (buffer.First == '+')
             {
                 buffer.Skip();
-                build = BuildMetadata.Parse(IdentifierParser.Parse(buffer, allowLeadingZero: true));
+                build = BuildMetadata.Read(buffer);
             }
         }
 

@@ -13,25 +13,24 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Grid Grid.Row="0" Margin="32,40,32,0">
+        <Grid x:Name="Toolbar" Margin="32,40,32,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                     <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
-
-                <Grid Grid.Column="0" Margin="0,0,12,0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" MinWidth="160" />
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <ui:TextBox
-                        Grid.Column="0"
-                        ClearButtonEnabled="True"
-                        PlaceholderText="{markup:Tr Projects.Search}"
-                        Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                <ui:TextBox
+                    x:Name="SearchBox"
+                    MinWidth="160"
+                    ClearButtonEnabled="True"
+                    PlaceholderText="{markup:Tr Projects.Search}"
+                    Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                <StackPanel x:Name="Selectors" Grid.Column="1" Orientation="Horizontal">
                     <ComboBox
-                        Grid.Column="1"
                         MinWidth="110"
                         Margin="{StaticResource Gap.Inline}"
                         DisplayMemberPath="Display"
@@ -40,40 +39,47 @@
                         SelectedValuePath="Value"
                         ToolTip="{markup:Tr Projects.Sort}" />
                     <ComboBox
-                        Grid.Column="2"
                         MinWidth="80"
                         Margin="{StaticResource Gap.Inline}"
                         DisplayMemberPath="Display"
                         ItemsSource="{Binding SortingDirections}"
                         SelectedValue="{Binding SortingDirection}"
                         SelectedValuePath="Value" />
-                </Grid>
-
-                <StackPanel
-                    Grid.Column="1"
-                    VerticalAlignment="Center"
-                    Orientation="Horizontal">
-                    <ui:Button
-                        Style="{StaticResource ToolbarButton}"
-                        Appearance="Secondary"
-                        Command="{Binding RefreshCommand}"
-                        Content="{markup:Tr Projects.Refresh}"
-                        Icon="{ui:SymbolIcon ArrowClockwise24}" />
-                    <ui:Button
-                        Style="{StaticResource ToolbarButton}"
-                        Appearance="Secondary"
-                        Command="{Binding AddProjectCommand}"
-                        Content="{markup:Tr Projects.Add}" />
-                    <ui:Button
-                        Margin="0"
-                        Style="{StaticResource ToolbarButton}"
-                        Appearance="Primary"
-                        Command="{Binding NewProjectCommand}"
-                        Content="{markup:Tr Projects.New}" />
+                    <ComboBox
+                        x:Name="CategoryFilter"
+                        MinWidth="110"
+                        MaxWidth="150"
+                        Margin="{StaticResource Gap.Inline}"
+                        DisplayMemberPath="Display"
+                        ItemsSource="{Binding CategoryFilterOptions}"
+                        SelectedValue="{Binding SelectedCategoryFilter}"
+                        SelectedValuePath="Value"
+                        ToolTip="{markup:Tr Projects.CategoryFilter.ToolTip}" />
                 </StackPanel>
             </Grid>
 
-        <StackPanel Grid.Row="1" Margin="32,16,32,0">
+            <StackPanel x:Name="ProjectActions" Grid.Column="1" Margin="{StaticResource Gap.Inline}" Orientation="Horizontal">
+                <ui:Button
+                    Style="{StaticResource ToolbarButton}"
+                    Appearance="Secondary"
+                    Command="{Binding RefreshCommand}"
+                    Content="{markup:Tr Projects.Refresh}"
+                    Icon="{ui:SymbolIcon ArrowClockwise24}" />
+                <ui:Button
+                    Style="{StaticResource ToolbarButton}"
+                    Appearance="Secondary"
+                    Command="{Binding AddProjectCommand}"
+                    Content="{markup:Tr Projects.Add}" />
+                <ui:Button
+                    Margin="0"
+                    Style="{StaticResource ToolbarButton}"
+                    Appearance="Primary"
+                    Command="{Binding NewProjectCommand}"
+                    Content="{markup:Tr Projects.New}" />
+            </StackPanel>
+        </Grid>
+
+        <StackPanel x:Name="EmptyState" Grid.Row="1" Margin="32,16,32,0">
             <TextBlock
                 Style="{StaticResource Caption}"
                 Text="{markup:Tr Projects.Empty}"
@@ -83,16 +89,28 @@
                 Style="{StaticResource Caption}"
                 Text="{markup:Tr Projects.SearchEmpty}"
                 Visibility="{Binding IsSearchEmpty, Converter={StaticResource BooleanToVisibilityConverter}}" />
+            <TextBlock
+                Style="{StaticResource Caption}"
+                Text="{markup:Tr Projects.CategoryEmpty}"
+                Visibility="{Binding IsCategoryEmpty, Converter={StaticResource BooleanToVisibilityConverter}}" />
         </StackPanel>
 
         <ItemsControl
+            x:Name="ProjectList"
             Grid.Row="2"
             Padding="32,16,32,32"
             Style="{StaticResource VirtualizedItems}"
             ItemsSource="{Binding FilteredProjects}">
+            <ItemsControl.ItemContainerStyle>
+                <Style TargetType="ContentPresenter">
+                    <Setter Property="HorizontalAlignment" Value="Left" />
+                    <Setter Property="Width" Value="{Binding ViewportWidth, RelativeSource={RelativeSource AncestorType=ScrollViewer}}" />
+                </Style>
+            </ItemsControl.ItemContainerStyle>
             <ItemsControl.ItemTemplate>
                 <DataTemplate>
                     <ui:Card
+                        x:Name="ProjectCard"
                         Cursor="Hand"
                         MouseLeftButtonUp="OnRowClick"
                         Style="{StaticResource RowCard}">
@@ -102,9 +120,16 @@
                                 <ColumnDefinition Width="*" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
 
                             <ui:Button
-                                Grid.Column="0"
+                                x:Name="Favorite"
+                                Grid.RowSpan="3"
                                 VerticalAlignment="Center"
                                 Appearance="Transparent"
                                 Command="{markup:RowCommand ToggleFavoriteCommand}"
@@ -129,35 +154,52 @@
                                     Symbol="Star24" />
                             </ui:Button>
 
-                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Style="{StaticResource RowTitle}" Text="{Binding Name}" />
-                                    <ui:SymbolIcon
-                                        Margin="8,0,0,0"
-                                        FontSize="{StaticResource IconSize.Inline}"
-                                        Foreground="{DynamicResource SystemFillColorCautionBrush}"
-                                        Symbol="Warning24"
-                                        ToolTip="{Binding Summary}"
-                                        Visibility="{Binding IsUnreadable, Converter={StaticResource BooleanToVisibilityConverter}}" />
-                                </StackPanel>
+                            <DockPanel x:Name="ProjectName" Grid.Column="1" VerticalAlignment="Center">
+                                <ui:SymbolIcon
+                                    DockPanel.Dock="Right"
+                                    Margin="8,0,0,0"
+                                    FontSize="{StaticResource IconSize.Inline}"
+                                    Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                                    Symbol="Warning24"
+                                    ToolTip="{Binding Summary}"
+                                    Visibility="{Binding IsUnreadable, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                <TextBlock VerticalAlignment="Center" Style="{StaticResource RowTitle}" Text="{Binding Name}" ToolTip="{Binding Name}" />
+                            </DockPanel>
 
-                                <StackPanel Margin="{StaticResource Gap.Tight}" Orientation="Horizontal">
-                                    <ui:SymbolIcon
-                                        Margin="0,0,6,0"
-                                        VerticalAlignment="Center"
-                                        FontSize="{StaticResource IconSize.Inline}"
-                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
-                                        Symbol="{Binding TypeIcon}" />
-                                    <TextBlock Style="{StaticResource Caption}" Text="{Binding MetaLine}" />
-                                </StackPanel>
+                            <DockPanel
+                                x:Name="ProjectInfo"
+                                Grid.Row="1"
+                                Grid.Column="1"
+                                Margin="{StaticResource Gap.Tight}"
+                                VerticalAlignment="Center">
+                                <ui:SymbolIcon
+                                    Margin="0,0,6,0"
+                                    VerticalAlignment="Center"
+                                    FontSize="{StaticResource IconSize.Inline}"
+                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                    Symbol="{Binding TypeIcon}" />
+                                <TextBlock x:Name="Metadata" Style="{StaticResource Caption}" Text="{Binding MetaLine}" />
+                            </DockPanel>
 
-                                <TextBlock
-                                    Margin="0,2,0,0"
-                                    Style="{StaticResource CaptionDim}"
-                                    Text="{Binding ProjectPath}" />
-                            </StackPanel>
+                            <TextBlock
+                                x:Name="Dates"
+                                Grid.Row="1"
+                                Grid.ColumnSpan="3"
+                                Margin="0,2,0,0"
+                                Style="{StaticResource Caption}"
+                                Text="{Binding DateLine}"
+                                Visibility="Collapsed" />
 
-                            <StackPanel Grid.Column="2" Style="{StaticResource RowActions}">
+                            <TextBlock
+                                x:Name="PathLabel"
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="0,2,0,0"
+                                Style="{StaticResource CaptionDim}"
+                                Text="{Binding ProjectPath}"
+                                ToolTip="{Binding ProjectPath}" />
+
+                            <StackPanel x:Name="Actions" Grid.Column="2" Grid.RowSpan="3" Style="{StaticResource RowActions}">
                                 <views:UnityActionButton
                                     ButtonFocusable="False"
                                     ButtonStyle="{StaticResource RowUnityButton}"
@@ -172,6 +214,13 @@
                                     CommandParameter="{Binding}"
                                     Content="{markup:Tr ProjectDetail.Backup}" />
 
+                                <ui:Button
+                                    Style="{StaticResource RowButton}"
+                                    Appearance="Secondary"
+                                    Command="{markup:RowCommand CategorizeCommand}"
+                                    CommandParameter="{Binding}"
+                                    Content="{Binding CategoryButtonText}"
+                                    ToolTip="{markup:Tr Projects.Categories.Title}" />
                                 <ui:Button
                                     Style="{StaticResource RowButton}"
                                     Appearance="Secondary"
@@ -190,6 +239,30 @@
                             </StackPanel>
                         </Grid>
                     </ui:Card>
+                    <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding IsCompact, RelativeSource={RelativeSource AncestorType=views:ProjectsPage}}" Value="True">
+                            <Setter TargetName="ProjectCard" Property="Padding" Value="12,6" />
+                            <Setter TargetName="Favorite" Property="Grid.RowSpan" Value="1" />
+                            <Setter TargetName="Favorite" Property="VerticalAlignment" Value="Top" />
+                            <Setter TargetName="Favorite" Property="MinHeight" Value="26" />
+                            <Setter TargetName="Favorite" Property="Height" Value="26" />
+                            <Setter TargetName="Favorite" Property="Margin" Value="0,0,6,0" />
+                            <Setter TargetName="ProjectName" Property="Grid.ColumnSpan" Value="2" />
+                            <Setter TargetName="ProjectName" Property="VerticalAlignment" Value="Top" />
+                            <Setter TargetName="ProjectName" Property="MinHeight" Value="26" />
+                            <Setter TargetName="Dates" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="PathLabel" Property="Margin" Value="0" />
+                            <Setter TargetName="PathLabel" Property="Grid.Column" Value="0" />
+                            <Setter TargetName="PathLabel" Property="Grid.ColumnSpan" Value="3" />
+                            <Setter TargetName="ProjectInfo" Property="Grid.Column" Value="0" />
+                            <Setter TargetName="ProjectInfo" Property="Grid.ColumnSpan" Value="2" />
+                            <Setter TargetName="ProjectInfo" Property="Grid.Row" Value="3" />
+                            <Setter TargetName="Metadata" Property="Text" Value="{Binding TypeAndVersion}" />
+                            <Setter TargetName="Actions" Property="Grid.Row" Value="3" />
+                            <Setter TargetName="Actions" Property="Grid.RowSpan" Value="1" />
+                            <Setter TargetName="Actions" Property="Margin" Value="{StaticResource Gap.Tight}" />
+                        </DataTrigger>
+                    </DataTemplate.Triggers>
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>

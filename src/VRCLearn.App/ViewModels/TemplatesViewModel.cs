@@ -277,16 +277,18 @@ public sealed partial class TemplatesViewModel : PageViewModelBase
                 continue;
             }
 
-            if (!VersionRange.TryParse(dependency.Range.Trim(), out _))
+            var range = dependency.Range.Trim();
+            if (!VersionRange.TryParse(range, out _))
             {
                 Status = _localization.Format("Templates.Editor.BadRange", dependency.Range, package);
                 return;
             }
 
-            dependencies[package] = dependency.Range.Trim();
+            dependencies[package] = range;
         }
 
-        if (EditorUnityVersion.Trim().Length > 0 && !VersionRange.TryParse(EditorUnityVersion.Trim(), out _))
+        var unityVersion = EditorUnityVersion.Trim();
+        if (unityVersion.Length > 0 && !VersionRange.TryParse(unityVersion, out _))
         {
             Status = _localization.Format("Templates.Editor.BadRange", EditorUnityVersion, "unityVersion");
             return;
@@ -299,7 +301,7 @@ public sealed partial class TemplatesViewModel : PageViewModelBase
                     name,
                     _editingId ?? TemplateFormat.NewAnonymousId(),
                     editorBase.Id,
-                    EditorUnityVersion.Trim().Length > 0 ? EditorUnityVersion.Trim() : null,
+                    unityVersion.Length > 0 ? unityVersion : null,
                     dependencies,
                     [.. EditorUnityPackages],
                     DateTimeOffset.Now),
@@ -499,6 +501,7 @@ public sealed class TemplateOption(ProjectTemplate template, bool isFavorite, Lo
 public sealed partial class TemplateDependencyViewModel : ObservableObject
 {
     private readonly PackageCatalog _catalog;
+    private readonly ObservableRows<string> _versions = new();
 
     public TemplateDependencyViewModel(string package, string range, PackageCatalog catalog)
     {
@@ -516,18 +519,15 @@ public sealed partial class TemplateDependencyViewModel : ObservableObject
     private string _range;
 
     /// <summary>该包可选版本；认不出来时为空。</summary>
-    public ObservableCollection<string> Versions { get; } = [];
+    public ObservableCollection<string> Versions => _versions;
 
     partial void OnPackageChanged(string value) => RefreshVersions();
 
     private void RefreshVersions()
     {
-        Versions.Clear();
-
-        foreach (var version in _catalog.GetVersions(Package).OrderByDescending(x => x.Version))
-        {
-            Versions.Add(version.Version.ToString());
-        }
+        _versions.ReplaceWith([.. _catalog.GetVersions(Package)
+            .OrderByDescending(x => x.Version)
+            .Select(x => x.Version.ToString())]);
     }
 }
 

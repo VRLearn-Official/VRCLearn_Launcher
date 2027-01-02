@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -15,6 +15,11 @@ public partial class ProjectsPage : UserControl
 
     private readonly DispatcherTimer _unityTimer;
 
+    public static readonly DependencyProperty IsCompactProperty =
+        DependencyProperty.Register(nameof(IsCompact), typeof(bool), typeof(ProjectsPage));
+
+    public bool IsCompact => (bool)GetValue(IsCompactProperty);
+
     public ProjectsPage()
     {
         InitializeComponent();
@@ -22,12 +27,55 @@ public partial class ProjectsPage : UserControl
         _unityTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         _unityTimer.Tick += (_, _) => (DataContext as ProjectsViewModel)?.RefreshUnityStates();
 
+        SizeChanged += OnLayoutSizeChanged;
+        ProjectActions.SizeChanged += OnLayoutSizeChanged;
+        Selectors.SizeChanged += OnLayoutSizeChanged;
         IsVisibleChanged += OnIsVisibleChanged;
         Unloaded += (_, _) => _unityTimer.Stop();
     }
 
+    private void OnLayoutSizeChanged(object sender, SizeChangedEventArgs e)
+    {
+        if (e.WidthChanged && IsVisible)
+        {
+            UpdateLayoutMode();
+        }
+    }
+
+    // 保留搜索框的最小宽度。切换语言、筛选长分类名或调整窗口大小时重新判断。
+    private void UpdateLayoutMode()
+    {
+        var compact = IsVisible && ActualWidth < 2 * 32 + SearchBox.MinWidth + Selectors.ActualWidth
+            + 8 + ProjectActions.ActualWidth;
+        if (IsCompact == compact)
+        {
+            return;
+        }
+
+        SetValue(IsCompactProperty, compact);
+        Toolbar.Margin = compact ? new Thickness(20, 16, 20, 0) : new Thickness(32, 40, 32, 0);
+        EmptyState.Margin = compact ? new Thickness(20, 8, 20, 0) : new Thickness(32, 16, 32, 0);
+        ProjectList.Padding = compact ? new Thickness(20, 8, 20, 8) : new Thickness(32, 16, 32, 32);
+
+        // 只移动同一组按钮，离开页面时放回工具栏，避免影响缓存的其他页面。
+        if (Window.GetWindow(this) is MainWindow window)
+        {
+            if (compact)
+            {
+                Toolbar.Children.Remove(ProjectActions);
+                window.HeaderActions.Content = ProjectActions;
+            }
+            else
+            {
+                window.HeaderActions.Content = null;
+                Toolbar.Children.Add(ProjectActions);
+            }
+        }
+    }
+
     private void OnIsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
     {
+        UpdateLayoutMode();
         if (e.NewValue is true && DataContext is ProjectsViewModel viewModel)
         {
             _ = viewModel.ReloadAsync();

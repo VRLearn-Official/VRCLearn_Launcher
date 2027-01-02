@@ -11,7 +11,6 @@ using VRCLearn.Core.Configuration;
 using VRCLearn.Core.Projects;
 using VRCLearn.Core.Repositories;
 using VRCLearn.Core.Unity;
-using VRCLearn.Core.Vpm;
 using VRCLearn.Infrastructure.Http;
 using VRCLearn.Infrastructure;
 using VRCLearn.Infrastructure.Logging;
@@ -157,7 +156,7 @@ public partial class App : Application
 
             _ = services.GetRequiredService<IUnityEditorLocator>().RefreshFromHubAsync(CancellationToken.None);
 
-            _ = RefreshRepositoriesAndCheckPluginsAsync(services);
+            _ = services.GetRequiredService<AutoCheckService>().CheckIfDueAsync();
 
             startupLogger.LogInformation(
                 "VRCLearn Launcher {Version} started. OS: {OS}, language: {Language}, log level: {Level}, root: {Root}, config: {Config}, data: {Data}",
@@ -194,46 +193,6 @@ public partial class App : Application
                 MessageBoxImage.Error);
 
             Shutdown();
-        }
-    }
-
-    private static TimeSpan RepositoryRefreshTimeout(int repositoryCount) =>
-        TimeSpan.FromSeconds(20 * Math.Max(1, repositoryCount));
-
-    private static async Task RefreshRepositoriesAndCheckPluginsAsync(IServiceProvider services)
-    {
-        var logger = services.GetRequiredService<ILogger<App>>();
-        var count = services.GetRequiredService<RepositoryService>()
-            .List()
-            .Count(x => x.Url is not null);
-        var timeout = RepositoryRefreshTimeout(count);
-
-        using var cancellation = new CancellationTokenSource(timeout);
-
-        try
-        {
-            await services.GetRequiredService<RepositoriesViewModel>()
-                .RefreshOnStartupAsync(cancellation.Token);
-        }
-        catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
-        {
-            logger.LogWarning(
-                "仓库刷新超过 {Seconds} 秒（{Count} 个仓库），继续检查插件更新",
-                timeout.TotalSeconds,
-                count);
-        }
-        catch (Exception exception)
-        {
-            logger.LogWarning(exception, "启动时刷新仓库失败");
-        }
-
-        try
-        {
-            await services.GetRequiredService<PluginsViewModel>().CheckOnStartupAsync();
-        }
-        catch (Exception exception) when (exception is not OperationCanceledException)
-        {
-            logger.LogWarning(exception, "启动时检查插件更新失败");
         }
     }
 
@@ -345,8 +304,6 @@ public partial class App : Application
         return true;
     }
 
-    private static string TemplatesDirectory(AppPaths paths) => paths.TemplatesDirectory;
-
     /// <summary>问过之后才把 .alcomtemplate 复制成自家格式，原文件保留。</summary>
     private static void InheritAlcomTemplates(IServiceProvider services, AppPaths paths, ILogger logger)
     {
@@ -358,7 +315,7 @@ public partial class App : Application
             return;
         }
 
-        var directory = TemplatesDirectory(paths);
+        var directory = paths.TemplatesDirectory;
         var found = TemplateCompat.Find(directory);
 
         if (found.Count == 0)

@@ -1,3 +1,4 @@
+using VRCLearn.Core.Configuration;
 using VRCLearn.Core.IO;
 
 namespace VRCLearn.Core.Projects;
@@ -12,11 +13,24 @@ public sealed class ProjectCopyService(IFileIoFactory fileIo)
         IProgress<FileProgress>? progress,
         CancellationToken cancellationToken)
     {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        var destination = fileIo.For(PathUtil.Normalize(destinationDirectory));
+        var sourceDirectory = project.ProjectDirectory;
+        if (!Path.IsPathFullyQualified(destinationDirectory)
+            || PathUtil.SamePath(destination.RootDirectory, sourceDirectory)
+            || PathUtil.IsUnder(destination.RootDirectory, sourceDirectory)
+            || PathUtil.IsUnder(sourceDirectory, destination.RootDirectory)
+            || destination.FileExists("")
+            || destination.ListEntries("").Count != 0)
+        {
+            throw new InvalidCopyTargetException(destinationDirectory);
+        }
+
         var content = ProjectFiles.Collect(
             project,
             new ProjectFileFilter(ExcludeLibrary: false));
 
-        var destination = fileIo.For(destinationDirectory);
         var total = content.Directories.Count + content.Files.Count;
         var done = 0;
 
@@ -45,7 +59,7 @@ public sealed class ProjectCopyService(IFileIoFactory fileIo)
                 continue;
             }
 
-            await using (var target = await destination.CreateAsync(file, cancellationToken).ConfigureAwait(false))
+            await using (var target = await destination.CreateNewAsync(file, cancellationToken).ConfigureAwait(false))
             {
                 await source.CopyToAsync(target, cancellationToken).ConfigureAwait(false);
             }
@@ -69,3 +83,5 @@ public sealed class ProjectCopyService(IFileIoFactory fileIo)
         throw new IOException($"试了 {SiblingAttempts} 个名字都已经被占了：{name}-Migrated");
     }
 }
+
+public sealed class InvalidCopyTargetException(string path) : IOException(path);

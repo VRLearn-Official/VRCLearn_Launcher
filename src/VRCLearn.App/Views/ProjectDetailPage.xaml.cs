@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Threading;
 using VRCLearn.App.ViewModels;
 
@@ -13,6 +14,9 @@ public partial class ProjectDetailPage : UserControl
     public ProjectDetailPage()
     {
         InitializeComponent();
+
+        BindingOperations.SetBinding(PackageRows, CollectionContainer.CollectionProperty,
+            new Binding("DataContext.PackageView") { Source = this });
 
         _unityTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
         _unityTimer.Tick += (_, _) => (DataContext as ProjectDetailViewModel)?.RefreshUnityState();

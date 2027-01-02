@@ -50,7 +50,7 @@ public sealed partial class TagManagerViewModel(
             return;
         }
 
-        store.Save();
+        if (!Save()) return;
         NewTag = "";
         Status = null;
         Load();
@@ -69,9 +69,19 @@ public sealed partial class TagManagerViewModel(
         }
 
         ResourceOperations.RemoveTag(store.Current, tag);
-        store.Save();
+        if (!Save()) return;
         Status = null;
         Load();
+    }
+
+    private bool Save()
+    {
+        if (store.Save()) return true;
+
+        store.Reload();
+        Load();
+        Status = localization["Resources.SaveFailed"];
+        return false;
     }
 
     [RelayCommand]
@@ -98,12 +108,14 @@ public sealed partial class TagManagerViewModel(
             return;
         }
 
-        foreach (var resource in ResourceOperations.RemoveExpired(store.Current, File.Exists))
+        var removed = ResourceOperations.RemoveExpired(store.Current, File.Exists);
+        if (!Save()) return;
+
+        foreach (var resource in removed)
         {
             store.DeleteCover(resource);
         }
 
-        store.Save();
         Status = localization.Format("Resources.Manage.CleanupDone", expired.Count);
         Load();
     }

@@ -1,4 +1,3 @@
-using System.Net.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using VRCLearn.App.Plugins;
@@ -50,6 +49,7 @@ public static class AppServices
             .AddSingleton<UpdateService>()
             .AddSingleton<UpdateViewModel>()
             .AddSingleton<LocalizationService>()
+            .AddSingleton<AutoCheckService>()
             .AddSingleton<ThemeService>()
             .AddSingleton<AnimationService>()
             .AddSingleton<NavigationService>()

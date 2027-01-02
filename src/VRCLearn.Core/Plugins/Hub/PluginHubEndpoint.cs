@@ -40,19 +40,18 @@ public static class PluginHubEndpoint
     {
         package = null!;
 
-        if (string.IsNullOrWhiteSpace(url)
-            || url.Length > MaxLength
-            || !Uri.TryCreate(new Uri(normalizedHub), url.Trim(), out var candidate)
-            || candidate.Scheme != Uri.UriSchemeHttps
-            || candidate.UserInfo.Length > 0
-            || candidate.Fragment.Length > 0)
+        if (string.IsNullOrWhiteSpace(url) || url.Length > MaxLength)
         {
             return false;
         }
 
         var hub = new Uri(normalizedHub);
 
-        if (!string.Equals(candidate.Host, hub.Host, StringComparison.OrdinalIgnoreCase)
+        if (!Uri.TryCreate(hub, url.Trim(), out var candidate)
+            || candidate.Scheme != Uri.UriSchemeHttps
+            || candidate.UserInfo.Length > 0
+            || candidate.Fragment.Length > 0
+            || !string.Equals(candidate.Host, hub.Host, StringComparison.OrdinalIgnoreCase)
             || candidate.Port != hub.Port
             || !candidate.AbsolutePath.StartsWith(hub.AbsolutePath, StringComparison.Ordinal))
         {

@@ -2,7 +2,6 @@ using System.IO;
 using Microsoft.Extensions.Logging;
 using VRCLearn.App.Services;
 using VRCLearn.Core.Configuration;
-using VRCLearn.Core.Plugins;
 using VRCLearn.Plugin.Sdk;
 
 namespace VRCLearn.App.Plugins;

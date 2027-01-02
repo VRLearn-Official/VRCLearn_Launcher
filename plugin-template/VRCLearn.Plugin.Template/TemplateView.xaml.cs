@@ -6,14 +6,12 @@ namespace VRCLearn.Plugin.Template;
 
 public partial class TemplateView : UserControl
 {
-    private readonly IPluginContext _context;
     private int _count;
 
     public TemplateView(IPluginContext context)
     {
         InitializeComponent();
 
-        _context = context;
         HintText.Text = $"{context.PluginId} {context.PluginVersion} on host {context.HostVersion}";
     }
 

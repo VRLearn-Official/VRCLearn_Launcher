@@ -159,6 +159,13 @@
         <VirtualizingStackPanel />
     </ItemsPanelTemplate>
 
+    <Style x:Key="PackageComboBox" TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+        <Setter Property="ItemsPanel" Value="{StaticResource VirtualizingStackItemsPanel}" />
+        <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+        <Setter Property="VirtualizingPanel.ScrollUnit" Value="Pixel" />
+        <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling" />
+    </Style>
+
     <!-- The scroll viewer must host the ItemsPresenter directly for panel virtualization. -->
     <Style x:Key="VirtualizedItems" TargetType="ItemsControl">
         <Setter Property="ItemsPanel" Value="{StaticResource VirtualizingStackItemsPanel}" />

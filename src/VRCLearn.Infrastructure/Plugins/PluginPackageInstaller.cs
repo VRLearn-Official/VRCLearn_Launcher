@@ -184,11 +184,7 @@ public sealed class PluginPackageInstaller(
         var restart = false;
 
         states.Current.Enabled.RemoveAll(x => string.Equals(x, id, StringComparison.Ordinal));
-
-        if (states.Current.PendingInstalls.Remove(id, out var pending))
-        {
-            DirectoryCleanup.TryDelete(pending);
-        }
+        RemovePendingInstall(id);
 
         if (Directory.Exists(target))
         {
@@ -331,11 +327,7 @@ public sealed class PluginPackageInstaller(
 
         Directory.Move(staging, pending);
 
-        if (states.Current.PendingInstalls.Remove(manifest.Id, out var previous))
-        {
-            DirectoryCleanup.TryDelete(previous);
-        }
-
+        RemovePendingInstall(manifest.Id);
         states.Current.PendingInstalls[manifest.Id] = pending;
         states.Save();
 

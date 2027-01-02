@@ -38,11 +38,9 @@ internal sealed record Comparator(ComparatorKind Kind, PartialVersion First, Par
                 if (buffer.First == '=')
                 {
                     buffer.Skip();
-                    buffer.SkipWhitespace();
                     return new Comparator(ComparatorKind.GreaterThanOrEqual, PartialVersion.Parse(buffer), null);
                 }
 
-                buffer.SkipWhitespace();
                 return new Comparator(ComparatorKind.GreaterThan, PartialVersion.Parse(buffer), null);
 
             case '<':
@@ -50,11 +48,9 @@ internal sealed record Comparator(ComparatorKind Kind, PartialVersion First, Par
                 if (buffer.First == '=')
                 {
                     buffer.Skip();
-                    buffer.SkipWhitespace();
                     return new Comparator(ComparatorKind.LessThanOrEqual, PartialVersion.Parse(buffer), null);
                 }
 
-                buffer.SkipWhitespace();
                 return new Comparator(ComparatorKind.LessThan, PartialVersion.Parse(buffer), null);
 
             case null:
@@ -65,7 +61,6 @@ internal sealed record Comparator(ComparatorKind Kind, PartialVersion First, Par
                 buffer.SkipWhitespace();
                 if (buffer.First == '-')
                 {
-                    buffer.SkipWhitespace();
                     buffer.Skip();
                     var upper = PartialVersion.Parse(buffer);
                     return new Comparator(ComparatorKind.Hyphen, lower, upper);
@@ -78,8 +73,6 @@ internal sealed record Comparator(ComparatorKind Kind, PartialVersion First, Par
     public bool ContainsPre => Kind == ComparatorKind.Hyphen
         ? !First.Pre.IsEmpty || Second is { Pre.IsEmpty: false }
         : !First.Pre.IsEmpty;
-
-    public bool Matches(PackageVersion version) => MatchesInternal(version);
 
     public bool AllowsPrerelease(PackageVersion version) =>
         HasPrereleaseTuple(First, version)
@@ -108,7 +101,7 @@ internal sealed record Comparator(ComparatorKind Kind, PartialVersion First, Par
             && zeros.Patch == version.Patch;
     }
 
-    private bool MatchesInternal(PackageVersion version) => Kind switch
+    public bool Matches(PackageVersion version) => Kind switch
     {
         ComparatorKind.Tilde => MatchesTilde(version),
         ComparatorKind.Caret => MatchesCaret(version),

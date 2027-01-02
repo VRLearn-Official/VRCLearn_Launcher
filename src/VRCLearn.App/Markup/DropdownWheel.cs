@@ -2,7 +2,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
-using System.Windows.Media;
 
 namespace VRCLearn.App.Markup;
 
@@ -94,23 +93,7 @@ public static class DropdownWheel
     }
 
     private static ScrollViewer? FindList(ComboBox combo) =>
-        FindPopup(combo)?.Child is { } child ? VisualTree.FindDescendant<ScrollViewer>(child) : null;
-
-    private static Popup? FindPopup(DependencyObject node)
-    {
-        if (node is Popup popup)
-        {
-            return popup;
-        }
-
-        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(node); i++)
-        {
-            if (FindPopup(VisualTreeHelper.GetChild(node, i)) is { } found)
-            {
-                return found;
-            }
-        }
-
-        return null;
-    }
+        VisualTree.FindDescendant<Popup>(combo)?.Child is { } child
+            ? VisualTree.FindDescendant<ScrollViewer>(child)
+            : null;
 }

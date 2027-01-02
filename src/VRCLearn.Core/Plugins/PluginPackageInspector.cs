@@ -48,7 +48,7 @@ public static class PluginPackageInspector
         }
 
         var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var manifests = new List<ZipArchiveEntry>();
+        ZipArchiveEntry? manifestEntry = null;
         long totalUncompressed = 0;
 
         foreach (var entry in archive.Entries)
@@ -77,7 +77,7 @@ public static class PluginPackageInspector
 
             if (normalized.Equals(PluginManifestReader.FileName, StringComparison.OrdinalIgnoreCase))
             {
-                manifests.Add(entry);
+                manifestEntry = entry;
             }
 
             totalUncompressed += entry.Length;
@@ -94,9 +94,9 @@ public static class PluginPackageInspector
                 throw new PluginPackageException($"zip entry has an excessive compression ratio: {normalized}");
             }
 
-            if (HostAssemblies.Contains(Path.GetFileNameWithoutExtension(normalized))
-                || Path.GetFileNameWithoutExtension(normalized)
-                    .StartsWith("Microsoft.Extensions.", StringComparison.OrdinalIgnoreCase))
+            var assemblyName = Path.GetFileNameWithoutExtension(normalized);
+            if (HostAssemblies.Contains(assemblyName)
+                || assemblyName.StartsWith("Microsoft.Extensions.", StringComparison.OrdinalIgnoreCase))
             {
                 throw new PluginPackageException($"plugin must not bundle host assembly: {normalized}");
             }
@@ -107,12 +107,10 @@ public static class PluginPackageInspector
             throw new PluginPackageException($"plugin package is too large: {totalUncompressed} bytes");
         }
 
-        if (manifests.Count != 1)
+        if (manifestEntry is null)
         {
             throw new PluginPackageException("plugin package must contain exactly one plugin.json at the root");
         }
-
-        var manifestEntry = manifests[0];
 
         if (manifestEntry.Length > MaxManifestBytes)
         {

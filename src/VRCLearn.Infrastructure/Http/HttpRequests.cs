@@ -2,7 +2,7 @@ namespace VRCLearn.Infrastructure.Http;
 
 internal static class HttpRequests
 {
-    public static HttpRequestMessage Get(Uri url, IEnumerable<KeyValuePair<string, string>>? headers = null)
+    public static HttpRequestMessage Get(Uri url, IEnumerable<KeyValuePair<string, string>>? headers)
     {
         var request = new HttpRequestMessage(HttpMethod.Get, url);
 

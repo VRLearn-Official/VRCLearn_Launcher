@@ -1,5 +1,4 @@
 using System.Collections.ObjectModel;
-using System.Collections.Specialized;
 using System.ComponentModel;
 using System.IO;
 using System.Windows.Data;
@@ -29,7 +28,7 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
     private readonly ProgressService _progress;
     private readonly ILogger<ProjectsViewModel> _logger;
     private readonly SemaphoreSlim _reloadGate = new(1, 1);
-    private readonly ProjectRows _projects = new();
+    private readonly ObservableRows<ProjectItemViewModel> _projects = new();
     private readonly IReadOnlyList<Option> _sortingKeys;
     private readonly IReadOnlyList<Option> _sortingDirections;
     private readonly HashSet<string> _refreshedAfterLaunch = new(StringComparer.OrdinalIgnoreCase);
@@ -78,10 +77,13 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
         FilteredProjects = CollectionViewSource.GetDefaultView(Projects);
         FilteredProjects.Filter = item => item is ProjectItemViewModel project && Matches(project);
 
+        RefreshCategoryOptions(_configStore.Current.ProjectCategoryFilter);
+
         _localization.PropertyChanged += (_, _) =>
         {
             LocalizedOptions.Refresh(_sortingKeys);
             LocalizedOptions.Refresh(_sortingDirections);
+            LocalizedOptions.Refresh(CategoryFilterOptions);
             _ = ReloadAsync();
         };
     }
@@ -129,23 +131,36 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
 
     public bool HasProjects => Projects.Count > 0;
 
-    public bool IsSearchEmpty => HasProjects && FilteredProjects.IsEmpty;
+    public bool IsSearchEmpty =>
+        HasProjects && FilteredProjects.IsEmpty && !string.IsNullOrWhiteSpace(SearchText);
+
+    public bool IsCategoryEmpty =>
+        HasProjects && FilteredProjects.IsEmpty && string.IsNullOrWhiteSpace(SearchText)
+        && SelectedCategoryFilter.Length > 0;
 
     [ObservableProperty]
     private string _searchText = "";
 
-    partial void OnSearchTextChanged(string value)
+    partial void OnSearchTextChanged(string value) => RefreshFilter();
+
+    private void RefreshFilter()
     {
         FilteredProjects.Refresh();
+        NotifyEmptyState();
+    }
+
+    private void NotifyEmptyState()
+    {
         OnPropertyChanged(nameof(IsSearchEmpty));
+        OnPropertyChanged(nameof(IsCategoryEmpty));
     }
 
     private bool Matches(ProjectItemViewModel project)
     {
         var query = SearchText.Trim();
 
-        return query.Length == 0
-            || project.Name.Contains(query, StringComparison.OrdinalIgnoreCase);
+        return (query.Length == 0 || project.Name.Contains(query, StringComparison.OrdinalIgnoreCase))
+            && MatchesCategory(project);
     }
 
     private void ShowStatus(string? text) => Status = text;
@@ -200,6 +215,7 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
 
         ShowStatus(status switch
         {
+            AddProjectStatus.SaveFailed => _localization["Projects.Status.ListSaveFailed"],
             AddProjectStatus.Added => _localization.Format("Projects.Status.Added", projectPath),
             AddProjectStatus.AlreadyAdded => _localization.Format("Projects.Status.AlreadyAdded", projectPath),
             _ => _localization.Format("Projects.Status.NotAProject", projectPath),
@@ -232,9 +248,12 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
             return;
         }
 
-        ShowStatus(_service.Remove(project.ProjectPath) == RemoveProjectStatus.Success
-            ? _localization.Format("Projects.Status.Removed", project.Name)
-            : _localization["Projects.Status.NotFound"]);
+        ShowStatus(_service.Remove(project.ProjectPath) switch
+        {
+            RemoveProjectStatus.Success => _localization.Format("Projects.Status.Removed", project.Name),
+            RemoveProjectStatus.SaveFailed => _localization["Projects.Status.ListSaveFailed"],
+            _ => _localization["Projects.Status.NotFound"],
+        });
 
         await ReloadAsync();
     }
@@ -243,7 +262,10 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
     {
         if (!_dialogs.ShowConfirm(
                 _localization["Projects.Remove.DiskTitle"],
-                _localization.Format("Projects.Remove.DiskMessage", project.Name),
+                _localization.Format(
+                    "Projects.Remove.DiskMessage",
+                    project.ProjectPath,
+                    _localization[$"ProjectType.{project.ProjectType}"]),
                 _localization["Projects.Remove.DiskButton"],
                 danger: true))
         {
@@ -276,6 +298,7 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
         status switch
         {
             RemoveProjectStatus.Success => success,
+            RemoveProjectStatus.SaveFailed => _localization.Format("Projects.Status.DeletedNotSaved", project.Name),
             RemoveProjectStatus.Failed => _localization.Format("Projects.Status.RemoveFailed", project.Name),
             _ => _localization["Projects.Status.NotFound"],
         };
@@ -411,11 +434,15 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
             return;
         }
 
-        switch (_service.Rename(project.ProjectPath, newName))
+        var result = _service.Rename(project.ProjectPath, newName);
+        switch (result)
         {
+            case RenameProjectStatus.SaveFailed:
             case RenameProjectStatus.Success:
                 RememberRenamedPath(project.ProjectPath, Path.Combine(Path.GetDirectoryName(project.ProjectPath)!, newName));
-                ShowStatus(_localization.Format("Projects.Status.Renamed", newName));
+                ShowStatus(_localization.Format(
+                    result == RenameProjectStatus.Success ? "Projects.Status.Renamed" : "Projects.Status.RenamedNotSaved",
+                    newName));
 
                 await ReloadAsync();
                 break;
@@ -487,29 +514,40 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
         {
             var paths = _service.List();
             var favorites = _configStore.Current.FavoriteProjects.ToHashSet(StringComparer.Ordinal);
-            var items = await Task.Run(async () =>
+
+            // 锁文件以独占方式探测。串行检查，避免两条路径指向同一工程时互相干扰。
+            var running = await Task.Run(() => paths
+                .Select(path => _opener.Status(path) != UnityProjectStatus.Closed)
+                .ToArray());
+
+            // 限制同时读取的项目数，按原位置回填，避免完成顺序影响排序。
+            var items = new ProjectItemViewModel[paths.Count];
+            var options = new ParallelOptions { MaxDegreeOfParallelism = 4 };
+            await Parallel.ForEachAsync(Enumerable.Range(0, paths.Count), options, async (index, token) =>
             {
-                var loaded = new List<ProjectItemViewModel>(paths.Count);
-                foreach (var path in paths)
+                var path = paths[index];
+                var item = new ProjectItemViewModel(path);
+                await item.LoadAsync(
+                    _service,
+                    _localization,
+                    favorites.Contains(path),
+                    running[index],
+                    token);
+
+                if (item.IsUnreadable)
                 {
-                    var item = new ProjectItemViewModel(path);
-                    await item.LoadAsync(
-                        _service,
-                        _localization,
-                        favorites.Contains(path),
-                        _opener.Status(path) != UnityProjectStatus.Closed,
-                        CancellationToken.None);
-
-                    if (item.IsUnreadable)
-                    {
-                        _logger.LogWarning("项目读不出来：{Project} {Summary}", path, item.Summary);
-                    }
-
-                    loaded.Add(item);
+                    _logger.LogWarning("项目读不出来：{Project} {Summary}", path, item.Summary);
                 }
 
-                return loaded;
+                items[index] = item;
             });
+
+            // 在后台读取结束后取最新归属，避免重载期间保存的分类被旧结果覆盖。
+            RefreshCategoryOptions(_configStore.Current.ProjectCategoryFilter);
+            foreach (var item in items)
+            {
+                item.Categories = _service.CategoriesOf(item.ProjectPath);
+            }
 
             var sorted = ProjectSorting.Apply(items, SelectedSorting).OrderByDescending(x => x.IsFavorite).ToArray();
             if (Projects.Count != sorted.Length || Projects.Zip(sorted).Any(pair => !pair.First.HasSameListContent(pair.Second)))
@@ -520,7 +558,7 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
         });
 
         OnPropertyChanged(nameof(HasProjects));
-        OnPropertyChanged(nameof(IsSearchEmpty));
+        NotifyEmptyState();
     }
 
     private void PruneTracking()
@@ -528,22 +566,5 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
         var paths = Projects.Select(x => x.ProjectPath).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         _refreshedAfterLaunch.IntersectWith(paths);
-    }
-
-    private sealed class ProjectRows : ObservableCollection<ProjectItemViewModel>
-    {
-        public void ReplaceWith(IReadOnlyList<ProjectItemViewModel> rows)
-        {
-            CheckReentrancy();
-            Items.Clear();
-            foreach (var row in rows)
-            {
-                Items.Add(row);
-            }
-
-            OnPropertyChanged(new PropertyChangedEventArgs(nameof(Count)));
-            OnPropertyChanged(new PropertyChangedEventArgs("Item[]"));
-            OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Reset));
-        }
     }
 }

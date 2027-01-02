@@ -342,7 +342,7 @@ public static class PackageOperations
 
                 if (comparison < 0)
                 {
-                    return UpgradeLocked(project, package, toInstall);
+                    return AddIfNotNewer(project, package, toInstall);
                 }
 
                 return comparison == 0
@@ -353,7 +353,7 @@ public static class PackageOperations
                 return AddPackageStatus.NotInstalled;
 
             case AddPackageOperation.UpgradeLocked:
-                return UpgradeLocked(project, package, toInstall);
+                return AddIfNotNewer(project, package, toInstall);
 
             default:
                 throw new ArgumentOutOfRangeException(nameof(operation), operation, "unknown add package operation");
@@ -373,12 +373,6 @@ public static class PackageOperations
 
         return AddIfNotNewer(project, package, toInstall);
     }
-
-    private static AddPackageStatus UpgradeLocked(
-        UnityProject project,
-        PackageInfo package,
-        List<PackageInfo> toInstall) =>
-        AddIfNotNewer(project, package, toInstall);
 
     private static AddPackageStatus MarkForReinstall(PackageInfo package, List<PackageInfo> toInstall)
     {
@@ -688,7 +682,7 @@ public static class PackageOperations
                 package.VpmDependencies);
         }
 
-        var resolution = PackageResolver.Collect(
+        return PackageResolver.Collect(
             catalog,
             project.Dependencies,
             virtualLocked.Values,
@@ -698,8 +692,6 @@ public static class PackageOperations
             toInstall,
             toInstall.Any(x => x.Version.IsPre),
             missing);
-
-        return resolution;
     }
 
     private static PackageResolution Resolve(

@@ -23,6 +23,10 @@ public sealed partial class ProjectItemViewModel(string projectPath) : Observabl
     [ObservableProperty]
     private bool _isUnityRunning;
 
+    public IReadOnlyList<string> Categories { get; internal set; } = [];
+
+    public string CategoryButtonText { get; private set; } = "";
+
     public bool IsFavorite { get; private set; }
 
     public string FavoriteAction { get; private set; } = "";
@@ -38,6 +42,10 @@ public sealed partial class ProjectItemViewModel(string projectPath) : Observabl
 
     [ObservableProperty]
     private string _metaLine = "";
+
+    public string DateLine { get; private set; } = "";
+
+    public string TypeAndVersion { get; private set; } = "";
 
     public DateTime CreatedAt { get; } = SafeTimestamp(projectPath, Directory.GetCreationTimeUtc);
 
@@ -67,6 +75,7 @@ public sealed partial class ProjectItemViewModel(string projectPath) : Observabl
         bool isUnityRunning,
         CancellationToken cancellationToken)
     {
+        CategoryButtonText = localization["Projects.Category"];
         IsFavorite = isFavorite;
         FavoriteAction = localization[isFavorite ? "Projects.Unfavorite" : "Projects.Favorite"];
         IsUnityRunning = isUnityRunning;
@@ -87,17 +96,18 @@ public sealed partial class ProjectItemViewModel(string projectPath) : Observabl
             TypeIcon = IconFor(ProjectType);
             IsUnreadable = false;
 
-            MetaLine = string.Join(
+            var type = localization[$"ProjectType.{ProjectType}"];
+            DateLine = string.Join(
                 " · ",
-                localization[$"ProjectType.{ProjectType}"],
-                UnityVersion.Length > 0 ? $"Unity {UnityVersion}" : localization["Projects.Meta.NoUnity"],
                 localization.Format("Projects.Meta.Added", FormatTimestamp(CreatedAt)),
                 localization.Format("Projects.Meta.Modified", FormatTimestamp(LastModified)));
+            TypeAndVersion = $"{type} · {UnityVersion}";
+            MetaLine = $"{type} · Unity {UnityVersion} · {DateLine}";
         }
         catch (Exception exception) when (exception is not OperationCanceledException)
         {
             Summary = localization.Format("Projects.Unreadable", exception.Message);
-            MetaLine = "";
+            DateLine = TypeAndVersion = MetaLine = "";
             IsUnreadable = true;
         }
     }
@@ -110,6 +120,8 @@ public sealed partial class ProjectItemViewModel(string projectPath) : Observabl
         && UnityVersion == other.UnityVersion
         && IsFavorite == other.IsFavorite
         && FavoriteAction == other.FavoriteAction
+        && Categories.SequenceEqual(other.Categories)
+        && CategoryButtonText == other.CategoryButtonText
         && IsUnityRunning == other.IsUnityRunning
         && IsUnreadable == other.IsUnreadable
         && Summary == other.Summary

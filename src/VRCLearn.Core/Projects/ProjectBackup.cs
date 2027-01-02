@@ -55,27 +55,21 @@ public static class ProjectBackup
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            Stream? source;
+            Stream source;
 
             try
             {
-                source = await io.OpenReadOrNullAsync(file, cancellationToken).ConfigureAwait(false);
+                source = await io.OpenReadOrNullAsync(file, cancellationToken).ConfigureAwait(false)
+                    ?? throw new FileNotFoundException(file, file);
             }
             catch (Exception exception) when (
-                skipLockedLibraryFiles
-                && IsLibraryEntry(file)
+                skipLockedLibraryFiles && skippedFiles is not null
+                && ProjectFiles.IsInsideLibrary(file)
+                && !file.Equals("Library/LastSceneManagerSetup.txt", StringComparison.OrdinalIgnoreCase)
                 && exception is IOException or UnauthorizedAccessException)
             {
-                skippedFiles?.Add(file);
+                skippedFiles.Add(file);
                 Advance();
-
-                continue;
-            }
-
-            if (source is null)
-            {
-                Advance();
-
                 continue;
             }
 
@@ -89,10 +83,6 @@ public static class ProjectBackup
             Advance();
         }
     }
-
-    private static bool IsLibraryEntry(string relativePath) =>
-        relativePath.Equals("Library", StringComparison.OrdinalIgnoreCase)
-        || relativePath.StartsWith("Library/", StringComparison.OrdinalIgnoreCase);
 
     public const string Extension = ".zip";
 

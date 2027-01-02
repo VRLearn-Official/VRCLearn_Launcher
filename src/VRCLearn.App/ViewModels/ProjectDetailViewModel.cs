@@ -53,6 +53,7 @@ public sealed partial class ProjectDetailViewModel(
     private int _loadGeneration;
 
     private bool _changingPackages;
+    private bool _clearingSelection;
 
     private PackageCatalog? _catalog;
     private PackageCatalog? _offeredCatalog;
@@ -159,7 +160,9 @@ public sealed partial class ProjectDetailViewModel(
     [ObservableProperty]
     private string _searchText = "";
 
-    public ObservableCollection<PackageRowViewModel> Packages { get; } = [];
+    private readonly ObservableRows<PackageRowViewModel> _packages = new();
+
+    public ObservableCollection<PackageRowViewModel> Packages => _packages;
 
     public ICollectionView PackageView => _packageView ??= CreatePackageView();
 
@@ -280,9 +283,11 @@ public sealed partial class ProjectDetailViewModel(
         bool hideLocal)
     {
         var catalog = PackageCatalog.FromRepositories(cached, userPackages);
-        var offered = PackageCatalog.FromRepositories(
-            [.. cached.Where(x => x.Id is null || !hidden.Contains(x.Id))],
-            hideLocal ? [] : userPackages);
+        var offered = hidden.Count == 0 && (!hideLocal || userPackages.Count == 0)
+            ? catalog
+            : PackageCatalog.FromRepositories(
+                [.. cached.Where(x => x.Id is null || !hidden.Contains(x.Id))],
+                hideLocal ? [] : userPackages);
 
         return (catalog, offered, cached.Count == repositoryCount);
     }
@@ -308,7 +313,7 @@ public sealed partial class ProjectDetailViewModel(
         ForgetCatalogs();
 
         UnityHubInstallLink = null;
-        Packages.Clear();
+        ClearPackages();
         InstalledEditors.Clear();
         NotifySelectionChanged();
         OnPropertyChanged(nameof(HeaderSubtitle));
@@ -341,7 +346,7 @@ public sealed partial class ProjectDetailViewModel(
         _customPackages.Clear();
         ForgetCatalogs();
 
-        Packages.Clear();
+        ClearPackages();
         InstalledEditors.Clear();
         SelectedEditor = null;
         UnityHubInstallLink = null;
@@ -421,7 +426,7 @@ public sealed partial class ProjectDetailViewModel(
             _customPackages.Clear();
             SelectedEditor = null;
             ProjectType = ProjectType.Unknown;
-            Packages.Clear();
+            ClearPackages();
             InstalledEditors.Clear();
             NotifySelectionChanged();
             OnPropertyChanged(nameof(HeaderSubtitle));
@@ -610,12 +615,23 @@ public sealed partial class ProjectDetailViewModel(
             ProjectName,
             async () =>
             {
-                await progress.RunAsync(
-                    localization["Progress.Copy"],
-                    reporter => copies.CopyAsync(_project, destination, reporter, CancellationToken.None));
+                try
+                {
+                    await progress.RunAsync(
+                        localization["Progress.Copy"],
+                        reporter => copies.CopyAsync(_project, destination, reporter, CancellationToken.None));
+                }
+                catch (InvalidCopyTargetException)
+                {
+                    Status = localization["ProjectDetail.Copy.BadTarget"];
+                    return;
+                }
 
-                projects.Add(destination);
-                Status = localization.Format("ProjectDetail.Copy.Done", destination);
+                var added = projects.Add(destination);
+                Status = localization.Format(
+                    added is AddProjectStatus.Added or AddProjectStatus.AlreadyAdded
+                        ? "ProjectDetail.Copy.Done" : "ProjectDetail.Copy.NotListed",
+                    destination);
             },
             "ProjectDetail.Copy.Failed");
     }
@@ -860,7 +876,6 @@ public sealed partial class ProjectDetailViewModel(
             Status = localization.Format("ProjectDetail.ApplyFailed", exception.Message);
 
             await LoadAsync();
-            return;
         }
         finally
         {
@@ -926,9 +941,18 @@ public sealed partial class ProjectDetailViewModel(
     [RelayCommand(CanExecute = nameof(HasSelected))]
     private void ClearSelection()
     {
-        foreach (var row in Packages)
+        _clearingSelection = true;
+        try
         {
-            row.IsSelected = false;
+            foreach (var row in Packages)
+            {
+                row.IsSelected = false;
+            }
+        }
+        finally
+        {
+            _clearingSelection = false;
+            NotifySelectionChanged();
         }
     }
 
@@ -1079,7 +1103,22 @@ public sealed partial class ProjectDetailViewModel(
     private TransientAction Search =>
         _search ??= new TransientAction(TimeSpan.FromMilliseconds(SearchDelayMilliseconds), RefreshPackageFilter);
 
-    partial void OnSearchTextChanged(string value) => Search.Run();
+    partial void OnSearchTextChanged(string value)
+    {
+        if (Packages.Count > 0)
+        {
+            Search.Run();
+        }
+    }
+
+    private void ClearPackages()
+    {
+        _search?.Cancel();
+        if (Packages.Count > 0)
+        {
+            Packages.Clear();
+        }
+    }
 
     private void RefreshPackageFilter() => PackageView.Refresh();
 
@@ -1367,7 +1406,7 @@ public sealed partial class ProjectDetailViewModel(
 
     private void ReloadPackages()
     {
-        Packages.Clear();
+        var rows = new List<PackageRowViewModel>();
         _customPackages.Clear();
 
         if (_project is not null)
@@ -1404,7 +1443,7 @@ public sealed partial class ProjectDetailViewModel(
                 }
                 else
                 {
-                    Packages.Add(row);
+                    rows.Add(row);
                 }
             }
 
@@ -1412,18 +1451,9 @@ public sealed partial class ProjectDetailViewModel(
             {
                 foreach (var locked in _project.LockedPackages)
                 {
-                    if (catalog.HasName(locked.Name))
-                    {
-                        continue;
-                    }
-
-                    if (_project.GetInstalledPackage(locked.Name) is not null)
-                    {
-                        _customPackages.Add(locked.Name);
-                        continue;
-                    }
-
-                    if (unlockedNames.Contains(locked.Name))
+                    if (catalog.HasName(locked.Name)
+                        || _project.GetInstalledPackage(locked.Name) is not null
+                        || unlockedNames.Contains(locked.Name))
                     {
                         continue;
                     }
@@ -1455,10 +1485,7 @@ public sealed partial class ProjectDetailViewModel(
                 _customPackages.Add(manifest?.Name ?? name);
             }
 
-            foreach (var row in customRows)
-            {
-                Packages.Add(row);
-            }
+            rows.AddRange(customRows);
 
             var installed = _project.AllPackages
                 .Select(x => x.Name)
@@ -1493,18 +1520,16 @@ public sealed partial class ProjectDetailViewModel(
                 available.Add(row);
             }
 
-            foreach (var row in available
-                         .OrderBy(x => x.DisplayName, StringComparer.CurrentCultureIgnoreCase)
-                         .ThenBy(x => x.Name, StringComparer.OrdinalIgnoreCase))
-            {
-                Packages.Add(row);
-            }
+            rows.AddRange(available
+                .OrderBy(x => x.DisplayName, StringComparer.CurrentCultureIgnoreCase)
+                .ThenBy(x => x.Name, StringComparer.OrdinalIgnoreCase));
         }
 
+        _search?.Cancel();
+        _packages.ReplaceWith(rows);
         OnPropertyChanged(nameof(NeedsResolve));
         OnPropertyChanged(nameof(ResolveMessage));
         NotifySelectionChanged();
-        PackageView.Refresh();
     }
 
     private PackageRowViewModel InstalledRow(
@@ -1550,7 +1575,7 @@ public sealed partial class ProjectDetailViewModel(
 
     private void OnPackageChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName != nameof(PackageRowViewModel.IsSelected))
+        if (_clearingSelection || e.PropertyName != nameof(PackageRowViewModel.IsSelected))
         {
             return;
         }
@@ -1771,7 +1796,7 @@ public sealed partial class ProjectDetailViewModel(
         IReadOnlyList<PackageInfo> packages,
         AddPackageOperation operation,
         bool upgradeDependents,
-        bool reportFailure = true)
+        bool reportFailure)
     {
         if (_project is null || packages.Count == 0)
         {
@@ -1842,8 +1867,8 @@ public sealed partial class ProjectDetailViewModel(
     private async Task<PendingProjectChanges?> PlanSwitchVersionAsync(
         string name,
         string version,
-        bool upgradeDependents = false,
-        bool reportFailure = true)
+        bool upgradeDependents,
+        bool reportFailure)
     {
         if (_project is null || !PackageVersion.TryParse(version, out var parsed))
         {
@@ -1928,6 +1953,7 @@ public sealed partial class ProjectDetailViewModel(
 public sealed partial class PackageRowViewModel : ObservableObject
 {
     private readonly IReadOnlyList<PackageInfo> _candidates;
+    private IReadOnlyList<string>? _availableVersions;
     private readonly Action<string>? _onVersionChosen;
 
     private PackageRowViewModel(
@@ -1938,7 +1964,7 @@ public sealed partial class PackageRowViewModel : ObservableObject
         bool isUnlocked,
         bool isCustom,
         bool isMissing,
-        IReadOnlyList<string> availableVersions,
+        IReadOnlyList<string>? availableVersions,
         IReadOnlyList<PackageInfo> candidates,
         string? newerVersion,
         Action<string>? onVersionChosen)
@@ -1950,10 +1976,10 @@ public sealed partial class PackageRowViewModel : ObservableObject
         IsUnlocked = isUnlocked;
         IsCustom = isCustom;
         IsMissing = isMissing;
-        AvailableVersions = availableVersions;
+        _availableVersions = availableVersions;
         _candidates = candidates;
         _onVersionChosen = onVersionChosen;
-        _selectedVersion = isInstalled ? version : availableVersions[0];
+        _selectedVersion = version;
         NewerVersion = newerVersion;
     }
 
@@ -1991,7 +2017,7 @@ public sealed partial class PackageRowViewModel : ObservableObject
             false,
             false,
             false,
-            [.. candidates.Select(x => x.Version.ToString())],
+            null,
             candidates,
             null,
             null);
@@ -2016,7 +2042,9 @@ public sealed partial class PackageRowViewModel : ObservableObject
 
     public bool CanReinstall => IsInstalled && !IsUnlocked && !IsCustom;
 
-    public IReadOnlyList<string> AvailableVersions { get; }
+    // 可安装的包进入可视区域后才需要下拉列表。
+    public IReadOnlyList<string> AvailableVersions =>
+        _availableVersions ??= [.. _candidates.Select(x => x.Version.ToString())];
 
     public bool CanChooseVersion =>
         (!IsInstalled || (!IsUnlocked && !IsCustom)) && AvailableVersions.Count > 1;
