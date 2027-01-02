@@ -614,8 +614,11 @@ public sealed partial class ProjectDetailViewModel(
                     localization["Progress.Copy"],
                     reporter => copies.CopyAsync(_project, destination, reporter, CancellationToken.None));
 
-                projects.Add(destination);
-                Status = localization.Format("ProjectDetail.Copy.Done", destination);
+                var added = projects.Add(destination);
+                Status = localization.Format(
+                    added is AddProjectStatus.Added or AddProjectStatus.AlreadyAdded
+                        ? "ProjectDetail.Copy.Done" : "ProjectDetail.Copy.NotListed",
+                    destination);
             },
             "ProjectDetail.Copy.Failed");
     }

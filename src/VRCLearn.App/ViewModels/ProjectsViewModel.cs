@@ -200,6 +200,7 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
 
         ShowStatus(status switch
         {
+            AddProjectStatus.SaveFailed => _localization["Projects.Status.ListSaveFailed"],
             AddProjectStatus.Added => _localization.Format("Projects.Status.Added", projectPath),
             AddProjectStatus.AlreadyAdded => _localization.Format("Projects.Status.AlreadyAdded", projectPath),
             _ => _localization.Format("Projects.Status.NotAProject", projectPath),
@@ -232,9 +233,12 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
             return;
         }
 
-        ShowStatus(_service.Remove(project.ProjectPath) == RemoveProjectStatus.Success
-            ? _localization.Format("Projects.Status.Removed", project.Name)
-            : _localization["Projects.Status.NotFound"]);
+        ShowStatus(_service.Remove(project.ProjectPath) switch
+        {
+            RemoveProjectStatus.Success => _localization.Format("Projects.Status.Removed", project.Name),
+            RemoveProjectStatus.SaveFailed => _localization["Projects.Status.ListSaveFailed"],
+            _ => _localization["Projects.Status.NotFound"],
+        });
 
         await ReloadAsync();
     }
@@ -279,6 +283,7 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
         status switch
         {
             RemoveProjectStatus.Success => success,
+            RemoveProjectStatus.SaveFailed => _localization.Format("Projects.Status.DeletedNotSaved", project.Name),
             RemoveProjectStatus.Failed => _localization.Format("Projects.Status.RemoveFailed", project.Name),
             _ => _localization["Projects.Status.NotFound"],
         };
@@ -414,11 +419,15 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
             return;
         }
 
-        switch (_service.Rename(project.ProjectPath, newName))
+        var result = _service.Rename(project.ProjectPath, newName);
+        switch (result)
         {
+            case RenameProjectStatus.SaveFailed:
             case RenameProjectStatus.Success:
                 RememberRenamedPath(project.ProjectPath, Path.Combine(Path.GetDirectoryName(project.ProjectPath)!, newName));
-                ShowStatus(_localization.Format("Projects.Status.Renamed", newName));
+                ShowStatus(_localization.Format(
+                    result == RenameProjectStatus.Success ? "Projects.Status.Renamed" : "Projects.Status.RenamedNotSaved",
+                    newName));
 
                 await ReloadAsync();
                 break;

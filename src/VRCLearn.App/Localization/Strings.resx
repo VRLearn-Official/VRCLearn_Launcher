@@ -927,6 +927,15 @@
   <data name="Projects.Status.RemovedFromDisk" xml:space="preserve">
     <value>已从磁盘删除「{0}」</value>
   </data>
+  <data name="Projects.Status.ListSaveFailed" xml:space="preserve">
+    <value>项目列表保存失败，已恢复原列表。</value>
+  </data>
+  <data name="Projects.Status.DeletedNotSaved" xml:space="preserve">
+    <value>已从磁盘删除「{0}」，但项目列表未保存。</value>
+  </data>
+  <data name="Projects.Status.RenamedNotSaved" xml:space="preserve">
+    <value>已重命名为「{0}」，但项目列表未保存。</value>
+  </data>
   <data name="Projects.Status.RemoveFailed" xml:space="preserve">
     <value>删除「{0}」失败，可能有文件被占用。</value>
   </data>
@@ -1295,6 +1304,9 @@
   </data>
   <data name="ProjectDetail.Copy.Done" xml:space="preserve">
     <value>已复制到 {0}，并加入项目列表。</value>
+  </data>
+  <data name="ProjectDetail.Copy.NotListed" xml:space="preserve">
+    <value>已复制到 {0}，但没有加入项目列表。</value>
   </data>
   <data name="ProjectDetail.Copy.Failed" xml:space="preserve">
     <value>复制失败：{0}</value>
