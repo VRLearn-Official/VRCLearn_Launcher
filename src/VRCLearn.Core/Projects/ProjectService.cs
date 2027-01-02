@@ -56,6 +56,31 @@ public sealed class ProjectService
     /// <summary>顺序就是添加顺序。</summary>
     public IReadOnlyList<string> List() => [.. Settings.UserProjects];
 
+    public IReadOnlyList<string> Categories => [.. Settings.ProjectCategories];
+
+    public IReadOnlyList<string> CategoriesOf(string path) =>
+        Settings.ProjectCategoryAssignments.TryGetValue(path, out var names) ? [.. names] : [];
+
+    public CategoryDraft CreateCategoryDraft(string projectPath) => new(Settings, projectPath);
+
+    public bool SaveCategories(CategoryDraft draft)
+    {
+        var settings = Settings;
+        var categories = settings.ProjectCategories;
+        var assignments = settings.ProjectCategoryAssignments;
+
+        settings.ProjectCategoryAssignments = draft.BuildAssignments(settings);
+        settings.ProjectCategories = [.. draft.Categories];
+        if (!_settingsStore.Save())
+        {
+            settings.ProjectCategories = categories;
+            settings.ProjectCategoryAssignments = assignments;
+            return false;
+        }
+
+        return true;
+    }
+
     public static bool IsProject(string projectPath) =>
         HasProjectVersion(PathUtil.Normalize(projectPath));
 
@@ -98,9 +123,15 @@ public sealed class ProjectService
 
         var original = Settings.UserProjects[index];
         Settings.UserProjects.RemoveAt(index);
+        Settings.ProjectCategoryAssignments.Remove(original, out var categories);
         if (!_settingsStore.Save())
         {
             Settings.UserProjects.Insert(index, original);
+            if (categories is not null)
+            {
+                Settings.ProjectCategoryAssignments[original] = categories;
+            }
+
             return RemoveProjectStatus.SaveFailed;
         }
 
@@ -146,6 +177,7 @@ public sealed class ProjectService
         }
 
         Settings.UserProjects.RemoveAll(path => string.Equals(path, fullPath, StringComparison.OrdinalIgnoreCase));
+        Settings.ProjectCategoryAssignments.Remove(fullPath);
         return _settingsStore.Save() ? RemoveProjectStatus.Success : RemoveProjectStatus.SaveFailed;
     }
 
@@ -166,8 +198,11 @@ public sealed class ProjectService
         }
 
         var parent = _fileIo.For(parentPath);
+        var newPath = Path.Combine(parentPath, newName);
 
-        if (parent.DirectoryExists(newName))
+        // 路径对应的目录即使已被移走，也不能覆盖列表里另一个项目的分类。
+        if (parent.DirectoryExists(newName)
+            || Settings.UserProjects.Contains(newPath, StringComparer.OrdinalIgnoreCase))
         {
             return RenameProjectStatus.AlreadyExists;
         }
@@ -181,7 +216,12 @@ public sealed class ProjectService
             return RenameProjectStatus.Failed;
         }
 
-        Settings.UserProjects[index] = Path.Combine(parentPath, newName);
+        if (Settings.ProjectCategoryAssignments.Remove(Settings.UserProjects[index], out var categories))
+        {
+            Settings.ProjectCategoryAssignments[newPath] = categories;
+        }
+
+        Settings.UserProjects[index] = newPath;
         return _settingsStore.Save() ? RenameProjectStatus.Success : RenameProjectStatus.SaveFailed;
     }
 

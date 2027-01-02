@@ -36,6 +36,10 @@ public sealed class GuiConfig : IJsonOnDeserialized
     /// <summary><c>name</c> / <c>type</c> / <c>unity</c> / <c>createdAt</c> / <c>lastModified</c>，可再跟 <c>Reversed</c> 表示倒序。</summary>
     public string ProjectSorting { get; set; } = "lastModified";
 
+    /// <summary>空表示全部，<c>uncategorized</c> 表示未分类，<c>cat:</c> 后面跟分类名。</summary>
+    [JsonConverter(typeof(CategoryFilterConverter))]
+    public string ProjectCategoryFilter { get; set; } = "";
+
     /// <summary><c>name</c> / <c>installed</c> / <c>enabled</c>。</summary>
     public string PluginsSorting { get; set; } = "name";
 
@@ -91,6 +95,7 @@ public sealed class GuiConfig : IJsonOnDeserialized
         ProxyUrl ??= "";
         BackupFormat ??= "default";
         ProjectSorting ??= "lastModified";
+        ProjectCategoryFilter ??= "";
         PluginsSorting ??= "name";
         BackupsSorting ??= "newest";
         LogsLevel ??= "Information";

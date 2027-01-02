@@ -1,5 +1,6 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
+using VRCLearn.Core.Projects;
 using VRCLearn.Core.Repositories;
 
 namespace VRCLearn.Core.Vpm;
@@ -12,6 +13,15 @@ public sealed class LauncherSettings : IJsonOnDeserialized
 
     [JsonPropertyName("userProjects")]
     public List<string> UserProjects { get; set; } = [];
+
+    /// <summary>分类的定义顺序也是项目行和筛选器的展示顺序。</summary>
+    [JsonPropertyName("projectCategories")]
+    [JsonConverter(typeof(CategoryNamesConverter))]
+    public List<string> ProjectCategories { get; set; } = [];
+
+    [JsonPropertyName("projectCategoryAssignments")]
+    [JsonConverter(typeof(CategoryAssignmentsConverter))]
+    public Dictionary<string, List<string>> ProjectCategoryAssignments { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>备份放哪儿。空表示用数据目录下的 Backup/。</summary>
     [JsonPropertyName("projectBackupPath")]
@@ -71,6 +81,7 @@ public sealed class LauncherSettings : IJsonOnDeserialized
         }
 
         UserProjects ??= [];
+        NormalizeCategories();
         UnityEditors ??= [];
         PreferredUnityEditors ??= [];
         UserPackageFolders ??= [];
@@ -78,5 +89,37 @@ public sealed class LauncherSettings : IJsonOnDeserialized
         ProjectBackupPath ??= "";
         UnityHubPath ??= "";
         DefaultProjectPath ??= "";
+    }
+
+    private void NormalizeCategories()
+    {
+        var comparer = StringComparer.OrdinalIgnoreCase;
+        ProjectCategories = [.. (ProjectCategories ?? [])
+            .Where(name => !string.IsNullOrWhiteSpace(name))
+            .Select(name => name.Trim())
+            .Where(name => !CategoryDraft.IsReserved(name))
+            .Distinct(comparer)];
+
+        var assignments = ProjectCategoryAssignments;
+        ProjectCategoryAssignments = new(comparer);
+        if (assignments is null || assignments.Count == 0 || ProjectCategories.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var path in UserProjects)
+        {
+            if (string.IsNullOrWhiteSpace(path) || !assignments.TryGetValue(path, out var names) || names is null)
+            {
+                continue;
+            }
+
+            var selected = names.Select(name => name?.Trim()).ToHashSet(comparer);
+            var ordered = ProjectCategories.FindAll(selected.Contains);
+            if (ordered.Count > 0)
+            {
+                ProjectCategoryAssignments[path] = ordered;
+            }
+        }
     }
 }
