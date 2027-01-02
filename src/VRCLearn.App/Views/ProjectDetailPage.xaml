@@ -81,6 +81,7 @@
                         <ComboBox
                             MinWidth="110"
                             VerticalAlignment="Center"
+                            Style="{StaticResource PackageComboBox}"
                             IsEnabled="{Binding CanChooseVersion}"
                             ItemsSource="{Binding AvailableVersions}"
                             SelectedItem="{Binding SelectedVersion}"
@@ -118,7 +119,7 @@
     <ItemsControl
         Padding="{StaticResource PagePadding}"
         Style="{StaticResource VirtualizedItems}"
-        VirtualizingPanel.VirtualizationMode="Standard">
+        VirtualizingPanel.CacheLength="0">
         <ItemsControl.ItemContainerStyle>
             <Style TargetType="FrameworkElement">
                 <Setter Property="HorizontalAlignment" Value="Left" />

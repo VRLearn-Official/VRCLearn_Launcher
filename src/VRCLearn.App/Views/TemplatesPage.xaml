@@ -184,6 +184,7 @@
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
                                     <ComboBox
+                                        Style="{StaticResource PackageComboBox}"
                                         IsEditable="True"
                                         IsTextSearchEnabled="False"
                                         StaysOpenOnEdit="True"
@@ -193,6 +194,7 @@
                                     <ComboBox
                                         Grid.Column="1"
                                         Margin="{StaticResource Gap.Inline}"
+                                        Style="{StaticResource PackageComboBox}"
                                         IsEditable="True"
                                         IsTextSearchEnabled="False"
                                         StaysOpenOnEdit="True"
