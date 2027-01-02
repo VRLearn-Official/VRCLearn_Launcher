@@ -124,10 +124,13 @@ public sealed partial class BackupsViewModel : PageViewModelBase, IPageViewModel
     [RelayCommand]
     private async Task Import()
     {
-        _dialogs.ShowNotice(
-            _localization["Backups.Import.NoticeTitle"],
-            _localization["Backups.Import.NoticeMessage"],
-            _localization["Backups.Import.NoticeButton"]);
+        if (!_dialogs.ShowNotice(
+                _localization["Backups.Import.NoticeTitle"],
+                _localization["Backups.Import.NoticeMessage"],
+                _localization["Backups.Import.NoticeButton"]))
+        {
+            return;
+        }
 
         var files = _dialogs.PickFiles(
             _localization["Backups.Import.PickTitle"],

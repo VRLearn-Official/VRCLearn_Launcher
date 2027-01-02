@@ -437,10 +437,13 @@ public sealed partial class SettingsViewModel : ObservableObject
     [RelayCommand]
     private async Task Backup()
     {
-        _dialogs.ShowNotice(
-            _localization["Settings.ConfigBackup"],
-            _localization["Settings.ConfigBackupHint"],
-            _localization["Dialog.Confirm"]);
+        if (!_dialogs.ShowNotice(
+                _localization["Settings.ConfigBackup"],
+                _localization["Settings.ConfigBackupHint"],
+                _localization["Dialog.Confirm"]))
+        {
+            return;
+        }
 
         var path = _dialogs.PickSaveFile(
             _localization["Settings.ConfigBackup"],
@@ -493,10 +496,13 @@ public sealed partial class SettingsViewModel : ObservableObject
     [RelayCommand]
     private async Task Restore()
     {
-        _dialogs.ShowNotice(
-            _localization["Settings.ConfigRestore"],
-            _localization["Settings.ConfigRestore.Hint"],
-            _localization["Dialog.Confirm"]);
+        if (!_dialogs.ShowNotice(
+                _localization["Settings.ConfigRestore"],
+                _localization["Settings.ConfigRestore.Hint"],
+                _localization["Dialog.Confirm"]))
+        {
+            return;
+        }
 
         var path = _dialogs.PickFile(
             _localization["Settings.ConfigRestore.PickTitle"],

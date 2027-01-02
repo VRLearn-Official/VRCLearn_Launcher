@@ -284,11 +284,11 @@ public sealed class DialogService
         return dialog.ShowDialog() == true ? dialog.SelectedPath : null;
     }
 
-    public void ShowNotice(string title, string message, string closeText)
+    public bool ShowNotice(string title, string message, string closeText)
     {
         Record(title, message);
 
-        Show(new ConfirmDialog(title, message, closeText));
+        return Show(new ConfirmDialog(title, message, closeText));
     }
 
     public void ShowLicenses(string title, string text, string closeText)
