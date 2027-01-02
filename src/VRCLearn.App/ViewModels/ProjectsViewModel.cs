@@ -498,28 +498,32 @@ public sealed partial class ProjectsViewModel : PageViewModelBase, IPageViewMode
         {
             var paths = _service.List();
             var favorites = _configStore.Current.FavoriteProjects.ToHashSet(StringComparer.Ordinal);
-            var items = await Task.Run(async () =>
+
+            // 锁文件以独占方式探测。串行检查，避免两条路径指向同一工程时互相干扰。
+            var running = await Task.Run(() => paths
+                .Select(path => _opener.Status(path) != UnityProjectStatus.Closed)
+                .ToArray());
+
+            // 限制同时读取的项目数，按原位置回填，避免完成顺序影响排序。
+            var items = new ProjectItemViewModel[paths.Count];
+            var options = new ParallelOptions { MaxDegreeOfParallelism = 4 };
+            await Parallel.ForEachAsync(Enumerable.Range(0, paths.Count), options, async (index, token) =>
             {
-                var loaded = new List<ProjectItemViewModel>(paths.Count);
-                foreach (var path in paths)
+                var path = paths[index];
+                var item = new ProjectItemViewModel(path);
+                await item.LoadAsync(
+                    _service,
+                    _localization,
+                    favorites.Contains(path),
+                    running[index],
+                    token);
+
+                if (item.IsUnreadable)
                 {
-                    var item = new ProjectItemViewModel(path);
-                    await item.LoadAsync(
-                        _service,
-                        _localization,
-                        favorites.Contains(path),
-                        _opener.Status(path) != UnityProjectStatus.Closed,
-                        CancellationToken.None);
-
-                    if (item.IsUnreadable)
-                    {
-                        _logger.LogWarning("项目读不出来：{Project} {Summary}", path, item.Summary);
-                    }
-
-                    loaded.Add(item);
+                    _logger.LogWarning("项目读不出来：{Project} {Summary}", path, item.Summary);
                 }
 
-                return loaded;
+                items[index] = item;
             });
 
             var sorted = ProjectSorting.Apply(items, SelectedSorting).OrderByDescending(x => x.IsFavorite).ToArray();
