@@ -840,6 +840,78 @@
   <data name="Projects.SearchEmpty" xml:space="preserve">
     <value>沒有符合的專案。</value>
   </data>
+  <data name="Projects.CategoryFilter.ToolTip" xml:space="preserve">
+    <value>分類篩選</value>
+  </data>
+  <data name="Projects.CategoryFilter.All" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Projects.CategoryFilter.Uncategorized" xml:space="preserve">
+    <value>未分類</value>
+  </data>
+  <data name="Projects.Category" xml:space="preserve">
+    <value>分類</value>
+  </data>
+  <data name="Projects.CategoryEmpty" xml:space="preserve">
+    <value>目前分類下沒有專案。</value>
+  </data>
+  <data name="Projects.Categories.Title" xml:space="preserve">
+    <value>分類管理</value>
+  </data>
+  <data name="Projects.Categories.Hint" xml:space="preserve">
+    <value>分類用於標記和篩選專案，一個專案可以有多個分類。</value>
+  </data>
+  <data name="Projects.Categories.AddPlaceholder" xml:space="preserve">
+    <value>新分類</value>
+  </data>
+  <data name="Projects.Categories.Add" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="Projects.Categories.Empty" xml:space="preserve">
+    <value>還沒有分類。</value>
+  </data>
+  <data name="Projects.Categories.Exists" xml:space="preserve">
+    <value>分類已存在。</value>
+  </data>
+  <data name="Projects.Categories.ReservedName" xml:space="preserve">
+    <value>不能使用「全部」或「未分類」作為分類名稱。</value>
+  </data>
+  <data name="Projects.Categories.RenameTitle" xml:space="preserve">
+    <value>重新命名分類</value>
+  </data>
+  <data name="Projects.Categories.Rename" xml:space="preserve">
+    <value>重新命名</value>
+  </data>
+  <data name="Projects.Categories.DeleteTitle" xml:space="preserve">
+    <value>刪除分類</value>
+  </data>
+  <data name="Projects.Categories.DeleteMessage" xml:space="preserve">
+    <value>刪除分類「{0}」？所有專案上的這個分類也會一併移除。</value>
+  </data>
+  <data name="Projects.Categories.DeleteConfirm" xml:space="preserve">
+    <value>刪除</value>
+  </data>
+  <data name="Projects.Categories.ProjectSection" xml:space="preserve">
+    <value>專案「{0}」的分類</value>
+  </data>
+  <data name="Projects.Categories.ProjectEmpty" xml:space="preserve">
+    <value>還沒有分類，先在上方新增。</value>
+  </data>
+  <data name="Projects.Categories.SaveFailed" xml:space="preserve">
+    <value>儲存失敗，請檢查設定檔和檔案權限。</value>
+  </data>
+  <data name="Projects.Categories.EditToolTip" xml:space="preserve">
+    <value>重新命名</value>
+  </data>
+  <data name="Projects.Categories.DeleteToolTip" xml:space="preserve">
+    <value>刪除</value>
+  </data>
+  <data name="Projects.Categories.NameEmpty" xml:space="preserve">
+    <value>分類名稱不能為空。</value>
+  </data>
+  <data name="Projects.CategoryFilter.SaveFailed" xml:space="preserve">
+    <value>無法儲存分類篩選，下次啟動時可能無法保留。</value>
+  </data>
   <data name="Projects.Sort" xml:space="preserve">
     <value>排序</value>
   </data>

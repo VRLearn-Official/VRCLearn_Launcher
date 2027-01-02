@@ -840,6 +840,78 @@
   <data name="Projects.SearchEmpty" xml:space="preserve">
     <value>No matching projects.</value>
   </data>
+  <data name="Projects.CategoryFilter.ToolTip" xml:space="preserve">
+    <value>Filter by category</value>
+  </data>
+  <data name="Projects.CategoryFilter.All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Projects.CategoryFilter.Uncategorized" xml:space="preserve">
+    <value>Uncategorized</value>
+  </data>
+  <data name="Projects.Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Projects.CategoryEmpty" xml:space="preserve">
+    <value>No projects in this category.</value>
+  </data>
+  <data name="Projects.Categories.Title" xml:space="preserve">
+    <value>Manage Categories</value>
+  </data>
+  <data name="Projects.Categories.Hint" xml:space="preserve">
+    <value>Categories label and filter projects. A project can have several categories.</value>
+  </data>
+  <data name="Projects.Categories.AddPlaceholder" xml:space="preserve">
+    <value>New category</value>
+  </data>
+  <data name="Projects.Categories.Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Projects.Categories.Empty" xml:space="preserve">
+    <value>No categories yet.</value>
+  </data>
+  <data name="Projects.Categories.Exists" xml:space="preserve">
+    <value>Category already exists.</value>
+  </data>
+  <data name="Projects.Categories.ReservedName" xml:space="preserve">
+    <value>"All" and "Uncategorized" cannot be used as category names.</value>
+  </data>
+  <data name="Projects.Categories.RenameTitle" xml:space="preserve">
+    <value>Rename Category</value>
+  </data>
+  <data name="Projects.Categories.Rename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Projects.Categories.DeleteTitle" xml:space="preserve">
+    <value>Delete Category</value>
+  </data>
+  <data name="Projects.Categories.DeleteMessage" xml:space="preserve">
+    <value>Delete category "{0}"? It will also be removed from every project.</value>
+  </data>
+  <data name="Projects.Categories.DeleteConfirm" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Projects.Categories.ProjectSection" xml:space="preserve">
+    <value>Categories for "{0}"</value>
+  </data>
+  <data name="Projects.Categories.ProjectEmpty" xml:space="preserve">
+    <value>No categories yet. Add one above first.</value>
+  </data>
+  <data name="Projects.Categories.SaveFailed" xml:space="preserve">
+    <value>Save failed. Check the configuration file and permissions.</value>
+  </data>
+  <data name="Projects.Categories.EditToolTip" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Projects.Categories.DeleteToolTip" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Projects.Categories.NameEmpty" xml:space="preserve">
+    <value>Category name cannot be empty.</value>
+  </data>
+  <data name="Projects.CategoryFilter.SaveFailed" xml:space="preserve">
+    <value>Could not save the category filter. It may reset when you restart the launcher.</value>
+  </data>
   <data name="Projects.Sort" xml:space="preserve">
     <value>Sort</value>
   </data>
