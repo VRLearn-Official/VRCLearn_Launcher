@@ -32,149 +32,168 @@
     <views:DialogChrome Style="{StaticResource DialogChromeStyle}">
         <Grid MaxHeight="468" Margin="24,4,24,20">
             <Grid.RowDefinitions>
-                <RowDefinition Height="Auto" />
                 <RowDefinition Height="3*" />
-                <RowDefinition Height="Auto" />
-                <RowDefinition Height="Auto" />
                 <RowDefinition Height="2*" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <TextBlock
-                Style="{StaticResource Caption}"
-                Text="{markup:Tr Projects.Categories.Hint}" />
-
-            <ui:Card
-                Grid.Row="1"
-                MinHeight="84"
-                MaxHeight="192"
-                Margin="{StaticResource Gap.Row}"
-                Padding="12,6">
+            <ui:Card Grid.Row="0" Margin="{StaticResource Gap.Small}" Padding="16">
                 <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
                     <TextBlock
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
                         Style="{StaticResource Caption}"
-                        Text="{markup:Tr Projects.Categories.Empty}"
-                        Visibility="{Binding HasCategories, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
-                    <ScrollViewer
-                        x:Name="CategoryList"
-                        HorizontalScrollBarVisibility="Disabled"
-                        VerticalScrollBarVisibility="Auto"
-                        Visibility="{Binding HasCategories, Converter={StaticResource BooleanToVisibilityConverter}}"
-                        markup:SmoothScroll.IsEnabled="True">
-                        <ItemsControl Margin="0,0,8,0" ItemsSource="{Binding Choices}">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <Grid>
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="Auto" />
-                                            <ColumnDefinition Width="Auto" />
-                                        </Grid.ColumnDefinitions>
-                                        <TextBlock
-                                            Margin="0,6,8,6"
-                                            VerticalAlignment="Center"
-                                            Text="{Binding Name}"
-                                            TextWrapping="Wrap" />
-                                        <ui:Button
-                                            Grid.Column="1"
-                                            Command="{Binding DataContext.RenameCategoryCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                            CommandParameter="{Binding Name}"
-                                            Style="{StaticResource CategoryAction}"
-                                            ToolTip="{markup:Tr Projects.Categories.EditToolTip}">
-                                            <ui:SymbolIcon FontSize="{StaticResource IconSize.Inline}" Symbol="Edit24" />
-                                        </ui:Button>
-                                        <ui:Button
-                                            Grid.Column="2"
-                                            Command="{Binding DataContext.RemoveCategoryCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                                            CommandParameter="{Binding Name}"
-                                            Style="{StaticResource CategoryAction}"
-                                            ToolTip="{markup:Tr Projects.Categories.DeleteToolTip}">
-                                            <ui:SymbolIcon
-                                                FontSize="{StaticResource IconSize.Inline}"
-                                                Foreground="{DynamicResource SystemFillColorCriticalBrush}"
-                                                Symbol="Delete24" />
-                                        </ui:Button>
-                                    </Grid>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </ScrollViewer>
+                        Text="{markup:Tr Projects.Categories.Hint}" />
+
+                    <ui:Card
+                        Grid.Row="1"
+                        MinHeight="112"
+                        MaxHeight="192"
+                        Margin="{StaticResource Gap.Small}"
+                        Padding="12,6">
+                        <Grid>
+                            <TextBlock
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource Caption}"
+                                Text="{markup:Tr Projects.Categories.Empty}"
+                                Visibility="{Binding HasCategories, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
+                            <ScrollViewer
+                                x:Name="CategoryList"
+                                HorizontalScrollBarVisibility="Disabled"
+                                VerticalScrollBarVisibility="Auto"
+                                Visibility="{Binding HasCategories, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                markup:SmoothScroll.IsEnabled="True">
+                                <ItemsControl Margin="0,0,8,0" ItemsSource="{Binding Choices}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock
+                                                    Margin="0,6,8,6"
+                                                    VerticalAlignment="Center"
+                                                    Text="{Binding Name}"
+                                                    TextWrapping="Wrap" />
+                                                <ui:Button
+                                                    Grid.Column="1"
+                                                    Command="{Binding DataContext.RenameCategoryCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding Name}"
+                                                    Style="{StaticResource CategoryAction}"
+                                                    ToolTip="{markup:Tr Projects.Categories.EditToolTip}">
+                                                    <ui:SymbolIcon FontSize="{StaticResource IconSize.Inline}" Symbol="Edit24" />
+                                                </ui:Button>
+                                                <ui:Button
+                                                    Grid.Column="2"
+                                                    Command="{Binding DataContext.RemoveCategoryCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                    CommandParameter="{Binding Name}"
+                                                    Style="{StaticResource CategoryAction}"
+                                                    ToolTip="{markup:Tr Projects.Categories.DeleteToolTip}">
+                                                    <ui:SymbolIcon
+                                                        FontSize="{StaticResource IconSize.Inline}"
+                                                        Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                                                        Symbol="Delete24" />
+                                                </ui:Button>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Grid>
+                    </ui:Card>
+
+                    <StackPanel Grid.Row="2" Margin="{StaticResource Gap.Small}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <ui:TextBox
+                                x:Name="NewCategoryBox"
+                                KeyDown="OnNewCategoryKeyDown"
+                                PlaceholderText="{markup:Tr Projects.Categories.AddPlaceholder}"
+                                Text="{Binding NewCategory, UpdateSourceTrigger=PropertyChanged}" />
+                            <ui:Button
+                                Grid.Column="1"
+                                Margin="{StaticResource Gap.Inline}"
+                                Appearance="Secondary"
+                                Click="OnAddClick"
+                                Content="{markup:Tr Projects.Categories.Add}"
+                                Style="{StaticResource DialogButton}" />
+                        </Grid>
+                    </StackPanel>
+
+                    <TextBlock
+                        Grid.Row="3"
+                        Style="{StaticResource CategoryError}"
+                        Text="{Binding NameError}" />
                 </Grid>
             </ui:Card>
 
-            <StackPanel Grid.Row="2" Margin="{StaticResource Gap.Small}">
+            <ui:Card Grid.Row="1" Margin="{StaticResource Gap.Small}" Padding="16">
                 <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <ui:TextBox
-                        x:Name="NewCategoryBox"
-                        KeyDown="OnNewCategoryKeyDown"
-                        PlaceholderText="{markup:Tr Projects.Categories.AddPlaceholder}"
-                        Text="{Binding NewCategory, UpdateSourceTrigger=PropertyChanged}" />
-                    <ui:Button
-                        Grid.Column="1"
-                        Margin="{StaticResource Gap.Inline}"
-                        Appearance="Secondary"
-                        Click="OnAddClick"
-                        Content="{markup:Tr Projects.Categories.Add}"
-                        Style="{StaticResource DialogButton}" />
-                </Grid>
-                <TextBlock Style="{StaticResource CategoryError}" Text="{Binding NameError}" />
-            </StackPanel>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
 
-            <TextBlock
-                Grid.Row="3"
-                Margin="{StaticResource Gap.Field}"
-                Style="{StaticResource RowTitle}"
-                Text="{Binding ProjectSection}"
-                ToolTip="{Binding ProjectPath}" />
-
-            <ui:Card
-                Grid.Row="4"
-                MinHeight="64"
-                MaxHeight="120"
-                Margin="{StaticResource Gap.Small}"
-                Padding="12,10,4,2">
-                <Grid>
                     <TextBlock
-                        Margin="0,0,8,8"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        Style="{StaticResource Caption}"
-                        Text="{markup:Tr Projects.Categories.ProjectEmpty}"
-                        Visibility="{Binding HasCategories, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
-                    <ScrollViewer
-                        x:Name="ProjectCategories"
-                        HorizontalScrollBarVisibility="Disabled"
-                        VerticalScrollBarVisibility="Auto"
-                        Visibility="{Binding HasCategories, Converter={StaticResource BooleanToVisibilityConverter}}"
-                        markup:SmoothScroll.IsEnabled="True">
-                        <ItemsControl ItemsSource="{Binding Choices}" VerticalAlignment="Center">
-                            <ItemsControl.ItemsPanel>
-                                <ItemsPanelTemplate>
-                                    <WrapPanel />
-                                </ItemsPanelTemplate>
-                            </ItemsControl.ItemsPanel>
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate>
-                                    <CheckBox IsChecked="{Binding IsSelected}" Style="{StaticResource TagToggle}">
-                                        <TextBlock MaxWidth="336" Text="{Binding Name}" TextWrapping="Wrap" />
-                                    </CheckBox>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
-                    </ScrollViewer>
+                        Style="{StaticResource RowTitle}"
+                        Text="{Binding ProjectSection}"
+                        ToolTip="{Binding ProjectPath}" />
+
+                    <ui:Card
+                        Grid.Row="1"
+                        MinHeight="96"
+                        MaxHeight="120"
+                        Margin="{StaticResource Gap.Small}"
+                        Padding="12,10,4,2">
+                        <Grid>
+                            <TextBlock
+                                Margin="0,0,8,8"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Style="{StaticResource Caption}"
+                                Text="{markup:Tr Projects.Categories.ProjectEmpty}"
+                                Visibility="{Binding HasCategories, Converter={StaticResource InverseBooleanToVisibilityConverter}}" />
+                            <ScrollViewer
+                                x:Name="ProjectCategories"
+                                HorizontalScrollBarVisibility="Disabled"
+                                VerticalScrollBarVisibility="Auto"
+                                Visibility="{Binding HasCategories, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                markup:SmoothScroll.IsEnabled="True">
+                                <ItemsControl ItemsSource="{Binding Choices}" VerticalAlignment="Center">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <WrapPanel />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding IsSelected}" Style="{StaticResource TagToggle}">
+                                                <TextBlock MaxWidth="336" Text="{Binding Name}" TextWrapping="Wrap" />
+                                            </CheckBox>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </Grid>
+                    </ui:Card>
                 </Grid>
             </ui:Card>
 
-            <TextBlock Grid.Row="5" Style="{StaticResource CategoryError}" Text="{Binding Status}" />
+            <TextBlock Grid.Row="2" Style="{StaticResource CategoryError}" Text="{Binding Status}" />
 
-            <StackPanel Grid.Row="6" Style="{StaticResource DialogRow}">
+            <StackPanel Grid.Row="3" Style="{StaticResource DialogRow}">
                 <ui:Button
                     Appearance="Secondary"
                     Content="{markup:Tr Dialog.Cancel}"
